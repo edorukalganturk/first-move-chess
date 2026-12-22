@@ -51,7 +51,6 @@ describe('complete playable catalog', () => {
       for (const variation of opening.variations) {
         it(`${variation.name}: replays legally and can be recalled on the board`, () => {
           expect(variation.moves.length).toBeGreaterThanOrEqual(8);
-          expect(variation.moves.length % 2).toBe(0);
           const chess = new Chess();
           for (const lesson of variation.moves) {
             const played = chess.move(lesson.san, { strict: true });

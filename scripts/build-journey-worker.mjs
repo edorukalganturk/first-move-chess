@@ -1,0 +1,10 @@
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+const require=createRequire(import.meta.url);
+const esbuild=createRequire(require.resolve('vite/package.json'))('esbuild');
+fs.mkdirSync('dist/server',{recursive:true});
+await esbuild.build({entryPoints:['server/worker.ts'],bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:'dist/server/index.js',minify:true});
+fs.mkdirSync('dist/.openai',{recursive:true});
+fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
+fs.cpSync('drizzle','dist/.openai/drizzle',{recursive:true});
+fs.writeFileSync('dist/server/wrangler.json',JSON.stringify({name:'chessmahal',main:'index.js',compatibility_date:'2026-05-15',assets:{directory:'../client',binding:'ASSETS',not_found_handling:'single-page-application',run_worker_first:['/api/*']},d1_databases:[{binding:'DB',database_name:'chessmahal-journey',database_id:'00000000-0000-4000-8000-000000000000'}]}));

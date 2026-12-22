@@ -1,85 +1,93 @@
 # ChessMahal
 
-A mobile-first chess opening trainer. Learn the idea behind a move, recall it on the board, and return to it through spaced practice.
+A chess opening trainer with a carved wood palace interface, five languages, cross-device progress and opening-based puzzle expeditions.
 
-## Play online
+**Play:** [chessmahal.edorukalganturk.chatgpt.site](https://chessmahal.edorukalganturk.chatgpt.site/)
 
-[Play ChessMahal in your browser](https://first-move-chess-01a1084d.edorukalganturk.chatgpt.site) — no installation or account required. Share this link to start playing on a phone, tablet, or computer. Progress is saved locally on each device.
+This repository contains the web source from live release **69**, published from source commit `ee3cd4899050b1a48d0033929e2b3b88198551a1`. GitHub updates do not automatically deploy the website or rebuild an Android APK.
 
-## Run
+## Current experience
 
-Requires Node.js 20.19+ and pnpm (or npm).
+- An animated wooden palace gate opens into the opening selection hall.
+- Twenty openings, ten variations each, with English, Turkish, German, Spanish and French text.
+- Google sign-in before entry. Firebase-verified email is required, and the account panel shows a verified account badge.
+- Progress is saved to the player's Firebase account and restored across devices.
+- Sequential Learn → Understand → Recall → Practice → Master stages. The opponent plays automatically during Learn.
+- The top navigation's Learn button returns from a lesson to the opening and variation selection hall.
+- All openings can be selected. Each opening's first variation is free; each additional variation costs **10 Mahal Seals once**, with existing unlocked content preserved.
+- Earned seals, piece collections and weekly leagues persist on the server.
+- Palace backgrounds, a day/night theme, carved maple and ebony pieces, an opening carousel, a study calendar and a FIDE news parchment.
+
+## Focus, seals and expeditions
+
+Focus starts at **25**, is capped at 25 and regenerates by **1 every 15 minutes**, including time spent away. A legal wrong expedition answer costs 3 focus; illegal moves are free. Learning stages and daily reviews do not spend focus.
+
+Expeditions contain eight distinct positions from unlocked, learned variations numbered **3 and above**. Recall must be completed in those variations. The entry screen identifies missing unlocks, incomplete learning stages, the number of eligible positions and insufficient focus, with buttons to continue the relevant lessons.
+
+Choose a temporary upgrade after positions 3 and 6. Three mistakes end the expedition; earned rewards remain. Five qualifying consecutive solutions restore 3 focus. Mahal Seals unlock further variations and piece sets; league points represent weekly performance.
+
+Rewarded advertising is **not connected**. No test or simulated ad rewards are exposed in production.
+
+## Run locally
+
+Use Node.js 22.13 or newer and pnpm. The API integration scripts use Node's `node:sqlite` module.
 
 ```sh
 pnpm install
+cp .env.example .env.local
 pnpm dev
 ```
 
-Open http://localhost:5173. To verify and serve the offline-capable production app:
+Fill `.env.local` with the Firebase **web app** configuration from the existing Firebase project. Enable Google sign-in and authorize the development domain in Firebase Authentication. The example file contains variable names only. Never put server credentials in variables starting with `VITE_`.
+
+`pnpm dev` starts the Vite frontend at `http://localhost:5173`. The wallet, expedition and league features also require the Worker API and its D1 database. For an isolated local integration demo with test identities and an in-memory database:
+
+```sh
+node scripts/qa/journey-server.mjs
+```
+
+Open `http://127.0.0.1:5206/scripts/qa/journey-harness.html`. This fixture is not imported by the production entry point. It uses no real player data and must not be exposed as a public authentication service.
+
+## Check and build
 
 ```sh
 pnpm test
+node scripts/check-journey-api.mjs
+node scripts/check-welcome-email.mjs
 pnpm build
-pnpm preview
 ```
 
-You can also use npm:
+The build writes browser assets to `dist/client/` and the Cloudflare Worker to `dist/server/`. A static-only upload does not provide the economy API. The Worker requires a D1 binding named `DB`; apply the migrations in `drizzle/` in order. The existing Sites manifest is in `.openai/hosting.json`.
+
+To preview only the built browser assets:
 
 ```sh
-npm install
-npm run dev
+pnpm exec vite preview --outDir dist/client --host 127.0.0.1
 ```
 
-To test and build with npm, use `npm test`, `npm run build`, and `npm run preview`.
+For browser integration checks, start the local QA server first, then run the relevant scripts under `scripts/check-*-ui.mjs`. These scripts currently use Microsoft Edge on Windows.
 
-## Branding
+## Account emails
 
-The approved crowned chess-palace logo is preserved in `src/assets/chessmahal-logo-v4.png`. The sidebar displays the full logo; the mobile header and footer pair its emblem with the ChessMahal wordmark. Both light and dark appearances are supported.
+Google remains the sole sign-in method. Its verified email claim controls access to the gate and economy API.
 
-The favicon and install icons use the logo's crowned king detail. Edit `public/icon.svg` and run `node scripts/branding/export-icons.mjs` to regenerate the PNG icons. Branding assets are included in the production offline cache. Existing progress and appearance storage keys remain compatible.
+Welcome email templates exist in five languages, with per-account send records and duplicate-send protection. **Real sending is disabled** until an owned sending domain, a verified Resend sender and the server-only `RESEND_API_KEY` and `WELCOME_EMAIL_FROM` variables are configured. An API key alone does not establish delivery.
 
-## Included
+See [welcome email setup](docs/welcome-email-setup.md). No provider keys, signing keys, player exports or local environment files are included in this repository.
 
-- Complete Italian Game → Giuoco Piano: `1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6`.
-- Twenty openings with ten playable variations each: 200 lessons in total. The original Italian Game, Ruy Lopez, Scotch Game, Queen’s Gambit, Sicilian Defense, French Defense, Caro-Kann, and King’s Indian Defense are joined by English, Réti, London, Vienna, King’s Gambit, Four Knights, Scandinavian, Pirc, Alekhine, Dutch, Nimzo-Indian, and Grünfeld.
-- Interactive lessons, move explanations, expandable strategic explanations, hidden-sequence recall, repertoire puzzles, and scheduled reviews.
-- Mixed opening practice combines learned positions from White and Black repertoires into shuffled rounds of up to ten unique questions. Opening names stay hidden until the answer, and learned alternatives from the same position are accepted.
-- Searchable twenty-opening library with difficulty and learner-side filters, progress, named variations, and move-by-move teaching for every line. Search also recognizes variation names and unaccented opening names.
-- Accuracy, gradual mastery, weakest variations, local-date streaks, and a configurable daily goal.
-- Touch and keyboard-friendly SVG chessboard, legal destinations, hints, rotation, and retry feedback.
-- Light, dark, and system appearance, with a quick theme toggle and a saved device preference.
-- Larger reading text, clearer contrast, touch-friendly controls, and opening filters for practice and progress.
+## Source map
 
-## Code structure
+| Area | Location |
+| --- | --- |
+| App navigation and lesson screens | `src/App.tsx` |
+| Opening catalog and 200 lesson routes | `src/domain/openings.ts`, `src/domain/opening-data/` |
+| Training stages and review scheduling | `src/domain/training.ts`, `src/domain/study.ts` |
+| Focus, entitlements and expeditions | `src/domain/journey.ts` |
+| Expedition readiness | `src/domain/expedition-readiness.ts`, `src/components/JourneyRequirements.tsx` |
+| Google account and Firebase progress | `src/ui/Account.tsx`, `src/ui/account-progress-sync.ts` |
+| Authoritative wallet and weekly league API | `server/worker.ts` |
+| Welcome email templates and sending | `server/welcome-email.ts` |
+| D1 migrations | `drizzle/` |
+| Palace, board and piece assets | `src/assets/`, `src/components/`, `src/ui/` |
 
-| Area                                            | Location                                      |
-| ----------------------------------------------- | --------------------------------------------- |
-| Opening and variation schema                    | `src/domain/types.ts`                         |
-| Opening catalog and lookup                      | `src/domain/openings.ts`                      |
-| Annotated variation content by opening          | `src/domain/opening-data/`                    |
-| chess.js move validation and puzzle generation  | `src/domain/chess.ts`                         |
-| Learned position pool and balanced mixed rounds | `src/domain/mixed-practice.ts`                |
-| Mastery, scheduling, and statistics             | `src/domain/progress.ts`                      |
-| Versioned local storage and recovery            | `src/domain/storage.ts`                       |
-| Board and SVG pieces                            | `src/components/`                             |
-| Learning screens and navigation                 | `src/App.tsx`                                 |
-| Responsive visual design                        | `src/styles.css`                              |
-| Offline cache and install metadata              | `public/sw.js`, `public/manifest.webmanifest` |
-
-To add an opening, add its metadata to `openings.ts` and annotated variations to `opening-data/`. Provide legal SAN moves with a title, explanation, strategic reason, and hint for each move, then set `available: true`. Shared foundation moves keep explanations consistent within an opening. Library, lessons, recall, puzzles, and progress consume this data. The learner’s side comes from the opening data. Recall, puzzle generation, player labels, and board orientation adapt to White or Black repertoires. Existing variation IDs remain stable so saved progress survives catalog updates.
-
-Names and defining move orders were checked against the primary [Lichess opening dataset](https://github.com/lichess-org/chess-openings). Strategic explanations are authored for these short lessons. Some branches transpose into related openings; gambit lessons explain material and development tradeoffs without claiming a forced win. Every line and generated learner decision is replayed and validated with chess.js in the catalog tests.
-
-## Learning and progress
-
-Learned variations move from New to Learning. First-try, unassisted recall controls mastery; hints and retries support learning without inflating the review score. Successful due reviews progress through Familiar, Good, and Mastered, with review intervals of 1, 3, 7, and then 14 days. Challenging variations return immediately. Practicing early does not award another mastery level.
-
-Practice activity counts submitted legal moves, including wrong attempts. Overall move accuracy counts correct submissions divided by all submissions; the session summary separately reports first-try recall. Overall mastery averages started variations. Progress is versioned and stored in this browser on this device, with graceful handling of unavailable or damaged storage.
-
-Mixed practice uses only completed lessons and omits each line’s initial starting move. Positions are grouped by board, turn, castling rights, and en-passant rights, so shared positions are not duplicated or incorrectly marked wrong when another learned branch supplies the played move. Each attempt is recorded against one relevant variation. Hints and retries remain assisted; individual mixed questions do not promote full-line mastery.
-
-## Offline
-
-The production build caches the application, bundled fonts, and resources after the first successful visit. Subsequent lessons, puzzles, and local progress work without a connection. The development server does not register the service worker. Deploy the production folder to an HTTPS host (localhost also supports service workers).
-
-Puzzles ask for the learned repertoire move, rather than claiming there is only one objectively best legal move in the position. All positions and attempts are validated with chess.js.
+The existing Shorts tools and their attribution/license notices are retained under `scripts/shorts/` and [shorts/README.md](shorts/README.md).

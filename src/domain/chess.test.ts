@@ -16,7 +16,7 @@ describe('opening repertoire', () => {
       for (const variation of opening.variations) {
         const chess = createPosition(variation.moves, variation.moves.length);
         expect(chess.history()).toEqual(variation.moves.map((move) => move.san));
-        expect(chess.turn()).toBe('w');
+        expect(chess.turn()).toBe(variation.moves.length % 2 === 0 ? 'w' : 'b');
       }
     }
   });

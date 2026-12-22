@@ -1,0 +1,683 @@
+@font-face {
+  font-family: Explora;
+  src: url('/fonts/explora/Explora-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root:has(> body.wood-courtyard) {
+  scrollbar-gutter: stable;
+}
+
+.wood-courtyard {
+  --carved-wood: url('../assets/courtyard/taj-garden.png');
+  --court-content-width: 1090px;
+}
+
+.wood-courtyard .taj-site :is(.aligned-court, .court-summary-page) {
+  width: 100%;
+  max-width: var(--court-content-width);
+  margin-inline: auto;
+}
+
+.wood-courtyard .taj-site .court-summary-page {
+  container: court-summary / inline-size;
+}
+
+.wood-courtyard .taj-site .court-summary-page .page-heading {
+  color: #fff2d5;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: 0 1px 2px #1b1009, 0 0 5px #1b100a, 0 1px 10px #1b100ae6;
+}
+
+.wood-courtyard .taj-site .court-summary-page .page-heading :is(h1, p, .eyebrow) {
+  color: inherit;
+}
+
+.wood-courtyard
+  .taj-site
+  .court-summary-page
+  :is(
+    .page-heading,
+    .review-card,
+    .review-explainer,
+    .stat-card,
+    .mastery-card,
+    .weakest-card,
+    .daily-card
+  ) {
+  padding-block: clamp(13px, 2cqi, 19px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .page-heading {
+  margin-block: clamp(20px, 4cqi, 42px) clamp(15px, 2cqi, 22px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .page-heading h1 {
+  margin-block: 4px 7px;
+  line-height: 1.15;
+}
+
+.wood-courtyard .taj-site .court-summary-page .empty-state {
+  padding-block: clamp(22px, 4cqi, 36px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .empty-icon {
+  width: clamp(52px, 8cqi, 66px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+}
+
+.wood-courtyard .taj-site .court-summary-page .empty-state p {
+  margin-block: 8px 16px;
+}
+
+.wood-courtyard .taj-site .court-summary-page :is(.review-explainer, .weakest-card) {
+  margin-top: clamp(15px, 2cqi, 21px);
+}
+
+.wood-courtyard .taj-site .court-summary-page :is(.review-card, .review-explainer) {
+  gap: clamp(9px, 1.7cqi, 18px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .review-card h2 {
+  margin-block: 3px;
+}
+
+.wood-courtyard .taj-site .court-summary-page .stats-grid {
+  margin-bottom: clamp(15px, 2cqi, 21px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .stat-card > svg {
+  margin-bottom: 9px;
+}
+
+.wood-courtyard .taj-site .court-summary-page .stat-card > strong {
+  line-height: 1.15;
+}
+
+.wood-courtyard .taj-site .court-summary-page .stat-card :is(h3, p) {
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.wood-courtyard .taj-site .court-summary-page .mastery-row {
+  padding-block: clamp(10px, 1.6cqi, 18px);
+}
+
+.wood-courtyard .taj-site .court-summary-page .progress-grid .goal-ring {
+  width: clamp(112px, 19cqi, 130px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-block: 12px 10px;
+}
+
+.wood-courtyard .taj-site .court-summary-page .daily-divider {
+  margin-block: 12px;
+}
+
+@container court-summary (max-width: 660px) {
+  .wood-courtyard
+    .taj-site
+    .court-summary-page
+    :is(
+      .page-heading,
+      .empty-state,
+      .review-card,
+      .review-explainer,
+      .mastery-card,
+      .weakest-card,
+      .daily-card
+    ) {
+    padding-inline: clamp(12px, 4cqi, 19px);
+  }
+  .wood-courtyard .taj-site .court-summary-page .page-heading h1 {
+    font-size: clamp(23px, 6.5cqi, 28px);
+  }
+  .wood-courtyard .taj-site .court-summary-page .empty-state h2 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .wood-courtyard
+    .taj-site
+    .court-summary-page
+    :is(.page-heading, .empty-state, .review-explainer, .stat-card)
+    p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wood-courtyard
+    .taj-site
+    .court-summary-page
+    :is(.empty-state, .review-card, .weakest-card)
+    > .button,
+  .wood-courtyard .taj-site .court-summary-page .weakest-card > button {
+    min-height: 44px;
+  }
+  .wood-courtyard .taj-site .court-summary-page :is(.mastery-row, .daily-heading) > .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .wood-courtyard .taj-site .court-summary-page .goal-ring > div {
+    gap: 3px;
+  }
+}
+
+@container court-summary (max-width: 360px) {
+  .wood-courtyard .taj-site .court-summary-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wood-courtyard .taj-site .court-summary-page .stat-card {
+    min-width: 0;
+    padding-inline: 12px;
+    overflow-wrap: anywhere;
+  }
+  .wood-courtyard .taj-site .court-summary-page .stat-card > strong {
+    font-size: clamp(22px, 12cqi, 34px);
+    white-space: nowrap;
+  }
+  .wood-courtyard .taj-site .court-summary-page .progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wood-courtyard .taj-site .court-summary-page .mastery-card .filter-control,
+  .wood-courtyard .taj-site .court-summary-page .mastery-card .filter-control select {
+    width: 100%;
+    min-width: 0;
+  }
+  .wood-courtyard .taj-site .court-summary-page .mastery-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    overflow-wrap: anywhere;
+  }
+  .wood-courtyard .taj-site .court-summary-page .mastery-row > .icon-button {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .wood-courtyard .taj-site .court-summary-page .mastery-legend {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1150px) {
+  .wood-courtyard {
+    --court-content-width: 926px;
+  }
+}
+
+@media (max-width: 900px), (orientation: portrait) {
+  .wood-courtyard {
+    --court-content-width: 660px;
+  }
+}
+
+.wood-courtyard .taj-site .training-board-panel > .board-wrap {
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, #d99b5840, #23110899),
+    var(--carved-wood) center 77% / 160% 380% no-repeat,
+    #613a25;
+  box-shadow:
+    0 0 0 1px #e5b975,
+    0 0 0 3px #684225,
+    0 0 0 4px #321d12,
+    0 7px 0 #432819,
+    0 14px 22px #130906ad,
+    inset 0 0 0 1px #d4a467;
+}
+
+.wood-courtyard .training-board-panel .chessboard {
+  background: var(--carved-wood) center 77% / 160% 380% no-repeat #765039;
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.light {
+  background: linear-gradient(145deg, #f3d9b3eb, #e5c49bdd);
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.dark {
+  background: linear-gradient(145deg, #bd936ccf, #a87b54c2);
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.light .coordinate {
+  color: #583823;
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.dark .coordinate {
+  color: #fff0d3;
+  text-shadow: 0 1px 2px #422617;
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.last-move {
+  box-shadow:
+    inset 0 0 0 3px #f0cd7e,
+    inset 0 0 0 4px #6b461c;
+}
+
+.wood-courtyard .taj-site .training-board-panel .square.hinted {
+  box-shadow:
+    inset 0 0 0 3px #ffe3a0,
+    inset 0 0 0 5px #966324;
+}
+
+.wood-courtyard .taj-site .training-board-panel .square:is(.selected, .drag-over) {
+  box-shadow:
+    inset 0 0 0 3px #285d45,
+    inset 0 0 0 4px #dfc388;
+}
+
+.wood-courtyard .training-board-panel .legal-dot {
+  background: #244b36ae;
+}
+
+.wood-courtyard .training-board-panel .legal-capture {
+  border-color: #244b36ae;
+}
+
+.wood-courtyard .taj-site .court-navigation .nav-item {
+  --wood-tint: linear-gradient(#5e392232, #211007b8);
+  background:
+    var(--wood-tint),
+    var(--carved-wood) center 77% / 150% 410% no-repeat,
+    #54301f;
+  text-shadow: 0 1px 3px #160b06;
+  color: #ffebc2;
+  border-color: #cda165;
+  box-shadow:
+    inset 0 0 0 1px #2e180cb5,
+    inset 0 1px 2px #efba7c8c,
+    0 3px 0 #342015,
+    0 6px 9px #15090477;
+}
+
+.wood-courtyard .taj-site .court-navigation .nav-item.active {
+  --wood-tint: linear-gradient(#28674cbf, #123a2be6);
+  background:
+    var(--wood-tint),
+    var(--carved-wood) center 77% / 150% 410% no-repeat,
+    #285840;
+  border-color: #e4be79;
+}
+
+.wood-courtyard .taj-site .court-navigation .nav-item:hover {
+  filter: brightness(1.15);
+}
+
+.wood-courtyard .taj-site .court-navigation .nav-item:active {
+  transform: translateY(2px);
+}
+
+.wood-courtyard .taj-site .training-stages > button,
+.wood-courtyard .taj-site .training-stages > button:disabled:hover {
+  --stage-face: radial-gradient(ellipse at 40% 34%, #e6b879cb, #b9814fd9 70%, #674028eb);
+  --stage-ink: #301b0f;
+  --stage-glint: #ffe2a9bf;
+  background:
+    var(--stage-face),
+    var(--carved-wood) center 77% / 150% 410% no-repeat,
+    #754629;
+  color: var(--stage-ink);
+  text-shadow: 0 1px 0 var(--stage-glint);
+  box-shadow:
+    0 0 0 3px #684022,
+    0 4px 0 #362013,
+    0 8px 12px #160b0799,
+    inset 0 0 0 2px #60391e,
+    inset 0 4px 7px #37190dd9,
+    inset 0 -2px 3px #ffe0a29c;
+}
+
+.wood-courtyard .taj-site .training-stages > button::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #4b291b94;
+  border-bottom-color: #ffe4af80;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wood-courtyard .taj-site .training-stages > button:disabled {
+  --stage-face: radial-gradient(ellipse at 40% 34%, #c9a37dcd, #a6754cde 70%, #613d28ef);
+  color: var(--stage-ink);
+  filter: none;
+}
+
+.wood-courtyard .taj-site .training-stages > button.active {
+  --stage-face: radial-gradient(ellipse at 40% 34%, #3c6d50e6, #204434eb 70%, #13291f);
+  --stage-ink: #fff0c8;
+  --stage-glint: #b0be7e9c;
+  text-shadow: 0 -1px 1px #17271d;
+}
+
+.wood-courtyard
+  .taj-site
+  .training-stages
+  > button
+  :is(.court-stage-crest, .court-stage-state svg) {
+  filter: drop-shadow(0 1px 0 var(--stage-glint));
+}
+
+.wood-courtyard .taj-site .training-stages > button:focus-visible {
+  outline: 2px solid #fff0c8;
+  outline-offset: 5px;
+}
+
+.wood-courtyard .taj-site .aligned-court .training-breadcrumb {
+  display: flex;
+  min-height: 1.35em;
+}
+
+.wood-courtyard .taj-site .opening-puzzles-court .training-breadcrumb {
+  padding-block: 4px;
+}
+
+.wood-courtyard .taj-site :is(.opening-puzzles-court, .court-summary-page) {
+  --brass-frame: url('../assets/courtyard/brass-corner-frame.svg');
+  --brass-frame-shadow: 0 1px 0 #e2ab7080, 0 4px 0 #25150d, 0 9px 15px #180c08bb;
+}
+
+.wood-courtyard .taj-site .opening-puzzles-court
+  :is(.court-book, .milestone-card, .lesson-panel, .daily-card, .court-piece-shelf),
+.wood-courtyard .taj-site .opening-puzzles-court .training-board-panel > .board-wrap,
+.wood-courtyard .taj-site .court-summary-page
+  :is(.empty-state, .review-card, .review-explainer, .stat-card, .mastery-card, .weakest-card, .daily-card) {
+  border: 10px solid #533421;
+  border-image: var(--brass-frame) 32 / 2.4 stretch;
+  border-radius: 0;
+  box-shadow: var(--brass-frame-shadow);
+}
+
+.wood-courtyard .taj-site .opening-puzzles-court :is(.court-book, .lesson-panel)::before {
+  content: none;
+}
+
+.wood-courtyard .taj-site .opening-puzzles-court .court-atlas {
+  transform: none;
+}
+
+.wood-courtyard .taj-site .opening-puzzles-court .training-board-panel > .board-wrap {
+  border-width: 12px;
+}
+
+.wood-courtyard .taj-site .aligned-court > .training-stages {
+  min-height: 54px;
+}
+
+.wood-courtyard .taj-site .aligned-court > .puzzle-preview-track {
+  visibility: hidden;
+}
+
+.wood-courtyard .taj-site .training-page.aligned-court .lesson-panel.learn-layout {
+  height: auto;
+}
+
+.wood-courtyard .taj-site .learn-layout > .court-page-turn {
+  display: none;
+}
+
+.wood-courtyard .taj-site .learn-layout .lesson-content {
+  flex: 1 0 auto;
+  min-width: 0;
+  overflow: visible;
+  scrollbar-gutter: auto;
+  padding-right: 0;
+  overflow-wrap: anywhere;
+}
+
+.wood-courtyard .taj-site .learn-layout .lesson-top-controls {
+  container-type: inline-size;
+  padding: 0 0 16px;
+  margin-bottom: 16px;
+  border-top: 0;
+  border-bottom: 1px solid #b18c4a55;
+}
+
+.wood-courtyard .taj-site .lesson-top-controls .lesson-controls {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.wood-courtyard .taj-site .lesson-top-controls .lesson-controls > .button {
+  min-width: 0;
+  padding-inline: 7px;
+  font-size: clamp(14px, 8cqi, 18px);
+  overflow-wrap: anywhere;
+}
+
+.wood-courtyard .taj-site .learn-layout .lesson-bottom-note {
+  margin-top: 0;
+}
+
+.wood-courtyard .taj-site .learn-layout .move-sequence {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  gap: 4px;
+  padding: 7px;
+}
+
+.wood-courtyard .taj-site .learn-layout .move-sequence > div {
+  display: grid;
+  grid-template-columns: 2.4ch repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wood-courtyard .taj-site .learn-layout .move-sequence button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 1px;
+  font-size: 13px;
+}
+
+.wood-courtyard .taj-site .puzzle-picker {
+  align-items: center;
+}
+
+.wood-courtyard .taj-site .puzzle-picker::before {
+  content: '';
+  grid-area: 1 / 1;
+  aspect-ratio: 1;
+}
+
+.wood-courtyard .taj-site .puzzle-picker-actions {
+  grid-area: 1 / 1 / 2 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.wood-courtyard .taj-site .puzzle-picker-actions .button {
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px;
+  gap: 5px;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.wood-courtyard .taj-site .puzzle-solve-panel {
+  block-size: clamp(30rem, 64vh, 39rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.wood-courtyard .taj-site .puzzle-solve-panel > * {
+  flex-shrink: 0;
+}
+
+.wood-courtyard .taj-site .hint-button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.wood-courtyard .taj-site .board-player:has(> .court-board-hint-slot) {
+  position: relative;
+  min-height: 44px;
+}
+
+.wood-courtyard .court-board-hint-slot {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.wood-courtyard .taj-site .court-board-hint-slot .court-hint-row {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.wood-courtyard .court-board-hint-slot .court-hint-row > p {
+  display: none;
+}
+
+.wood-courtyard .taj-site .court-board-hint-slot .court-lantern {
+  width: 44px;
+  height: 48px;
+}
+
+.wood-courtyard .taj-site .court-board-hint-slot .court-lantern span {
+  bottom: 4px;
+  font-size: 9px;
+}
+
+.wood-courtyard .taj-site .sidebar.court-navigation {
+  container: court-nav / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.wood-courtyard .taj-site .court-navigation > .brand {
+  grid-area: 1 / 1;
+  justify-self: start;
+  min-width: 0;
+}
+
+.wood-courtyard .taj-site .court-navigation > .brand .brand-name {
+  display: block;
+  font-size: clamp(15px, 2.4cqi, 24px);
+}
+
+.wood-courtyard .taj-site .court-navigation > .court-menu {
+  grid-area: 1 / 2;
+}
+
+.wood-courtyard .taj-site .court-navigation > .topbar-actions {
+  grid-area: 1 / 3;
+  justify-self: end;
+  margin: 0;
+}
+
+@container court-nav (760px < width < 850px) {
+  .wood-courtyard .taj-site .court-navigation > .brand .brand-name {
+    display: none;
+  }
+}
+
+@container court-nav (max-width: 760px) {
+  .wood-courtyard .taj-site .court-navigation > .court-menu {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .wood-courtyard .taj-site .court-navigation > .court-menu > nav {
+    max-width: 560px;
+  }
+  .wood-courtyard .taj-site .court-navigation > .brand .brand-name {
+    font-size: clamp(12px, 5cqi, 22px);
+  }
+}
+
+@container court-nav (max-width: 340px) {
+  .wood-courtyard .taj-site .court-navigation > .brand {
+    gap: 5px;
+  }
+  .wood-courtyard .taj-site .court-navigation > .brand .brand-artwork {
+    width: 36px;
+    height: 31px;
+  }
+  .wood-courtyard .taj-site .court-navigation > .topbar-actions {
+    gap: 4px;
+  }
+  .wood-courtyard .taj-site .court-navigation :is(.theme-toggle, .top-avatar) {
+    width: 29px;
+    height: 29px;
+  }
+  .wood-courtyard .taj-site .court-navigation .streak-pill {
+    padding: 3px;
+    gap: 3px;
+  }
+  .wood-courtyard .taj-site .court-navigation .streak-pill > svg {
+    width: 13px;
+    height: 13px;
+  }
+  .wood-courtyard .taj-site .court-navigation .offline-label {
+    font-size: 0;
+    padding: 0;
+  }
+}
+
+@media (min-width: 901px) and (orientation: landscape) {
+  .wood-courtyard .taj-site .sidebar.court-navigation {
+    min-height: 80px;
+  }
+
+  .wood-courtyard .taj-site .aligned-court {
+    grid-template-areas:
+      'atlas stages scholar'
+      'atlas title scholar'
+      'atlas progress scholar'
+      'atlas board scholar';
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    padding-top: 20px;
+  }
+  .wood-courtyard .taj-site .aligned-court > .training-stages {
+    min-height: 62px;
+    margin: 0 auto 18px;
+  }
+  .wood-courtyard .taj-site .training-page.aligned-court > .training-heading {
+    margin-top: 0;
+  }
+  .wood-courtyard .taj-site .aligned-court > .training-grid {
+    display: contents;
+  }
+  .wood-courtyard .taj-site .aligned-court .court-atlas-column {
+    grid-area: atlas;
+  }
+  .wood-courtyard .taj-site .aligned-court .training-board-panel {
+    grid-area: board;
+    align-self: start;
+    margin: 0;
+  }
+  .wood-courtyard .taj-site .aligned-court .court-scholar {
+    grid-area: scholar;
+  }
+  .wood-courtyard .taj-site .training-page.aligned-court :is(.court-atlas-column, .court-scholar) {
+    margin-top: 0;
+    align-self: start;
+  }
+  .wood-courtyard .taj-site .aligned-court .lesson-panel.learn-layout {
+    min-height: var(--court-lesson-height, 0px);
+  }
+}
+
+@media (max-width: 900px), (orientation: portrait) {
+  .wood-courtyard .taj-site .aligned-court.puzzle-court .training-board-panel {
+    order: 0;
+  }
+  .wood-courtyard .taj-site .aligned-court.puzzle-court .court-atlas {
+    order: 1;
+  }
+  .wood-courtyard .taj-site .aligned-court.puzzle-court .court-milestones {
+    order: 3;
+  }
+  .wood-courtyard .taj-site .aligned-court.puzzle-court .court-piece-shelf {
+    order: 4;
+  }
+}

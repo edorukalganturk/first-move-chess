@@ -131,6 +131,11 @@ button:hover:not(:disabled) {
 .brand--stacked {
   width: 100%;
 }
+.brand--home {
+  padding: 0;
+  border: 0;
+  background: none;
+}
 .brand-artwork {
   display: block;
   flex-shrink: 0;
@@ -291,8 +296,21 @@ button:hover:not(:disabled) {
   color: var(--text-muted, #9a9f96);
   font-size: 14px;
 }
-.breadcrumb > span {
+.breadcrumb > .current {
   color: var(--text-muted, #586953);
+}
+.breadcrumb > button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+.breadcrumb > button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .topbar-actions {
   display: flex;
@@ -530,6 +548,29 @@ button:hover:not(:disabled) {
 }
 .square.light {
   background: #edeedc;
+}
+.square:not(:disabled) {
+  touch-action: none;
+  user-select: none;
+}
+.square.draggable-piece {
+  cursor: grab;
+}
+.square.drag-source > .chess-piece {
+  opacity: 0;
+}
+.square.drag-over {
+  box-shadow: inset 0 0 0 4px #d6a957;
+}
+.dragged-piece {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 5px #0005);
 }
 .square.dark {
   background: #87a17a;
@@ -1220,6 +1261,103 @@ button:hover:not(:disabled) {
   align-items: center;
   margin-bottom: 20px;
 }
+.dialog:has(.piece-set-picker) {
+  max-width: 760px;
+}
+.piece-set-picker {
+  border: 0;
+  min-width: 0;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.piece-set-picker--standalone {
+  margin-top: 0;
+}
+.piece-set-picker legend {
+  font-family: 'DM Serif Display', serif;
+  font-size: 23px;
+}
+.piece-set-picker > p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 8px 0 16px;
+}
+.piece-set-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.piece-set-choice {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.piece-set-choice.chosen {
+  border-color: #b39352;
+  box-shadow: inset 0 0 0 1px #b39352;
+}
+.piece-set-choice:focus-within {
+  outline: 3px solid #d6a957;
+  outline-offset: 3px;
+}
+.piece-set-choice input {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  accent-color: #476b50;
+  width: 16px;
+  height: 16px;
+}
+.piece-set-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.piece-set-name svg {
+  flex-shrink: 0;
+  color: #b39352;
+}
+.piece-set-material {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 5px 0 12px;
+}
+.piece-set-preview {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  background: #c9c5a7;
+  border-radius: 8px;
+  padding: 8px 4px;
+}
+.piece-set-preview .chess-piece {
+  width: 100%;
+  height: 44px;
+  object-fit: contain;
+}
+.heritage-piece {
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (max-width: 560px) {
+  .piece-set-options {
+    grid-template-columns: 1fr;
+  }
+}
 .dialog-heading h2 {
   font-size: 29px;
 }
@@ -1392,7 +1530,7 @@ button:hover:not(:disabled) {
   gap: 30px;
   margin-bottom: 20px;
 }
-.training-stages > span {
+.training-stages > button {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1410,15 +1548,15 @@ button:hover:not(:disabled) {
   background: var(--surface-soft, #eef1e6);
   border: 1px solid var(--theme-border, #e3e8d9);
 }
-.training-stages > span.active {
+.training-stages > button.active {
   color: var(--text-accent, #536f43);
 }
-.training-stages > span.active i {
+.training-stages > button.active i {
   background: #dde9cf;
   border-color: var(--theme-border, #cedcbb);
   color: var(--text-accent, #597449);
 }
-.training-stages > span.complete {
+.training-stages > button.complete {
   color: var(--text-muted, #7d9470);
 }
 .training-page > .progress-track {
@@ -1504,6 +1642,58 @@ button:hover:not(:disabled) {
   padding: 27px 25px;
   margin-top: 47px;
   min-height: 385px;
+}
+.lesson-panel.learn-layout {
+  display: flex;
+  flex-direction: column;
+  height: clamp(480px, 72svh, 680px);
+  min-height: 0;
+}
+.lesson-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+}
+.lesson-content > p {
+  font-size: 14px;
+  color: var(--text-muted, #8f9983);
+  line-height: 1.9;
+  margin-top: 14px;
+}
+.lesson-footer {
+  flex-shrink: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.lesson-footer .lesson-controls {
+  height: 56px;
+}
+.lesson-footer .lesson-controls > .button {
+  height: 56px;
+  min-height: 56px;
+  padding: 10px 12px;
+}
+.lesson-footer .lesson-controls > .primary {
+  white-space: normal;
+  line-height: 1.2;
+  gap: 8px;
+}
+.lesson-footer .lesson-controls > .primary svg {
+  flex-shrink: 0;
+}
+.lesson-footer .lesson-controls > .primary:hover {
+  transform: none;
+}
+.training-stages > button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.training-stages > button:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
 }
 .lesson-kicker {
   display: flex;
@@ -2684,7 +2874,7 @@ button:hover:not(:disabled) {
     gap: 7px;
     margin-bottom: 18px;
   }
-  .training-stages > span {
+  .training-stages > button {
     font-size: 12px;
     gap: 4px;
   }
@@ -2693,7 +2883,7 @@ button:hover:not(:disabled) {
     height: 19px;
     font-size: 11px;
   }
-  .training-stages > span > svg {
+  .training-stages > button > svg {
     width: 12px;
   }
   .training-grid {
@@ -3070,7 +3260,7 @@ button:hover:not(:disabled) {
   .training-stages {
     gap: 3px;
   }
-  .training-stages > span {
+  .training-stages > button {
     font-size: 11px;
     gap: 3px;
   }
@@ -3611,7 +3801,7 @@ button:hover:not(:disabled) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 3px;
   }
-  .training-stages > span {
+  .training-stages > button {
     flex-direction: column;
     gap: 7px;
     font-size: 11px;
@@ -3705,4 +3895,49 @@ button:hover:not(:disabled) {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Clickable lesson path and stage navigation. */
+.training-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.training-breadcrumb > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.training-breadcrumb button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  text-align: left;
+}
+.training-breadcrumb button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.training-stages > button {
+  padding: 7px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-family: inherit;
+}
+.training-stages > button:hover {
+  background: var(--surface-soft, #eef1e6);
+  color: var(--text);
+}
+.training-stages > button:focus-visible,
+.training-breadcrumb button:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
 }

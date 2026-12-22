@@ -1,4 +1,10 @@
-import { useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import { Chess, type Square } from 'chess.js';
 import {
   ArrowLeft,
@@ -6,13 +12,15 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Layers3,
   Lightbulb,
   Shuffle,
   Target,
   Trophy,
 } from 'lucide-react';
 import { validateMove } from '../domain/chess';
+import { translatedMove } from '../domain/lesson-copy';
+import { getVariation } from '../domain/openings';
+import { useLanguage } from '../ui/Language';
 import {
   resolveMixedPuzzleAnswer,
   type MixedPracticeQuestion,
@@ -21,84 +29,82 @@ import {
 import { recordAttempt, type ProgressState } from '../domain/progress';
 import { ChessBoard } from './ChessBoard';
 import { ChessPiece } from './ChessPiece';
+import { HintLantern, CourtPageTurn, CourtSeal } from './TajCourtyard';
 import '../ui/mixed-practice.css';
 
 export interface MixedPracticeCardProps {
+  puzzleLabels?: boolean;
   positionCount: number;
   openingCount: number;
   variationCount: number;
   onStart: () => void;
-  onLearn: () => void;
 }
 
 export function MixedPracticeCard({
+  puzzleLabels = false,
   positionCount,
   openingCount,
   variationCount,
   onStart,
-  onLearn,
 }: MixedPracticeCardProps) {
+  const { language, t } = useLanguage();
   const available = positionCount > 0;
   const roundSize = Math.min(10, positionCount);
 
   return (
-    <section className="mixed-practice-card" aria-labelledby="mixed-practice-card-title">
-      <div className="mixed-card-art" aria-hidden="true">
-        <Shuffle size={30} strokeWidth={1.6} />
-        <span />
-        <span />
-        <span />
+    <section className="lesson-panel puzzle-mix" aria-labelledby="mixed-practice-card-title">
+      <div className="lesson-kicker">
+        <Shuffle size={17} aria-hidden="true" />
+        {t(puzzleLabels ? 'Mixed puzzles' : 'Mixed practice').toLocaleUpperCase(language)}
       </div>
-      <div className="mixed-card-copy">
-        <div className="mixed-kicker">RECOGNIZE THE IDEA</div>
-        <h2 id="mixed-practice-card-title">Mixed opening practice</h2>
-        <p>
-          {available
-            ? 'A fresh mix from the openings you’ve learned. Read the position, remember the idea, and play your move.'
-            : 'Learn an opening first, then come back to recognize its ideas in a fresh mix of positions.'}
-        </p>
-        {available && (
-          <div className="mixed-card-meta" aria-label="Your mixed practice pool">
-            <span>
-              <Target size={16} aria-hidden="true" /> {positionCount}{' '}
-              {positionCount === 1 ? 'position' : 'positions'}
-            </span>
-            <span>
-              <BookOpen size={16} aria-hidden="true" /> {openingCount}{' '}
-              {openingCount === 1 ? 'opening' : 'openings'}
-            </span>
-            <span>
-              <Layers3 size={16} aria-hidden="true" /> {variationCount}{' '}
-              {variationCount === 1 ? 'variation' : 'variations'}
-            </span>
-          </div>
-        )}
-        {available && variationCount === 1 && (
-          <p className="mixed-card-note">
-            One learned variation is enough to start. Your positions will be shuffled.
+      <h2 id="mixed-practice-card-title">{t('Shuffle your openings')}</h2>
+      {available ? (
+        <>
+          <p>
+            {t('{positions} positions from {variations} in {openings}. {size} per round.', {
+              positions: positionCount,
+              variations: t(variationCount === 1 ? '{count} line' : '{count} lines', {
+                count: variationCount,
+              }),
+              openings: t(openingCount === 1 ? '{count} opening' : '{count} openings', {
+                count: openingCount,
+              }),
+              size: roundSize,
+            })}
           </p>
-        )}
-      </div>
-      <div className="mixed-card-actions">
-        <button type="button" className="button primary" onClick={available ? onStart : onLearn}>
-          {available ? 'Start mixed practice' : 'Learn your first opening'}
-          <ArrowRight size={18} aria-hidden="true" />
-        </button>
-        <span>
-          {available
-            ? `${roundSize} unique ${roundSize === 1 ? 'position' : 'positions'} per round`
-            : 'Understand the moves. Then make them yours.'}
-        </span>
-      </div>
+          <div className="lesson-footer">
+            <button type="button" className="button primary" onClick={onStart}>
+              {t(puzzleLabels ? 'Start mixed puzzles' : 'Start mixed practice')}{' '}
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+        </>
+      ) : (
+        <p>
+          {t(
+            puzzleLabels
+              ? 'Complete Recall in any opening to unlock mixed puzzles.'
+              : 'Complete Recall in any opening to unlock mixed practice.',
+          )}
+        </p>
+      )}
     </section>
   );
 }
 
 export interface MixedPracticeProps {
   questions: MixedPracticeQuestion[];
+  boardHint?: boolean;
   updateProgress: Dispatch<SetStateAction<ProgressState>>;
   onExit: () => void;
-  onRestart: () => void;
+  onRestart?: () => void;
+  daily?: {
+    label: string;
+    streak: number;
+    wasAssisted: (ply: number) => boolean;
+    onAssistance: (ply: number) => void;
+    onAnswer: (ply: number, firstTry: boolean) => void;
+  };
 }
 
 interface SolvedPosition {
@@ -108,10 +114,13 @@ interface SolvedPosition {
 
 export function MixedPractice({
   questions,
+  boardHint = false,
   updateProgress,
   onExit,
   onRestart,
+  daily,
 }: MixedPracticeProps) {
+  const { language, t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<SolvedPosition[]>([]);
   const [practicedVariations, setPracticedVariations] = useState<string[]>([]);
@@ -140,7 +149,7 @@ export function MixedPractice({
     setResults([]);
     setPracticedVariations([]);
     setIndex(0);
-    onRestart();
+    onRestart?.();
   }
 
   if (total === 0) {
@@ -149,10 +158,14 @@ export function MixedPractice({
         <div className="empty-icon">
           <BookOpen size={32} aria-hidden="true" />
         </div>
-        <h1>Your next idea starts with a lesson.</h1>
-        <p>Learn an opening variation to fill your mixed practice with positions you understand.</p>
+        <h1>{t('Your next idea starts with a lesson.')}</h1>
+        <p>
+          {t(
+            'Learn an opening variation to fill your mixed practice with positions you understand.',
+          )}
+        </p>
         <button type="button" className="button primary" onClick={onExit}>
-          Back to puzzles <ArrowRight size={18} aria-hidden="true" />
+          {t('Back to puzzles')} <ArrowRight size={18} aria-hidden="true" />
         </button>
       </section>
     );
@@ -161,38 +174,56 @@ export function MixedPractice({
   if (!question) {
     return (
       <section className="mixed-practice mixed-summary completion">
+        <CourtSeal />
         <div className="completion-art">
           <Trophy size={42} strokeWidth={1.5} aria-hidden="true" />
         </div>
-        <div className="mixed-kicker">A LITTLE PRACTICE, LASTING IDEAS</div>
-        <h1>Round complete.</h1>
-        <p>You recognized positions from your repertoire and put the ideas into play.</p>
+        <div className="mixed-kicker">
+          {daily
+            ? t(daily.label)
+            : t('A little practice, lasting ideas').toLocaleUpperCase(language)}
+        </div>
+        <h1>{t(daily ? 'Daily review complete.' : 'Round complete.')}</h1>
+        <p>
+          {daily
+            ? t('We scheduled your next review for each position.')
+            : t('You recognized positions from your repertoire and put the ideas into play.')}
+        </p>
         <dl className="mixed-summary-stats">
           <div>
             <dd>
               {results.length}
               <span> / {total}</span>
             </dd>
-            <dt>Positions solved</dt>
+            <dt>{t('Positions solved')}</dt>
           </div>
           <div>
             <dd>{accuracy}%</dd>
-            <dt>First-try accuracy</dt>
+            <dt>{t('First-try accuracy')}</dt>
           </div>
           <div>
-            <dd>{practicedVariations.length}</dd>
-            <dt>Variations practiced</dt>
+            <dd>{daily ? daily.streak : practicedVariations.length}</dd>
+            <dt>{t(daily ? 'Day streak' : 'Variations practiced')}</dt>
           </div>
         </dl>
         <p className="mixed-summary-note">
-          First-try accuracy counts moves played correctly without a hint or an earlier mistake.
+          {t(
+            'First-try accuracy counts moves played correctly without a hint or an earlier mistake.',
+          )}
         </p>
         <div className="mixed-summary-actions">
-          <button type="button" className="button primary" onClick={restart}>
-            <Shuffle size={18} aria-hidden="true" /> Practice another mix
-          </button>
-          <button type="button" className="button secondary" onClick={onExit}>
-            Back to puzzles <ArrowRight size={18} aria-hidden="true" />
+          {onRestart && (
+            <button type="button" className="button primary" onClick={restart}>
+              <Shuffle size={18} aria-hidden="true" /> {t('Practice another mix')}
+            </button>
+          )}
+          <button
+            type="button"
+            className={`button ${daily ? 'primary' : 'secondary'}`}
+            onClick={onExit}
+          >
+            {t(daily ? 'Back to review' : 'Back to puzzles')}{' '}
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
       </section>
@@ -200,26 +231,35 @@ export function MixedPractice({
   }
 
   return (
-    <div className="mixed-practice training-page">
+    <div className={`mixed-practice training-page${daily ? ' daily-review' : ''}`}>
       <button type="button" className="back-link" onClick={onExit}>
-        <ArrowLeft size={17} aria-hidden="true" /> Back to puzzles
+        <ArrowLeft size={17} aria-hidden="true" /> {t(daily ? 'Back to review' : 'Back to puzzles')}
       </button>
       <div className="training-heading">
         <div>
           <div className="mixed-kicker">
-            <Shuffle size={16} aria-hidden="true" /> MIXED OPENING PRACTICE
+            {daily ? (
+              <BookOpen size={16} aria-hidden="true" />
+            ) : (
+              <Shuffle size={16} aria-hidden="true" />
+            )}
+            {t(daily ? 'Daily review' : 'Mixed opening practice').toLocaleUpperCase(language)}
           </div>
-          <h1>Play from memory.</h1>
-          <p>{question.focus.side} to move. Play a move you’ve learned.</p>
+          <h1>{t(daily ? question.focus.openingName : 'Play from memory.')}</h1>
+          <p>
+            {daily
+              ? t(daily.label)
+              : t('{side} to move. Play a move you’ve learned.', { side: t(question.focus.side) })}
+          </p>
         </div>
         <span className="badge mixed-round-count">
-          Position {index + 1} of {total}
+          {t('Position {current} of {total}', { current: index + 1, total })}
         </span>
       </div>
       <div
         className="progress-track mixed-round-progress"
         role="progressbar"
-        aria-label="Positions solved this round"
+        aria-label={t('Positions solved this round')}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={results.length}
@@ -229,8 +269,10 @@ export function MixedPractice({
       <MixedPracticePosition
         key={question.puzzle.id}
         question={question}
+        boardHint={boardHint}
         updateProgress={updateProgress}
         lastPosition={index + 1 === total}
+        daily={daily}
         onAttempt={rememberAttempt}
         onSolved={rememberSolved}
         onNext={() => setIndex((current) => current + 1)}
@@ -241,8 +283,10 @@ export function MixedPractice({
 
 interface PositionProps {
   question: MixedPracticeQuestion;
+  boardHint: boolean;
   updateProgress: Dispatch<SetStateAction<ProgressState>>;
   lastPosition: boolean;
+  daily?: MixedPracticeProps['daily'];
   onAttempt: (variationId: string) => void;
   onSolved: (result: SolvedPosition) => void;
   onNext: () => void;
@@ -256,15 +300,28 @@ interface PositionFeedback {
 
 function MixedPracticePosition({
   question,
+  boardHint,
   updateProgress,
   lastPosition,
+  daily,
   onAttempt,
   onSolved,
   onNext,
 }: PositionProps) {
+  const { language, t } = useLanguage();
   const { puzzle, focus } = question;
   const [fen, setFen] = useState(puzzle.fen);
   const [matchedSource, setMatchedSource] = useState<MixedPuzzleSource | null>(null);
+  const focusVariation = getVariation(focus.variationId);
+  const focusMove = focusVariation
+    ? translatedMove(language, focusVariation, focus.ply, t)
+    : focus.move;
+  const matchedVariation = matchedSource && getVariation(matchedSource.variationId);
+  const matchedMove =
+    matchedSource &&
+    (matchedVariation
+      ? translatedMove(language, matchedVariation, matchedSource.ply, t)
+      : matchedSource.move);
   const [lastMove, setLastMove] = useState<{ from: Square; to: Square } | null>(null);
   const [feedback, setFeedback] = useState<PositionFeedback | null>(null);
   const [hintVisible, setHintVisible] = useState(false);
@@ -272,7 +329,7 @@ function MixedPracticePosition({
   const solvedLock = useRef(false);
   const nextLock = useRef(false);
   const legalAttempts = useRef(0);
-  const assisted = useRef(false);
+  const assisted = useRef(daily?.wasAssisted(focus.ply) ?? false);
   const side = focus.side;
   const opponent = side === 'White' ? 'Black' : 'White';
   const hintSquare = useMemo(() => {
@@ -286,8 +343,9 @@ function MixedPracticePosition({
   function showHint() {
     if (solvedLock.current) return;
     assisted.current = true;
+    daily?.onAssistance(focus.ply);
     setHintVisible(true);
-    setFeedback({ kind: 'hint', title: 'Look for the idea.', body: focus.move.hint });
+    setFeedback({ kind: 'hint', title: 'Look for the idea.', body: 'hint' });
   }
 
   function submitMove(from: Square, to: Square) {
@@ -297,7 +355,7 @@ function MixedPracticePosition({
       setFeedback({
         kind: 'illegal',
         title: 'That move isn’t legal here.',
-        body: 'Select a piece and choose one of its highlighted destinations.',
+        body: 'Drag a piece to a highlighted square, or select the piece and its destination.',
       });
       return;
     }
@@ -309,12 +367,13 @@ function MixedPracticePosition({
 
     if (!source) {
       assisted.current = true;
+      daily?.onAssistance(focus.ply);
       onAttempt(focus.variationId);
       updateProgress((previous) =>
-        recordAttempt(previous, focus.variationId, false, true, attemptTime),
+        recordAttempt(previous, focus.variationId, false, true, attemptTime, !daily),
       );
       setHintVisible(true);
-      setFeedback({ kind: 'hint', title: 'Try the idea again.', body: focus.move.hint });
+      setFeedback({ kind: 'hint', title: 'Try the idea again.', body: 'hint' });
       return;
     }
 
@@ -322,7 +381,7 @@ function MixedPracticePosition({
     const wasAssisted = assisted.current;
     onAttempt(source.variationId);
     updateProgress((previous) =>
-      recordAttempt(previous, source.variationId, true, wasAssisted, attemptTime),
+      recordAttempt(previous, source.variationId, true, wasAssisted, attemptTime, !daily),
     );
     setFen(validation.fen);
     setLastMove({ from, to });
@@ -333,6 +392,7 @@ function MixedPracticePosition({
       body: 'You remembered a move from your learned repertoire.',
     });
     onSolved({ puzzleId: puzzle.id, firstTry });
+    daily?.onAnswer(focus.ply, firstTry);
   }
 
   function nextPosition() {
@@ -349,8 +409,8 @@ function MixedPracticePosition({
             <ChessPiece type="k" color={side === 'White' ? 'b' : 'w'} />
           </span>
           <div>
-            <strong>The other side</strong>
-            <span>{opponent} pieces</span>
+            <strong>{t('The other side')}</strong>
+            <span>{t(opponent === 'White' ? 'White pieces' : 'Black pieces')}</span>
           </div>
         </div>
         <ChessBoard
@@ -366,14 +426,17 @@ function MixedPracticePosition({
             <ChessPiece type="k" color={side === 'White' ? 'w' : 'b'} />
           </span>
           <div>
-            <strong>You</strong>
-            <span>{side} pieces</span>
+            <strong>{t('You')}</strong>
+            <span>{t(side === 'White' ? 'White pieces' : 'Black pieces')}</span>
           </div>
-          <span className="player-tag">{matchedSource ? 'Well played' : 'Your move'}</span>
+          <span className="player-tag">{t(matchedSource ? 'Well played' : 'Your move')}</span>
+          {boardHint && <div className="court-board-hint-slot" />}
         </div>
         <div className="board-help">
-          <span>{matchedSource ? 'Position solved' : `${side} to move`}</span>
-          <span>Tap a piece → tap a square</span>
+          <span>
+            {matchedSource ? t('Position solved') : t('{side} to move', { side: t(side) })}
+          </span>
+          <span>{t('Drag a piece, or tap → tap')}</span>
         </div>
         {feedback && (
           <div
@@ -387,65 +450,81 @@ function MixedPracticePosition({
               <Lightbulb size={20} aria-hidden="true" />
             )}
             <div>
-              <strong>{feedback.title}</strong>
-              <p>{feedback.body}</p>
+              <strong>{t(feedback.title)}</strong>
+              <p>{feedback.body === 'hint' ? focusMove.hint : t(feedback.body)}</p>
             </div>
           </div>
         )}
       </div>
-      <section className="lesson-panel mixed-lesson-panel" aria-labelledby="mixed-position-title">
-        <div className="lesson-kicker">
-          <Target size={17} aria-hidden="true" />{' '}
-          {matchedSource ? 'THE IDEA YOU REMEMBERED' : 'READ THE POSITION'}
-        </div>
-        <h2 id="mixed-position-title">
-          {matchedSource ? matchedSource.move.title : `${side} to move. What would you play?`}
-        </h2>
-        {matchedSource ? (
-          <>
-            <div className="mixed-source" aria-label="Opening revealed">
-              <span>{matchedSource.openingName}</span>
-              <strong>{matchedSource.variationName}</strong>
-            </div>
-            <span className="move-badge">{matchedSource.move.san}</span>
-            <p>{matchedSource.move.explanation}</p>
-            <button
-              type="button"
-              className={`why-button ${whyOpen ? 'open' : ''}`}
-              aria-expanded={whyOpen}
-              aria-controls="mixed-move-why"
-              onClick={() => setWhyOpen((open) => !open)}
-            >
-              <Lightbulb size={18} aria-hidden="true" /> Why this move?{' '}
-              <ChevronDown size={17} aria-hidden="true" />
-            </button>
-            {whyOpen && (
-              <div className="why-explanation" id="mixed-move-why">
-                <span>THE IDEA BEHIND THE MOVE</span>
-                <p>{matchedSource.move.why}</p>
-              </div>
+      <div className="court-scholar">
+        <section className="lesson-panel mixed-lesson-panel" aria-labelledby="mixed-position-title">
+          <CourtPageTurn page={`${Boolean(matchedSource)}-${whyOpen}`} />
+          <div className="lesson-kicker">
+            <Target size={17} aria-hidden="true" />{' '}
+            {t(matchedSource ? 'The idea you remembered' : 'Read the position').toLocaleUpperCase(
+              language,
             )}
-            <button type="button" className="button primary" onClick={nextPosition}>
-              {lastPosition ? 'Finish round' : 'Next position'}{' '}
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </>
-        ) : (
-          <>
-            <p>
-              Look for a move you’ve learned. Think about what it develops, protects, or prepares.
-            </p>
-            <div className="mixed-position-note">
-              <Shuffle size={20} aria-hidden="true" />
-              <span>The opening is revealed after you play a move from your repertoire.</span>
-            </div>
-            <button type="button" className="button secondary hint-button" onClick={showHint}>
-              <Lightbulb size={18} aria-hidden="true" />{' '}
-              {hintVisible ? 'Read the hint again' : 'Show a hint'}
-            </button>
-          </>
-        )}
-      </section>
+          </div>
+          <h2 id="mixed-position-title">
+            {matchedMove
+              ? matchedMove.title
+              : t('{side} to move. What would you play?', { side: t(side) })}
+          </h2>
+          {matchedSource && matchedMove ? (
+            <>
+              <div className="mixed-source" aria-label={t('Opening revealed')}>
+                <span>{t(matchedSource.openingName)}</span>
+                <strong>{t(matchedSource.variationName)}</strong>
+              </div>
+              <span className="move-badge">{matchedMove.san}</span>
+              <p>{matchedMove.explanation}</p>
+              <button
+                type="button"
+                className={`why-button ${whyOpen ? 'open' : ''}`}
+                aria-expanded={whyOpen}
+                aria-controls="mixed-move-why"
+                onClick={() => setWhyOpen((open) => !open)}
+              >
+                <Lightbulb size={18} aria-hidden="true" /> {t('Why this move?')}{' '}
+                <ChevronDown size={17} aria-hidden="true" />
+              </button>
+              {whyOpen && (
+                <div className="why-explanation" id="mixed-move-why">
+                  <span>{t('The idea behind the move').toLocaleUpperCase(language)}</span>
+                  <p>{matchedMove.why}</p>
+                </div>
+              )}
+              <button type="button" className="button primary" onClick={nextPosition}>
+                {t(
+                  lastPosition ? (daily ? 'Finish daily review' : 'Finish round') : 'Next position',
+                )}{' '}
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </>
+          ) : (
+            <>
+              <p>
+                {t(
+                  'Look for a move you’ve learned. Think about what it develops, protects, or prepares.',
+                )}
+              </p>
+              {!daily && (
+                <div className="mixed-position-note">
+                  <Shuffle size={20} aria-hidden="true" />
+                  <span>
+                    {t('The opening is revealed after you play a move from your repertoire.')}
+                  </span>
+                </div>
+              )}
+              <button type="button" className="button secondary hint-button" onClick={showHint}>
+                <Lightbulb size={18} aria-hidden="true" />{' '}
+                {t(hintVisible ? 'Read the hint again' : 'Show a hint')}
+              </button>
+            </>
+          )}
+        </section>
+        <HintLantern onClick={showHint} lit={hintVisible} disabled={Boolean(matchedSource)} />
+      </div>
     </div>
   );
 }

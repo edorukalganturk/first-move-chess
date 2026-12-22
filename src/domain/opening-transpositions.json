@@ -1,0 +1,80 @@
+{
+  "ruy-lopez-steinitz": [
+    {
+      "afterPly": 12,
+      "name": "Berlin Defense · Hedgehog",
+      "explanation": "The Steinitz move order has reached a position also found through the Berlin Defense. Different opening routes can lead to the same plans.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. d4 Bd7 6. Nc3 Be7"
+    }
+  ],
+  "scotch-gambit": [
+    {
+      "afterPly": 12,
+      "name": "Italian Game · Scotch Gambit",
+      "explanation": "This Advance line now reaches a position also catalogued under the Italian Game. Its name changes with the route; the board position is the same.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 exd4 5. e5 d5 6. Bb5 Ne4"
+    }
+  ],
+  "reti-accepted": [
+    {
+      "afterPly": 11,
+      "name": "Queen’s Gambit Accepted",
+      "explanation": "Playing d4 turns this Réti route into a Queen’s Gambit Accepted position. The opening names describe different routes to the same central contest.",
+      "referencePgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O"
+    }
+  ],
+  "vienna-falkbeer-quiet": [
+    {
+      "afterPly": 6,
+      "name": "Four Knights Game",
+      "explanation": "Both sides have developed both knights. Your Vienna move order now reaches the Four Knights; use the central development ideas you know.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6"
+    },
+    {
+      "afterPly": 9,
+      "name": "Giuoco Pianissimo · Italian Four Knights",
+      "explanation": "With d3 supporting e4, this quiet Vienna route joins the Italian Four Knights. The bishop and pawn setup matters more than the original move order.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3"
+    }
+  ],
+  "vienna-anderssen": [
+    {
+      "afterPly": 11,
+      "name": "Giuoco Pianissimo",
+      "explanation": "This Vienna route joins a quiet Italian position. The same position also appears in the Falkbeer quiet line and the Italian Four Knights lesson.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. O-O Bc5 5. Nc3 d6 6. d3"
+    }
+  ],
+  "four-knights-italian": [
+    {
+      "afterPly": 10,
+      "name": "Giuoco Pianissimo",
+      "explanation": "The quiet bishop setup joins the Italian Game. The Vienna routes can reach this same position through a different order of development.",
+      "referencePgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 Nf6 5. O-O O-O"
+    }
+  ],
+  "nimzo-indian-three-knights-central": [
+    {
+      "afterPly": 8,
+      "name": "Queen’s Gambit Declined · Ragozin Defense",
+      "explanation": "The move ...d5 joins a Ragozin position. You can understand this position through either the Nimzo move order or the Queen’s Gambit Declined.",
+      "referencePgn": "1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4"
+    }
+  ],
+  "vienna-stanley-f4": [
+    {
+      "afterPly": 12,
+      "name": "King’s Gambit Declined · Classical setup",
+      "explanation": "These two move orders reach the same position. Compare their development plans; recognizing the shared position is more useful than memorizing it twice.",
+      "relatedLineId": "kings-gambit-classical-declined"
+    }
+  ],
+  "kings-gambit-classical-declined": [
+    {
+      "afterPly": 12,
+      "name": "Vienna Game · Stanley f4 setup",
+      "explanation": "These two move orders reach the same position. Compare their development plans; recognizing the shared position is more useful than memorizing it twice.",
+      "relatedLineId": "vienna-stanley-f4"
+    }
+  ]
+}

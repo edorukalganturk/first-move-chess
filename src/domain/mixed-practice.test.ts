@@ -4,12 +4,14 @@ import { createPosition } from './chess';
 import {
   buildMixedPuzzlePool,
   createMixedPracticeSession,
+  getUnlockedMixedPuzzlePool,
   resolveMixedPuzzleAnswer,
 } from './mixed-practice';
 import type { MixedPracticeQuestion, MixedPuzzle } from './mixed-practice';
 import { getOpening, italianOpening } from './openings';
 import { createInitialProgress, markLearned } from './progress';
 import type { LessonMove, Opening, Variation } from './types';
+import { progressId } from './catalog-identity';
 
 const piano = italianOpening.variations.find((variation) => variation.id === 'giuoco-piano')!;
 const pianissimo = italianOpening.variations.find(
@@ -71,6 +73,40 @@ function diversePool(): MixedPuzzle[] {
 }
 
 describe('learned mixed puzzle pool', () => {
+  it('uses learned third and later variations in Puzzles without removing the first two lessons', () => {
+    const catalog = [italianOpening, sicilian];
+    const taught = catalog.flatMap((opening) => opening.variations.slice(0, 4));
+    const progress = progressFor(...taught.map((variation) => variation.id));
+    for (const variation of taught) {
+      progress.variations[progressId(variation.id)].completedStages = ['learn', 'understand', 'recall'];
+    }
+    const pool = getUnlockedMixedPuzzlePool(catalog, progress);
+    expect(pool.length).toBeGreaterThan(0);
+    const allowed = new Set(
+      catalog.flatMap((opening) => opening.variations.slice(2, 4).map((variation) => variation.id)),
+    );
+    expect(
+      pool.every((puzzle) => puzzle.sources.every((source) => allowed.has(source.variationId))),
+    ).toBe(true);
+    expect(new Set(pool.flatMap((puzzle) => puzzle.sources.map((source) => source.side)))).toEqual(
+      new Set(['White', 'Black']),
+    );
+    for (const opening of catalog) {
+      for (const variation of opening.variations.slice(0, 2)) {
+        expect(
+          buildMixedPuzzlePool([opening], progress).some((puzzle) =>
+            puzzle.sources.some((source) => source.variationId === variation.id),
+          ),
+        ).toBe(true);
+        expect(createPosition(variation.moves, 0).history()).toEqual([]);
+      }
+    }
+    const firstTwoIds = catalog.flatMap((opening) =>
+      opening.variations.slice(0, 2).map((variation) => variation.id),
+    );
+    expect(getUnlockedMixedPuzzlePool(catalog, progressFor(...firstTwoIds))).toEqual([]);
+  });
+
   it('has no questions without both a published variation and learned progress', () => {
     expect(buildMixedPuzzlePool([], progressFor(piano.id))).toEqual([]);
     expect(buildMixedPuzzlePool([italianOpening], createInitialProgress())).toEqual([]);

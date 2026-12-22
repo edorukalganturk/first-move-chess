@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chessmahal.app",
+      "sha256_cert_fingerprints": [
+        "8B:5C:93:83:23:34:8D:66:62:56:91:5F:78:11:76:4E:E9:EF:2F:4B:54:D2:A1:8B:3A:B3:D6:74:22:B1:55:6F"
+      ]
+    }
+  }
+]

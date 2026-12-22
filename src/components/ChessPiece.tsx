@@ -1,12 +1,31 @@
 import type { Color, PieceSymbol } from 'chess.js';
+import { usePieceSet } from '../ui/PieceSetContext';
+import { pieceAsset } from '../ui/pieceSets';
+import type { PieceSetId } from '../ui/pieceSets';
+import { CarvedPiece } from './CarvedPiece';
 
 interface ChessPieceProps {
   type: PieceSymbol;
   color: Color;
+  setId?: PieceSetId;
 }
 
 /** Small, original Staunton silhouettes, with a shared bevel and base. */
-export function ChessPiece({ type, color }: ChessPieceProps) {
+export function ChessPiece({ type, color, setId }: ChessPieceProps) {
+  const { pieceSet } = usePieceSet();
+  const id = setId ?? pieceSet;
+  if (id === 'carved-wood') return <CarvedPiece type={type} color={color} />;
+  if (id !== 'classic')
+    return (
+      <img
+        className="chess-piece heritage-piece"
+        data-piece-set={id}
+        src={pieceAsset(id, color, type)}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+      />
+    );
   const fill = color === 'w' ? '#fffaf0' : '#223833';
   const stroke = color === 'w' ? '#34423b' : '#10241e';
   const detail = color === 'w' ? '#857c68' : '#769087';

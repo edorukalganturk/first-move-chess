@@ -1,3 +1,6 @@
+import references from './opening-references.json';
+import transpositions from './opening-transpositions.json';
+import { progressId, sharedLineAliases } from './catalog-identity';
 import type { Opening, Variation } from './types';
 import { italianVariations } from './opening-data/italian';
 import { ruyLopezVariations } from './opening-data/ruy-lopez';
@@ -20,7 +23,7 @@ import { dutchVariations } from './opening-data/dutch';
 import { nimzoIndianVariations } from './opening-data/nimzo-indian';
 import { grunfeldVariations } from './opening-data/grunfeld';
 
-export const italianOpening: Opening = {
+const italianOpeningData: Opening = {
   id: 'italian-game',
   name: 'Italian Game',
   subtitle: 'A beautiful place to begin',
@@ -34,8 +37,8 @@ export const italianOpening: Opening = {
   available: true,
 };
 
-export const openings: Opening[] = [
-  italianOpening,
+const catalog: Opening[] = [
+  italianOpeningData,
   {
     id: 'ruy-lopez',
     name: 'Ruy Lopez',
@@ -278,6 +281,41 @@ export const openings: Opening[] = [
     available: true,
   },
 ];
+
+const referenceIndex = references as Record<
+  string,
+  { name: string; eco: string; pgn: string; url: string; titleKind: 'variation' | 'lesson' }
+>;
+const transpositionIndex = transpositions as Record<
+  string,
+  NonNullable<Variation['transpositions']>
+>;
+export const openings: Opening[] = catalog.map((opening) => ({
+  ...opening,
+  variations: opening.variations.map((variation) => ({
+    ...variation,
+    reference: referenceIndex[variation.id],
+    titleKind: referenceIndex[variation.id]?.titleKind,
+    sharedLineId:
+      variation.id in sharedLineAliases || Object.values(sharedLineAliases).includes(variation.id)
+        ? progressId(variation.id)
+        : undefined,
+    transpositions: transpositionIndex[variation.id],
+  })),
+}));
+
+export const italianOpening = openings[0];
+
+export function sharedOpeningNames(id: string): string[] {
+  const current = openings.find((opening) => opening.variations.some((line) => line.id === id));
+  return openings
+    .filter(
+      (opening) =>
+        opening.id !== current?.id &&
+        opening.variations.some((line) => progressId(line.id) === progressId(id)),
+    )
+    .map((opening) => opening.name);
+}
 
 export function getOpening(id: string): Opening | undefined {
   return openings.find((opening) => opening.id === id);

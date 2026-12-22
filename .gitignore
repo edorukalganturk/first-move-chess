@@ -15,7 +15,20 @@ __pycache__/
 *.log
 
 # Local hosting metadata and environment secrets
-.openai/
+.openai/*
+!.openai/hosting.json
 .env
 .env.*
 !.env.example
+
+# Local-only Android tooling, signing and generated outputs
+.android-tools/
+/builds/
+/tmp/
+android/private/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+*.p12

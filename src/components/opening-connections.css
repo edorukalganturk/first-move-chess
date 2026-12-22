@@ -1,0 +1,56 @@
+.opening-connections {
+  margin: 16px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.shared-line-note {
+  display: block;
+  color: var(--text-accent);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.opening-connection,
+.lesson-update-note {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--sage);
+  border-radius: 12px;
+  background: var(--surface-soft, #f2f4eb);
+  margin: 12px 0;
+}
+.opening-connection > span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-accent);
+  font-weight: 700;
+}
+.opening-connection h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+.opening-connection p,
+.opening-source p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.opening-source summary {
+  cursor: pointer;
+  padding: 12px 0;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.opening-source a {
+  color: var(--green);
+  display: inline-block;
+  padding: 8px 0;
+  min-height: 44px;
+}
+.opening-source .source-footnote {
+  font-size: 13px;
+  color: var(--text-muted);
+}

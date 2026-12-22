@@ -72,14 +72,14 @@ const nxc6 = step(
   'Nxc6',
   'Change Black’s pawn structure',
   'Your central knight captures the knight on c6.',
-  'The trade removes a developed defender and gives Black doubled c-pawns after the usual recapture. Black also gains an open b-file and a central pawn that can support d5.',
+  'The trade removes a developed defender and gives Black doubled c-pawns after the usual recapture. After ...bxc6, Black gains a semi-open b-file, since White’s b2 pawn remains, and a central pawn that can support d5.',
   'Capture c6 with your knight from d4.',
 );
 const bxc6 = step(
   'bxc6',
   'Black recaptures toward the center',
   'The b-pawn restores material on c6.',
-  'The c6 pawn can support a later d5 break. Doubled pawns are a structural cost, but the open b-file and bishop lines provide active possibilities.',
+  'The c6 pawn can support a later d5 break. Doubled pawns are a structural cost, but the semi-open b-file and newly available bishop lines provide active possibilities. White’s b2 pawn remains on that file.',
   'Black’s b-pawn recaptures your knight on c6.',
 );
 const be3 = step(

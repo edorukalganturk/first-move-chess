@@ -6,11 +6,28 @@ import '@fontsource/dm-sans/600.css';
 import '@fontsource/dm-sans/700.css';
 import '@fontsource/dm-serif-display/400.css';
 import App from './App';
+import { JourneyProvider } from './ui/Journey';
+import { PieceSetProvider } from './ui/PieceSetContext';
+import { LanguageProvider } from './ui/Language';
+import { AccountProvider } from './ui/Account';
+import './ui/wood-courtyard.css';
 import './styles.css';
+import './ui/palace.css';
+import './ui/taj-courtyard.css';
+import './ui/court-shell.css';
+import './ui/welcome.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <PieceSetProvider>
+      <LanguageProvider>
+        <AccountProvider>
+          <JourneyProvider>
+            <App showWelcome woodCourtyard />
+          </JourneyProvider>
+        </AccountProvider>
+      </LanguageProvider>
+    </PieceSetProvider>
   </React.StrictMode>,
 );
 if (import.meta.env.PROD) {

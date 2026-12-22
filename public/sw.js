@@ -1,8 +1,7 @@
-const CACHE = 'chessmahal-v1';
+const CACHE = 'chessmahal-v2';
 const PRECACHE = [
   '/',
   '/index.html',
-  '/icon.svg',
   '/manifest.webmanifest',
   '/brand/icon-192.png',
   '/brand/icon-512.png',
@@ -31,6 +30,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 self.addEventListener('fetch', (event) => {
+  if (new URL(event.request.url).pathname.startsWith('/api/')) return;
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin)
     return;
   event.respondWith(
@@ -49,7 +49,10 @@ self.addEventListener('fetch', (event) => {
           );
         }
       }
-      const cached = (await cache.match(event.request)) || (await caches.match(event.request));
+      const url = new URL(event.request.url);
+      const isPrecached = !url.search && PRECACHE.includes(url.pathname);
+      // These build assets are identical for every same-origin request.
+      const cached = await cache.match(event.request, { ignoreVary: isPrecached });
       if (cached) return cached;
       try {
         const response = await fetch(event.request);

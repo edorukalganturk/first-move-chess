@@ -75,3 +75,9 @@ export function generatePuzzles(variation: Variation, learnerColor: Color = 'w')
 
   return puzzles;
 }
+
+export function getPracticePositions(variation: Variation, learnerColor: Color): Puzzle[] {
+  const positions = generatePuzzles(variation, learnerColor);
+  // Start inside the opening and revisit its first decision at the end.
+  return positions.length > 1 ? [...positions.slice(1), positions[0]] : positions;
+}

@@ -66,7 +66,7 @@ const castle = step(
   'O-O',
   'Secure your king',
   'Castle and bring the rook closer to the center.',
-  'The king leaves the open e-file and the rook reaches f1. In the Ruy Lopez, an attack on e4 is often met through active play rather than a passive pawn defense.',
+  'The king leaves the center and the rook reaches f1. Pawns still occupy e4 and e5, so the e-file is not open yet. Castling prepares for future central exchanges; pressure on e4 may be met with active play rather than passive defense.',
   'Your king and rook can move together on the kingside.',
 );
 const d3 = step(
@@ -236,7 +236,7 @@ export const ruyLopezVariations: Variation[] = [
         'f5',
         'Black counterattacks immediately',
         'The f-pawn challenges your e4 pawn.',
-        'Black offers an unstable center in exchange for activity and an open f-file. The move weakens squares near the king, but White still needs development before exploiting them.',
+        'Black challenges e4 with the f-pawn and seeks active play. The f-file is not open while the f5 pawn remains there; later exchanges may open it. Advancing that pawn weakens the king’s cover, but White still needs development to exploit it.',
         'Black advances the f-pawn two squares to challenge e4.',
       ),
       nc3,
@@ -378,7 +378,7 @@ export const ruyLopezVariations: Variation[] = [
       step(
         'g6',
         'Black prepares a fianchetto',
-        'The g-pawn makes room for the bishop on g7.',
+        'The g-pawn vacates g7 so the bishop can develop there later.',
         'The bishop can then influence the long diagonal from g7. Moving the g-pawn costs time, giving White a chance to challenge the center.',
         'Black advances the g-pawn one square.',
       ),

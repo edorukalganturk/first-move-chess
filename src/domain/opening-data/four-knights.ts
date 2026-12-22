@@ -1,3 +1,4 @@
+import { scotchVariations } from './scotch';
 import type { LessonMove, Variation } from '../types';
 import { step, variation } from './shared';
 
@@ -178,58 +179,10 @@ export const fourKnightsVariations: Variation[] = [
       blackCastle,
     ],
   ),
-  variation(
-    'four-knights-scotch',
-    'Scotch Four Knights',
-    'Open the center and learn how a bishop pin changes the defense of e4.',
-    [
-      ...foundation,
-      d4,
-      exd4,
-      step(
-        'Nxd4',
-        'Recapture with central activity',
-        'Your f3 knight recaptures on d4.',
-        'The knight restores material and takes a central post. Your c3 knight still supports e4, but Black can reduce its freedom with a bishop pin.',
-        'Recapture on d4 with your f3 knight.',
-      ),
-      step(
-        'Bb4',
-        'Black pins your e4 defender',
-        'Black’s bishop pins the c3 knight to your king.',
-        'Your d-pawn has left d2, so the diagonal b4–c3–d2–e1 reaches the king behind the knight. A pinned knight cannot simply move to answer central threats.',
-        'Black develops the f8 bishop to b4.',
-      ),
-      step(
-        'Nxc6',
-        'Change the defenders and pawn structure',
-        'Your d4 knight captures Black’s knight on c6.',
-        'The trade removes the piece from c6 and invites a pawn recapture. Black’s new c6 pawn can support a future d5 break, so the structural damage has an active benefit.',
-        'Capture the c6 knight with your knight from d4.',
-      ),
-      step(
-        'bxc6',
-        'Black recaptures toward the center',
-        'Black’s b-pawn replaces the knight on c6.',
-        'Black accepts doubled c-pawns and gains a semi-open b-file. The c6 pawn also supports d5, giving the coming central break a concrete foundation.',
-        'Black recaptures on c6 with the b7 pawn.',
-      ),
-      step(
-        'Bd3',
-        'Defend e4 without the pinned knight',
-        'Your kingside bishop gives e4 a reliable defender.',
-        'The bishop on d3 supports e4 independently of the c3 knight’s pin. It also clears f1, so castling can remove your king from the pin’s diagonal.',
-        'Develop the f1 bishop to defend e4.',
-      ),
-      step(
-        'd5',
-        'Black uses the recapture’s central benefit',
-        'Black’s d-pawn attacks e4 with support from c6.',
-        'The doubled pawn is not only a weakness: it helps support this central break. White must now manage the center while completing king safety.',
-        'Black advances the d-pawn two squares, supported by c6.',
-      ),
-    ],
-  ),
+  {
+    ...scotchVariations.find((line) => line.id === 'scotch-four-knights')!,
+    id: 'four-knights-scotch',
+  },
   variation(
     'four-knights-italian',
     'Italian Four Knights',
@@ -413,7 +366,7 @@ export const fourKnightsVariations: Variation[] = [
         'g6',
         'Black prepares a long-diagonal bishop',
         'Black’s g-pawn makes room for Bg7.',
-        'The bishop will initially be blocked by the f6 knight. Black chooses a flexible setup rather than immediately mirroring your bishop on b4.',
+        'The bishop will initially be blocked by the f6 knight. Black chooses a flexible setup rather than mirroring your bishop with ...Bb4. Your bishop is on b5, and Black’s f6 knight initially blocks the new bishop’s long diagonal.',
         'Black moves the g-pawn one square to prepare Bg7.',
       ),
       whiteCastle,

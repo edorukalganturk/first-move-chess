@@ -1,0 +1,243 @@
+:root:has(.taj-site .welcome-gate) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.taj-site[data-welcome-phase]:not([data-welcome-phase='lesson']) > .court-navigation {
+  display: none;
+}
+
+.taj-site[data-welcome-phase='lesson']
+  :is(
+    .court-navigation,
+    .court-atlas-column,
+    .court-scholar,
+    .training-heading,
+    .training-stages,
+    .board-player,
+    .board-help,
+    .training-page > .progress-track
+  ) {
+  animation: welcome-lesson-in 330ms ease-out both;
+}
+
+@keyframes welcome-lesson-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.welcome-gate {
+  --gate-wood: url('../assets/courtyard/palace-gate-wood.png');
+  --gate-duration: 1240ms;
+  --gate-logo-width: min(42cqi, 44dvh, 400px);
+  --gate-logo-height: calc(var(--gate-logo-width) * 813 / 1160);
+  --gate-logo-center: 35%;
+  --gate-panel-start: 55%;
+  --gate-panel-end: 15%;
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: clip;
+  perspective: clamp(680px, 125vw, 2000px);
+  perspective-origin: 50% 48%;
+  container-type: inline-size;
+}
+
+[data-welcome-phase='closed'] .welcome-gate {
+  cursor: pointer;
+}
+
+.welcome-gate__leaf {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background-image: var(--gate-wood);
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  background-color: #472416;
+  box-shadow:
+    inset 0 0 46px #12090479,
+    0 0 12px #110803c9;
+  backface-visibility: hidden;
+}
+
+.welcome-gate__leaf--left {
+  --gate-turn: 86deg;
+  inset-inline-start: 0;
+  background-position: left center;
+  transform-origin: left center;
+}
+
+.welcome-gate__leaf--right {
+  --gate-turn: -86deg;
+  inset-inline-end: 0;
+  background-position: right center;
+  transform-origin: right center;
+}
+
+.welcome-gate__engraving {
+  position: absolute;
+  inset-block-start: calc(var(--gate-logo-center) - var(--gate-logo-height) / 2);
+  width: calc(var(--gate-logo-width) / 2);
+  height: calc(var(--gate-logo-height) + 12px);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.welcome-gate__engraving .brand {
+  position: absolute;
+  inset-block-start: 1px;
+  width: var(--gate-logo-width);
+  margin: 0;
+}
+
+.welcome-gate__leaf--left .welcome-gate__engraving,
+.welcome-gate__leaf--right .welcome-gate__engraving .brand {
+  inset-inline-end: 0;
+}
+
+.welcome-gate__leaf--right .welcome-gate__engraving,
+.welcome-gate__leaf--left .welcome-gate__engraving .brand {
+  inset-inline-start: 0;
+}
+
+:root .welcome-gate__engraving .brand--stacked .brand-artwork {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(2px 3px 1px #140704e8) drop-shadow(4px 6px 4px #160905a6);
+}
+
+.welcome-gate__content {
+  position: absolute;
+  z-index: 2;
+  inset-block: var(--gate-panel-start) var(--gate-panel-end);
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.6dvh, 16px);
+  padding-inline: 16px;
+  text-align: center;
+  color: #ffedc4;
+  pointer-events: none;
+}
+
+.welcome-gate__content > :is(button, .language-picker) {
+  pointer-events: auto;
+}
+
+.welcome-gate__account {
+  pointer-events: auto;
+}
+
+.welcome-gate__account .account-panel {
+  justify-items: center;
+  gap: 8px;
+}
+
+.welcome-gate__account .google-sign-in {
+  color: #1f1f1f;
+  background: #fff;
+}
+
+.welcome-gate__content h1 {
+  margin: 0;
+  font-family: Explora, 'DM Serif Display', cursive;
+  font-size: clamp(31px, min(10.5cqi, 7.3dvh), 69px);
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: #ffebbc;
+  text-shadow: 0 2px 4px #1d0c05;
+}
+
+.welcome-gate__content p {
+  max-width: 29ch;
+  margin: 0;
+  font-size: clamp(12px, 3.6cqi, 16px);
+  line-height: 1.4;
+  color: #f5e1bc;
+  text-shadow: 0 1px 3px #140a04;
+}
+
+.welcome-gate__start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid #edca83;
+  border-radius: 7px;
+  color: #2d180e;
+  background: linear-gradient(#ffe4a6, #d9a765 45%, #a76b35);
+  box-shadow: inset 0 1px #fff6cf, 0 3px #49291a, 0 5px 11px #160805ae;
+  font-size: clamp(13px, 4.4cqi, 17px);
+  font-weight: 700;
+}
+
+.welcome-gate__start:hover:not(:disabled) {
+  background: linear-gradient(#fff0c5, #e8b76f 46%, #bb7f40);
+}
+
+.welcome-gate__start:active {
+  transform: translateY(2px);
+}
+
+.welcome-gate__start:focus-visible {
+  outline: 3px solid #fff3cb;
+  outline-offset: 4px;
+}
+
+:is([data-welcome-phase='opening'], [data-welcome-phase='closing']) .welcome-gate__leaf {
+  animation: swing-welcome-gate var(--gate-duration) cubic-bezier(0.35, 0.02, 0.27, 1) both;
+}
+
+[data-welcome-phase='opening'] .welcome-gate__content {
+  animation: hide-welcome-content 185ms ease-out both;
+}
+
+[data-welcome-phase='closing'] .welcome-gate__content {
+  visibility: hidden;
+}
+
+[data-welcome-phase='closing'] .welcome-gate__leaf {
+  animation-direction: reverse;
+}
+
+@keyframes swing-welcome-gate {
+  0% { transform: rotateY(0); opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: rotateY(var(--gate-turn)); opacity: 0; }
+}
+
+@keyframes hide-welcome-content {
+  to { opacity: 0; transform: translateY(-9px); }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .welcome-gate {
+    --gate-logo-width: min(25cqi, 25dvh, 100px);
+    --gate-logo-center: 26%;
+    --gate-panel-start: 39%;
+    --gate-panel-end: 5%;
+  }
+
+  .welcome-gate__content {
+    gap: 4px;
+  }
+
+  .welcome-gate__content h1 {
+    font-size: clamp(26px, 8dvh, 42px);
+  }
+
+  .welcome-gate__content p {
+    max-width: min(55ch, 68cqi);
+    font-size: clamp(10px, 3dvh, 13px);
+  }
+
+  .welcome-gate__start {
+    min-height: 36px;
+  }
+}

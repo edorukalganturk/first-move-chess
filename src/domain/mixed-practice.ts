@@ -1,7 +1,9 @@
 import { generatePuzzles } from './chess';
 import { getVariationProgress } from './progress';
+import { extendedLessons } from './catalog-identity';
 import type { ProgressState } from './progress';
 import type { LessonMove, Opening } from './types';
+import { completedStageCount } from './training';
 
 export type MixedPuzzleSource = {
   openingId: string;
@@ -43,10 +45,17 @@ export function buildMixedPuzzlePool(catalog: Opening[], progress: ProgressState
   for (const opening of catalog) {
     if (!opening.available) continue;
     for (const variation of opening.variations) {
-      if (!getVariationProgress(progress, variation.id).learned) continue;
+      const learned = getVariationProgress(progress, variation.id);
+      if (!learned.learned) continue;
+      const extension = extendedLessons[variation.id];
+      const taughtPlies =
+        extension && (learned.contentRevision ?? 1) < extension.revision
+          ? extension.previousPlies
+          : Infinity;
       const color = opening.side === 'White' ? 'w' : 'b';
       for (const generated of generatePuzzles(variation, color)) {
         if (generated.ply < 2) continue;
+        if (generated.ply >= taughtPlies) continue;
         const key = positionKey(generated.fen);
         const source: MixedPuzzleSource = {
           openingId: opening.id,
@@ -71,6 +80,24 @@ export function buildMixedPuzzlePool(catalog: Opening[], progress: ProgressState
   }
 
   return [...positions.values()];
+}
+
+export function getUnlockedMixedPuzzlePool(
+  catalog: Opening[],
+  progress: ProgressState,
+): MixedPuzzle[] {
+  const puzzleCatalog = catalog.map((opening) => ({
+    ...opening,
+    variations: opening.variations.slice(2),
+  }));
+  return buildMixedPuzzlePool(puzzleCatalog, progress)
+    .map((puzzle) => ({
+      ...puzzle,
+      sources: puzzle.sources.filter(
+        (source) => completedStageCount(progress, source.variationId) >= 3,
+      ),
+    }))
+    .filter((puzzle) => puzzle.sources.length > 0);
 }
 
 function randomIndex(length: number, random: () => number): number {

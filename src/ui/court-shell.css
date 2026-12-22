@@ -1,0 +1,951 @@
+/* One courtyard, including navigation, catalog, practice and progress. */
+.taj-site {
+  min-height: calc(100dvh / var(--ui-scale, 1));
+}
+.taj-site .dialog {
+  max-height: calc(85dvh / var(--ui-scale, 1));
+}
+/* Keep the slider stationary while its changes resize the courtyard behind it. */
+.taj-site .modal-backdrop:has(.interface-scale-setting) {
+  zoom: calc(1 / var(--ui-scale, 1));
+}
+.taj-site .modal-backdrop:has(.interface-scale-setting) .dialog {
+  max-height: 85dvh;
+}
+.taj-site .interface-scale-setting {
+  margin: 26px 0;
+  padding: 20px;
+  border: 1px solid #b58d4f;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #fff2d2, #e3cea2);
+  box-shadow:
+    inset 0 1px 2px #fff9e9,
+    0 3px 0 #8a663e3b;
+}
+.interface-scale-heading,
+.interface-scale-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.interface-scale-heading label {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22px;
+  color: #513b23;
+}
+.interface-scale-heading output {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #235742;
+  color: #fff0c8;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.interface-scale-setting p {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  color: #6d5737;
+}
+.interface-scale-setting input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 34px;
+  accent-color: #235742;
+  cursor: ew-resize;
+}
+.interface-scale-setting input:focus-visible {
+  outline: 3px solid #27694f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.interface-scale-labels {
+  font-size: 12px;
+  color: #6d5737;
+}
+.taj-site .interface-scale-reset {
+  margin-top: 16px;
+  min-height: 38px;
+  padding: 8px 12px;
+}
+.taj-site .progress-backup {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+}
+.taj-site .progress-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.taj-site .progress-backup-actions .button {
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+/* Upper-court layout; deliberately independent of the opening/catalog screen. */
+.taj-site .court-header-hint-slot {
+  flex-shrink: 0;
+}
+.taj-site .court-brand {
+  order: -2;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 0;
+}
+.taj-site .court-brand .brand {
+  width: 100%;
+  margin: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+.taj-site .court-brand .brand-artwork {
+  width: 112px;
+  height: 77px;
+  padding: 6px;
+  background: #fcf5df;
+  border-radius: 10px;
+  box-shadow:
+    0 3px 0 #61421e,
+    0 6px 12px #140d0866;
+}
+.taj-site .court-brand .brand-name {
+  font-size: 32px;
+  color: #ffedc9;
+  text-shadow: 0 2px 4px #201207;
+}
+.taj-site .court-navigation:has(.court-header-hint-slot:not(:empty)) nav {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+}
+.taj-site .court-header-hint-slot:empty {
+  display: none;
+}
+.taj-site .court-header-hint-slot .court-hint-row {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+.taj-site .court-header-hint-slot .court-hint-row > p {
+  display: none;
+}
+.taj-site .court-header-hint-slot .court-lantern {
+  width: 44px;
+  height: 52px;
+}
+.taj-site .court-header-hint-slot .court-lantern span {
+  bottom: 5px;
+  font-size: 9px;
+}
+@media (max-width: 420px) {
+  .taj-site .sidebar.court-navigation > .brand .brand-name {
+    font-size: 20px;
+  }
+  .taj-site .sidebar.court-navigation > .brand .brand-artwork {
+    width: 42px;
+    height: 35px;
+  }
+  .taj-site header.sidebar.court-navigation {
+    column-gap: 7px;
+  }
+}
+@media (max-width: 350px) {
+  .taj-site .court-menu > nav {
+    min-width: 0;
+    gap: 4px;
+  }
+  .taj-site .court-menu .nav-item {
+    font-size: 10px;
+  }
+  .taj-site .court-menu .nav-item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .taj-site .sidebar.court-navigation > .brand .brand-name {
+    display: none;
+  }
+}
+.taj-site .training-page:not(.mixed-training-page) {
+  padding-top: 20px;
+}
+.taj-site .court-atlas-column > .court-piece-shelf {
+  margin: 0;
+}
+.taj-site .court-atlas-column > .court-hint-row {
+  margin: 0;
+  justify-content: flex-start;
+  padding: 0 12px;
+}
+.taj-site .court-atlas-browse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 15px;
+  padding: 9px 10px;
+  border: 1px solid #a78243;
+  border-radius: 4px;
+  background: linear-gradient(#fff1ce, #dec494);
+  color: #5d4325;
+  box-shadow:
+    0 3px 0 #99733b,
+    inset 0 1px #fff8;
+  font:
+    14px 'DM Serif Display',
+    Georgia,
+    serif;
+}
+.taj-site .court-atlas-browse:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #99733b,
+    inset 0 2px 3px #81612d55;
+}
+.taj-site .court-atlas-column > .court-milestones {
+  order: -1;
+}
+.taj-site .court-goal-dock {
+  margin-bottom: 28px;
+}
+.taj-site .court-goal-dock .daily-card {
+  width: 100%;
+  padding: 23px 17px 18px;
+}
+.taj-site .court-goal-dock .goal-ring {
+  width: 110px;
+  height: 110px;
+  margin: 20px auto 15px;
+}
+.taj-site .court-goal-dock .goal-ring strong {
+  font-size: 24px;
+}
+.taj-site .court-goal-dock .goal-ring strong small {
+  font-size: 15px;
+}
+.taj-site .court-goal-dock .goal-ring > div > span {
+  font-size: 9px;
+}
+.taj-site .court-goal-dock .goal-ring > div > .palace-icon {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 901px) and (orientation: landscape) {
+  .taj-site .court-navigation:has(.court-header-hint-slot:not(:empty)) {
+    min-height: 80px;
+  }
+  .taj-site
+    .court-navigation:not(:has(> .brand)):has(.court-header-hint-slot:not(:empty))
+    .court-menu {
+    position: absolute;
+    left: var(--court-nav-axis, 50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .taj-site .training-page:not(.mixed-training-page) .lesson-panel.learn-layout {
+    height: var(--court-lesson-height, 560px);
+  }
+  .taj-site .training-page:not(.mixed-training-page) > .training-heading {
+    margin-top: var(--court-stage-space, 110px);
+    padding: 7px 10px 9px;
+  }
+  .taj-site .training-page:not(.mixed-training-page) > .training-heading .badge {
+    display: none;
+  }
+  .taj-site .training-page:not(.mixed-training-page) .training-board-panel {
+    position: relative;
+  }
+  .taj-site .training-page:not(.mixed-training-page) .training-board-panel > .training-stages {
+    position: absolute;
+    top: calc(0px - var(--court-side-lift, 210px));
+    left: 50%;
+    translate: -50% 0;
+    width: 100%;
+    margin: 0;
+  }
+  .taj-site .training-page:not(.mixed-training-page) .court-atlas-column,
+  .taj-site .training-page:not(.mixed-training-page) .court-scholar {
+    margin-top: calc(0px - var(--court-side-lift, 210px));
+  }
+}
+.taj-site .sidebar.court-navigation {
+  display: flex;
+  position: relative;
+  inset: auto;
+  align-items: center;
+  gap: 16px;
+  width: calc(100% - 72px);
+  max-width: 1090px;
+  margin: 0 auto;
+  padding: 14px 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.taj-site .court-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.taj-site .court-navigation > .brand {
+  width: auto;
+  margin: 0;
+  gap: 8px;
+}
+.taj-site .court-navigation .brand-name {
+  color: #ffedc9;
+  font-size: 24px;
+  text-shadow: 0 2px 4px #201207;
+}
+.taj-site .court-navigation .brand-artwork {
+  width: 62px;
+  height: 47px;
+  background: #fcf5df;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow:
+    0 3px 0 #61421e,
+    0 6px 12px #140d0866;
+}
+.taj-site .court-navigation nav {
+  flex: 1;
+  justify-content: center;
+  gap: 9px;
+}
+.taj-site .court-navigation .nav-item {
+  padding: 10px 12px;
+  min-height: 45px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.taj-site .court-navigation .topbar-actions {
+  margin-left: auto;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.taj-site .court-navigation .top-avatar,
+.taj-site .court-navigation .theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+}
+.taj-site .court-navigation .topbar-divider {
+  display: none;
+}
+.taj-site .court-navigation .streak-pill {
+  padding: 7px;
+  gap: 5px;
+  font-size: 12px;
+}
+.taj-site .court-navigation .streak-pill > span {
+  display: none;
+}
+.taj-site .main-content {
+  padding-top: 0;
+}
+.taj-site .training-page {
+  padding-top: 65px;
+}
+.taj-site .court-atlas-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.taj-site .court-atlas-column > * {
+  min-width: 0;
+}
+.taj-site .court-atlas-column > .daily-card {
+  margin: 0;
+  width: 100%;
+  padding: 25px 16px 20px;
+}
+.taj-site .court-atlas-column > .milestone-card {
+  margin: 0;
+  width: 100%;
+  padding: 24px 15px;
+}
+.taj-site
+  :is(
+    .daily-card,
+    .milestone-card,
+    .stat-card,
+    .mastery-card,
+    .weakest-card,
+    .review-card,
+    .practice-card,
+    .mixed-practice-card,
+    .review-explainer,
+    .empty-state,
+    .page-heading
+  ) {
+  position: relative;
+  color: #493623;
+  background:
+    radial-gradient(ellipse at 45% 40%, #fff6df88, transparent 75%),
+    repeating-linear-gradient(92deg, #ffffff08 0 1px, #a57e3605 1px 3px),
+    linear-gradient(
+      90deg,
+      #ac7c3e44,
+      var(--court-paper) 7%,
+      #f8eacb 45%,
+      var(--court-paper) 95%,
+      #8e622e55
+    );
+  border: 6px solid #674222;
+  border-left: 10px solid #54331f;
+  border-radius: 9px 15px 13px 7px;
+  box-shadow:
+    0 0 0 2px #c99c55,
+    0 0 0 4px #4d2d1d,
+    4px 7px 0 #24180f88,
+    0 15px 24px #130e0b66,
+    inset 0 0 0 2px #fff0c388;
+}
+.taj-site
+  :is(
+    .daily-card,
+    .milestone-card,
+    .mastery-card,
+    .weakest-card,
+    .review-card,
+    .practice-card,
+    .review-explainer,
+    .empty-state,
+    .page-heading
+  )
+  p {
+  color: #6d5334;
+}
+.taj-site .page-heading {
+  margin: 55px 0 28px;
+  padding: 21px 25px;
+}
+.taj-site .page-heading p,
+.taj-site .page-heading .eyebrow {
+  color: #836336;
+}
+.taj-site .page-heading h1 {
+  font-size: 32px;
+}
+.taj-site .daily-card h3,
+.taj-site .court-milestones h3 {
+  color: #493623;
+  font:
+    24px 'DM Serif Display',
+    Georgia,
+    serif;
+}
+.taj-site .court-milestones h3 {
+  margin: 8px 0 18px;
+}
+.taj-site .goal-ring {
+  width: 145px;
+  height: 145px;
+  background: radial-gradient(
+    circle,
+    #27523c 0 57%,
+    #e2c17a 58% 62%,
+    #78582c 63% 66%,
+    #d7b270 67% 70%,
+    transparent 71%
+  );
+  filter: drop-shadow(0 6px 3px #4b321f55);
+}
+.taj-site .goal-ring .ring-track {
+  stroke: #8a733e;
+}
+.taj-site .goal-ring .ring-value {
+  stroke: #ffe3a0;
+}
+.taj-site .goal-ring > div {
+  color: #fbe5b0;
+}
+.taj-site .goal-ring strong,
+.taj-site .goal-ring small,
+.taj-site .goal-ring > div > span {
+  color: #fbe5b0;
+}
+.taj-site .goal-ring .palace-icon {
+  --palace-ink: #e8c078;
+}
+.taj-site .milestone-list {
+  gap: 8px;
+  justify-content: space-between;
+}
+.taj-site .milestone {
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  color: #795e35;
+  font-size: 9px;
+  text-align: center;
+}
+.taj-site .milestone-medal {
+  width: 54px;
+  height: 54px;
+  border: 3px double #d7b56f;
+  background: radial-gradient(circle at 40% 25%, #86643a, #513820);
+  box-shadow:
+    0 3px 0 #604421,
+    0 6px 7px #4a321f55,
+    inset 0 2px 3px #ffeab655;
+}
+.taj-site .milestone-medal .palace-icon {
+  --palace-ink: #c8ae7b;
+  opacity: 1;
+}
+.taj-site .milestone.earned .milestone-medal {
+  background: radial-gradient(circle at 40% 25%, #387b52, #153e2e);
+  box-shadow:
+    0 3px 0 #604421,
+    0 0 14px #c7a34f88,
+    inset 0 2px 3px #ffeab655;
+}
+.taj-site .milestone.earned .palace-icon {
+  --palace-ink: #f6d58c;
+}
+.taj-site .week-row > span {
+  color: #7b5b32;
+}
+.taj-site .week-row i {
+  border-color: #bc9855;
+  background: #e2cd9f;
+  box-shadow: inset 0 1px 2px #8d6d3933;
+}
+.taj-site .week-row .active i {
+  background: #28553b;
+  color: #f6dfa6;
+  border-color: #b79a58;
+}
+.taj-site .dialog {
+  border: 7px solid #674222;
+  border-left: 12px solid #54331f;
+  box-shadow:
+    0 0 0 2px #c99c55,
+    0 0 0 4px #4d2d1d,
+    0 22px 65px #120b09a3,
+    inset 0 0 0 3px #fff0c388;
+  border-radius: 10px 17px 15px 7px;
+}
+.taj-site .dialog:has(.opening-grid) {
+  max-width: 1040px;
+}
+.taj-site .dialog-heading h2 {
+  color: #513b23;
+  font-size: 28px;
+}
+.taj-site .court-library-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+.taj-site .court-library-tools .opening-search {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.taj-site .opening-search,
+.taj-site .filter-control select {
+  background: linear-gradient(#fff2d1, #e7d0a4);
+  border: 2px solid #b18a4b;
+  border-radius: 6px;
+  color: #624827;
+  box-shadow:
+    0 3px 0 #9c793f,
+    inset 0 1px #fff9;
+}
+.taj-site .opening-search input {
+  background: transparent;
+  color: #493623;
+  min-width: 0;
+}
+.taj-site .opening-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.taj-site .opening-card {
+  background: linear-gradient(125deg, #f8e9c5, #ddc59b);
+  border: 4px solid #674222;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 1px #c9a05b,
+    0 4px 0 #432c19,
+    0 8px 12px #39231455;
+}
+.taj-site .opening-card:hover {
+  transform: translateY(-2px);
+}
+.taj-site .opening-card:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #432c19,
+    inset 0 2px 4px #61432355;
+}
+.taj-site .opening-motif {
+  background: linear-gradient(135deg, #5a4829, #263e2d) !important;
+  border: 1px solid #a47e40;
+}
+.taj-site .palace-arch-background {
+  fill: #315541;
+  stroke: #c5a461;
+  stroke-width: 2;
+}
+.taj-site .opening-motif--dark .palace-arch-background {
+  fill: #c5af7a;
+}
+.taj-site .palace-arch .chess-piece {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 95px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 2px #0005);
+}
+.taj-site .opening-card h3 {
+  min-height: 0;
+  font-size: 21px;
+}
+.taj-site .detail-motif {
+  border-radius: 8px;
+  overflow: hidden;
+  max-height: 160px;
+}
+.taj-site .variation-list > button {
+  background: linear-gradient(#fff0cb, #dec494);
+  border: 1px solid #b28a49;
+  border-top-color: #f8dfa6;
+  border-radius: 5px;
+  box-shadow:
+    0 3px 0 #a07d43,
+    inset 0 1px #fff7;
+  color: #553c23;
+  margin-bottom: 4px;
+}
+.taj-site .variation-list > button:hover {
+  background: linear-gradient(#fbe6b8, #d7bd88);
+  transform: translateY(-1px);
+}
+.taj-site .variation-list > button:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #a07d43,
+    inset 0 2px 4px #7f602e55;
+}
+.taj-site .icon-button {
+  color: #76562b;
+}
+.taj-site .dialog .icon-button,
+.taj-site .daily-heading .icon-button {
+  border: 1px solid #b18b4d;
+  background: linear-gradient(#ffeec9, #dec395);
+  box-shadow: 0 2px 0 #8a6635;
+  border-radius: 50%;
+}
+.taj-site .goal-options > button.chosen,
+.taj-site .theme-options > button[aria-pressed='true'] {
+  background: linear-gradient(#337351, #184a34);
+  color: #ffebbd;
+  border-color: #c7a158;
+  box-shadow:
+    0 3px 0 #74532b,
+    inset 0 1px #ffe3a566;
+}
+.taj-site .goal-options > button.chosen span {
+  color: #f7dfaf;
+}
+.taj-site .piece-set-choice {
+  background: linear-gradient(#ffeec955, #dbc18b55);
+  border: 1px solid #b28b4b;
+  box-shadow:
+    0 3px 0 #a1804a,
+    inset 0 1px #fff8;
+}
+.taj-site .piece-set-choice.chosen {
+  border-color: #2a6243;
+  box-shadow:
+    0 3px 0 #74542b,
+    inset 0 0 0 2px #43724d;
+}
+.taj-site .piece-set-preview {
+  background: linear-gradient(#cebf96, #b9ab82);
+  box-shadow: inset 0 2px 4px #634c2944;
+}
+.taj-site .mixed-card-art {
+  background: #36563d;
+  border: 3px double #d4b36e;
+  color: #efd69a;
+  box-shadow: 0 3px 0 #6a4929;
+}
+.taj-site .training-page.puzzle-court > .training-heading {
+  margin-top: 0;
+}
+.taj-site .training-page.puzzle-court :is(.court-atlas-column, .court-scholar) {
+  margin-top: 0;
+}
+.taj-site .puzzle-court .court-atlas h2 {
+  margin: 0 0 14px;
+}
+.taj-site .puzzle-court .filter-control {
+  margin-bottom: 14px;
+}
+.taj-site .puzzle-court .puzzle-mobile-variation {
+  display: none;
+}
+.taj-site .puzzle-court .filter-control select {
+  width: 100%;
+  min-width: 0;
+}
+.taj-site .puzzle-court .lesson-footer {
+  margin-top: 17px;
+}
+.taj-site .puzzle-court .lesson-footer p {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.taj-site .puzzle-court .lesson-footer .button {
+  width: 100%;
+  justify-content: space-between;
+  white-space: normal;
+}
+.taj-site .puzzle-court .puzzle-mix {
+  margin-top: 24px;
+}
+@media (max-width: 900px), (orientation: portrait) {
+  .taj-site .puzzle-court .court-atlas-column {
+    display: contents;
+  }
+  .taj-site .puzzle-court .court-atlas {
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    transform: none;
+  }
+  .taj-site .puzzle-court .court-atlas h2,
+  .taj-site .puzzle-court .court-atlas-options {
+    display: none;
+  }
+  .taj-site .puzzle-court .filter-control {
+    margin: 0;
+  }
+  .taj-site .puzzle-court .puzzle-mobile-variation {
+    display: flex;
+  }
+  .taj-site .puzzle-court .training-board-panel {
+    order: 1;
+  }
+  .taj-site .puzzle-court .court-scholar {
+    order: 2;
+  }
+  .taj-site .puzzle-court .court-piece-shelf {
+    order: 3;
+  }
+  .taj-site .puzzle-court .puzzle-mix {
+    margin-top: 0;
+  }
+}
+.taj-site .stat-card > svg {
+  color: #a07a3d;
+}
+.taj-site .stat-card > strong {
+  font-family: 'DM Serif Display', Georgia, serif;
+  color: #23543b;
+}
+.taj-site .mastery-steps .filled {
+  background: linear-gradient(#467e55, #285038);
+  border: 1px solid #b99854;
+  box-shadow: 0 1px 1px #6c4e2a55;
+}
+.taj-site .review-explainer {
+  padding: 22px 26px;
+}
+.taj-site .review-explainer h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  color: #513b23;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .taj-site .sidebar.court-navigation {
+    max-width: 926px;
+    gap: 12px;
+  }
+  .taj-site .court-navigation .brand-name {
+    display: none;
+  }
+  .taj-site .court-navigation .nav-item {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .taj-site .court-navigation .topbar-actions {
+    gap: 6px;
+  }
+}
+@media (max-width: 900px), (orientation: portrait) {
+  .taj-site .court-menu {
+    order: 3;
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .taj-site .sidebar.court-navigation:not(:has(> .brand)):has(.court-header-hint-slot:not(:empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .taj-site .court-navigation:has(.court-header-hint-slot:not(:empty)) > .topbar-actions {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .taj-site .court-navigation:has(.court-header-hint-slot:not(:empty)) > .court-menu {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    gap: 8px;
+  }
+  .taj-site .court-navigation:has(.court-header-hint-slot:not(:empty)) .court-menu > nav {
+    flex: 1;
+  }
+  .taj-site .court-scholar {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .taj-site .court-scholar .court-goal-dock {
+    order: 1;
+  }
+  .taj-site .sidebar.court-navigation {
+    max-width: 660px;
+    width: calc(100% - 30px);
+    padding: 14px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .taj-site .court-navigation > .brand {
+    flex: 1;
+  }
+  .taj-site .court-navigation .topbar-actions {
+    margin: 0;
+  }
+  .taj-site .court-navigation nav {
+    width: 100%;
+    order: 3;
+    flex: auto;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .taj-site .court-navigation .nav-item {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+  .taj-site .training-page {
+    padding-top: 35px;
+  }
+  .taj-site .main-content {
+    padding-bottom: 28px;
+  }
+  .taj-site .court-atlas-column > .daily-card {
+    padding: 25px;
+  }
+  .taj-site .court-atlas-column > .milestone-card {
+    padding: 25px;
+  }
+  .taj-site .court-atlas-column .milestone-medal {
+    width: 65px;
+    height: 65px;
+  }
+  .taj-site .court-atlas-column .milestone {
+    font-size: 11px;
+  }
+  .taj-site .court-library-tools {
+    flex-wrap: wrap;
+  }
+  .taj-site .court-library-tools .opening-search {
+    flex-basis: 100%;
+  }
+  .taj-site .opening-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .taj-site .court-navigation .nav-item {
+    flex-direction: column;
+    white-space: normal;
+    min-width: 0;
+    padding: 8px 2px;
+    gap: 3px;
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  .taj-site .court-navigation .nav-count {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+  }
+  .taj-site .court-navigation .brand-name {
+    font-size: 22px;
+  }
+  .taj-site .court-navigation .nav-item {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .taj-site .court-navigation .nav-item .palace-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .taj-site .nav-count {
+    font-size: 9px;
+    padding: 2px 4px;
+    min-width: 16px;
+  }
+  .taj-site .court-navigation .brand-artwork {
+    width: 48px;
+    height: 39px;
+  }
+  .taj-site .topbar-actions {
+    gap: 6px;
+  }
+  .taj-site .court-navigation .streak-pill {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .taj-site .court-navigation .theme-toggle,
+  .taj-site .court-navigation .top-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .taj-site .dialog {
+    padding: 20px 14px;
+  }
+  .taj-site .opening-grid {
+    grid-template-columns: 1fr;
+  }
+  .taj-site .page-heading {
+    margin-top: 35px;
+    padding: 20px;
+  }
+  .taj-site .page-heading h1 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 350px) {
+  .taj-site .court-navigation .brand-name {
+    font-size: 20px;
+  }
+  .taj-site .court-navigation .brand-artwork {
+    width: 42px;
+    height: 35px;
+  }
+  .taj-site .sidebar.court-navigation {
+    gap: 10px;
+  }
+  .taj-site .court-navigation .topbar-actions {
+    gap: 5px;
+  }
+}

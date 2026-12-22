@@ -107,7 +107,7 @@ const exd5 = step(
   'exd5',
   'Black recaptures with the e-pawn',
   'The e6 pawn restores the central pawn on d5.',
-  'The recapture opens the c8 bishop’s diagonal and the e-file. Black keeps a central pawn, while White’s pawn majority is on the kingside and Black’s is on the queenside.',
+  'The recapture opens the c8 bishop’s diagonal and makes the e-file semi-open for Black; White’s e2 pawn remains. Black keeps a central pawn, while White’s pawn majority is on the kingside and Black’s is on the queenside.',
   'Black’s e6 pawn recaptures on d5.',
 );
 const bf4 = step(

@@ -45,7 +45,7 @@ const nc6 = step(
   'Nc6',
   'Put a knight near the action',
   'Your queenside knight controls d4 and e5.',
-  'A knight on c6 adds pressure to the center without deciding where the e-pawn belongs. In open lines it also attacks a White knight on d4.',
+  'From c6 the knight controls d4 and e5. If White later places a knight on d4, it will be attacked; if a pawn occupies d4, that pawn is the target. This develops a piece without committing the e-pawn.',
   'Develop the b8 knight toward the central d4 square.',
 );
 const nf6 = step(
@@ -59,7 +59,7 @@ const whiteNc3 = step(
   'Nc3',
   'White reinforces the center',
   'White’s second knight defends e4 and controls d5.',
-  'This keeps the e4 pawn secure against a knight on f6 and puts another piece near the center. Your next move will define the kind of Sicilian you are building.',
+  'The c3 knight defends e4 and controls d5. If Black develops a knight to f6 later, e4 will already have a defender. This development is useful across several Sicilian setups and does not by itself settle the next branch.',
   'White develops the b1 knight to support e4.',
 );
 const openExchange: LessonMove[] = [
@@ -92,7 +92,7 @@ const whiteBe3 = step(
   'Be3',
   'White supports the central knight',
   'White develops the c1 bishop and protects d4.',
-  'The bishop can support the knight on d4 and coordinate with the queen on d2. Depending on the pawn setup, White may choose kingside or queenside castling later.',
+  'The bishop on e3 protects the knight on d4. White’s queen is still on d1; a later Qd2 can connect the pieces and may prepare queenside castling. King safety depends on the developing pawn structure, not on Be3 alone.',
   'White develops the queenside bishop to e3.',
 );
 const whiteBe2 = step(
@@ -105,7 +105,7 @@ const whiteBe2 = step(
 const blackG6 = step(
   'g6',
   'Prepare your long-diagonal bishop',
-  'Your g-pawn makes room for the bishop on g7.',
+  'Your g-pawn vacates g7 so the f8 bishop can develop there later.',
   'A bishop on g7 will aim toward the central d4 square and the queenside. This setup also changes the dark squares around your king, so protecting the bishop and king matters.',
   'Move your g-pawn one square to prepare a fianchetto.',
 );

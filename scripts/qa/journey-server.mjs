@@ -1,0 +1,10 @@
+import path from 'node:path';
+import http from 'node:http';
+import {createServer} from 'vite';
+import {createWorker,createDatabase,learnedProgress,createInitialProgress,openings} from '../journey-test-support.mjs';
+const db=createDatabase();
+let newProgress=createInitialProgress();
+const worker=createWorker({identify:async token=>{if(!['test-browser','test-browser-new'].includes(token))throw Error('Invalid local test identity');return{uid:token};},progress:async uid=>uid==='test-browser-new'?newProgress:learnedProgress(),now:Date.now});
+const vite=await createServer({configFile:false,server:{host:'127.0.0.1',port:5206,strictPort:true,fs:{allow:[process.cwd(),path.resolve('../../node_modules')]},proxy:{'/api':'http://127.0.0.1:5205'}},plugins:[(await import('@vitejs/plugin-react')).default()]});
+http.createServer(async(req,res)=>{if(req.url==='/api/qa/master'){const v=openings[0].variations[0];newProgress.variations[v.id]={variationId:v.id,learned:true,attempts:0,correct:0,successfulReviews:0,mastery:'Familiar',dueAt:null,lastPracticedAt:null,contentRevision:999,completedStages:['learn','understand','recall','puzzle','review']};res.end('{}');return;}let raw='';for await(const c of req)raw+=c;const headers=new Headers(req.headers);headers.delete('origin');const response=await worker.fetch(new Request('http://127.0.0.1:5205'+req.url,{method:req.method,headers,...(req.method==='POST'?{body:raw}:{})}),{DB:db});res.writeHead(response.status,Object.fromEntries(response.headers));res.end(await response.text());}).listen(5205,'127.0.0.1');
+await vite.listen();console.log('Journey local QA: http://127.0.0.1:5206/scripts/qa/journey-harness.html');

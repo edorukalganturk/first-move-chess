@@ -1,0 +1,1402 @@
+{
+  "giuoco-piano": {
+    "name": "Italian Game: Giuoco Piano",
+    "eco": "C50",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L844",
+    "titleKind": "variation"
+  },
+  "giuoco-pianissimo": {
+    "name": "Italian Game: Giuoco Pianissimo, Normal",
+    "eco": "C50",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L843",
+    "titleKind": "variation"
+  },
+  "italian-classical-center": {
+    "name": "Italian Game: Classical Variation, Center Attack",
+    "eco": "C54",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L911",
+    "titleKind": "variation"
+  },
+  "italian-evans-accepted": {
+    "name": "Italian Game: Evans Gambit, Mieses Defense",
+    "eco": "C52",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O Nge7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L894",
+    "titleKind": "variation"
+  },
+  "italian-evans-declined": {
+    "name": "Italian Game: Evans Gambit Declined",
+    "eco": "C51",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bb6 5. a4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L855",
+    "titleKind": "variation"
+  },
+  "italian-two-knights-modern": {
+    "name": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+    "eco": "C55",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L960",
+    "titleKind": "variation"
+  },
+  "italian-two-knights-polerio": {
+    "name": "Italian Game: Two Knights Defense, Polerio Defense, Bishop Check Line",
+    "eco": "C58",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1009",
+    "titleKind": "variation"
+  },
+  "italian-fried-liver": {
+    "name": "Italian Game: Two Knights Defense, Fried Liver Attack",
+    "eco": "C57",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L987",
+    "titleKind": "variation"
+  },
+  "italian-blackburne-shilling": {
+    "name": "Italian Game: Blackburne-Kostić Gambit",
+    "eco": "C50",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L832",
+    "titleKind": "variation"
+  },
+  "italian-hungarian": {
+    "name": "Italian Game: Hungarian Defense",
+    "eco": "C50",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L845",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-morphy": {
+    "name": "Ruy Lopez: Morphy Defense",
+    "eco": "C78",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5 6. Bb3 d6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1146",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-berlin": {
+    "name": "Ruy Lopez: Berlin Defense, Anti-Berlin Variation",
+    "eco": "C65",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1064",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-exchange": {
+    "name": "Ruy Lopez: Exchange Variation, Gligoric Variation",
+    "eco": "C69",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O f6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1106",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-steinitz": {
+    "name": "Ruy Lopez: Steinitz Defense",
+    "eco": "C62",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1039",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-schliemann": {
+    "name": "Ruy Lopez: Schliemann Defense, Tartakower Variation",
+    "eco": "C63",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. Nc3 fxe4 5. Nxe4 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1051",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-bird": {
+    "name": "Ruy Lopez: Bird Variation",
+    "eco": "C61",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nd4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1036",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-classical": {
+    "name": "Ruy Lopez: Classical Variation, Central Variation",
+    "eco": "C64",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. c3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1056",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-cozio": {
+    "name": "Ruy Lopez: Cozio Defense, Paulsen Variation",
+    "eco": "C60",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nge7 4. Nc3 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1023",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-fianchetto": {
+    "name": "Ruy Lopez: Fianchetto Defense",
+    "eco": "C60",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1025",
+    "titleKind": "variation"
+  },
+  "ruy-lopez-anderssen": {
+    "name": "Ruy Lopez: Morphy Defense, Anderssen Variation",
+    "eco": "C77",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L1135",
+    "titleKind": "variation"
+  },
+  "scotch-classical": {
+    "name": "Scotch Game: Classical Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L752",
+    "titleKind": "variation"
+  },
+  "scotch-four-knights": {
+    "name": "Four Knights Game: Scotch Variation Accepted",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 exd4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L793",
+    "titleKind": "variation"
+  },
+  "scotch-mieses": {
+    "name": "Scotch Game: Mieses Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L763",
+    "titleKind": "variation"
+  },
+  "scotch-schmidt": {
+    "name": "Scotch Game: Schmidt Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L771",
+    "titleKind": "variation"
+  },
+  "scotch-potter": {
+    "name": "Scotch Game: Potter Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nb3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L768",
+    "titleKind": "variation"
+  },
+  "scotch-goring": {
+    "name": "Scotch Game: Göring Gambit, Main Line",
+    "eco": "C44",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 dxc3 5. Nxc3 Bb4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L730",
+    "titleKind": "variation"
+  },
+  "scotch-gambit": {
+    "name": "Scotch Game: Scotch Gambit, Advance Variation",
+    "eco": "C44",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. e5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L738",
+    "titleKind": "variation"
+  },
+  "scotch-malaniuk": {
+    "name": "Scotch Game: Malaniuk Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L761",
+    "titleKind": "variation"
+  },
+  "scotch-ghulam-kassim": {
+    "name": "Scotch Game: Ghulam-Kassim Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 d6 6. Bd3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L757",
+    "titleKind": "variation"
+  },
+  "scotch-tartakower": {
+    "name": "Scotch Game: Tartakower Variation",
+    "eco": "C45",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. Nd2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L774",
+    "titleKind": "variation"
+  },
+  "queens-gambit-declined": {
+    "name": "Queen's Gambit Declined: Orthodox Defense",
+    "eco": "D60",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 O-O 6. e3 Nbd7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L525",
+    "titleKind": "variation"
+  },
+  "queens-gambit-accepted": {
+    "name": "Queen's Gambit Accepted: Classical Defense, Main Line",
+    "eco": "D27",
+    "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L279",
+    "titleKind": "variation"
+  },
+  "queens-gambit-slav": {
+    "name": "Slav Defense: Czech Variation, Classical System",
+    "eco": "D18",
+    "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L224",
+    "titleKind": "variation"
+  },
+  "queens-gambit-exchange": {
+    "name": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+    "eco": "D35",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 d5 4. cxd5 exd5 5. Bg5 c6 6. e3 Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L367",
+    "titleKind": "variation"
+  },
+  "queens-gambit-tarrasch": {
+    "name": "Tarrasch Defense: Prague Variation",
+    "eco": "D33",
+    "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c5 4. cxd5 exd5 5. Nf3 Nc6 6. g3 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L341",
+    "titleKind": "variation"
+  },
+  "queens-gambit-semi-slav": {
+    "name": "Semi-Slav Defense: Meran Variation",
+    "eco": "D47",
+    "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L456",
+    "titleKind": "variation"
+  },
+  "queens-gambit-chigorin": {
+    "name": "Queen's Gambit Declined: Chigorin Defense, Main Line",
+    "eco": "D07",
+    "pgn": "1. d4 d5 2. c4 Nc6 3. Nf3 Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L160",
+    "titleKind": "variation"
+  },
+  "queens-gambit-albin": {
+    "name": "Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation, Be6 Line",
+    "eco": "D09",
+    "pgn": "1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Be6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L174",
+    "titleKind": "variation"
+  },
+  "queens-gambit-slav-exchange": {
+    "name": "Slav Defense: Exchange Variation, Symmetrical Line",
+    "eco": "D14",
+    "pgn": "1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bf4 Bf5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L200",
+    "titleKind": "variation"
+  },
+  "queens-gambit-harrwitz": {
+    "name": "Queen's Gambit Declined: Harrwitz Attack",
+    "eco": "D35",
+    "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bf4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L370",
+    "titleKind": "variation"
+  },
+  "sicilian-najdorf": {
+    "name": "Sicilian Defense: Najdorf Variation, English Attack",
+    "eco": "B90",
+    "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L751",
+    "titleKind": "variation"
+  },
+  "sicilian-dragon": {
+    "name": "Sicilian Defense: Dragon Variation, Yugoslav Attack",
+    "eco": "B76",
+    "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 O-O",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L706",
+    "titleKind": "variation"
+  },
+  "sicilian-classical": {
+    "name": "Sicilian Defense: Classical Variation",
+    "eco": "B56",
+    "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L648",
+    "titleKind": "variation"
+  },
+  "sicilian-scheveningen": {
+    "name": "Sicilian Defense: Scheveningen Variation, Classical Variation",
+    "eco": "B83",
+    "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Be2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L730",
+    "titleKind": "variation"
+  },
+  "sicilian-sveshnikov": {
+    "name": "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation",
+    "eco": "B33",
+    "pgn": "1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 d6 7. Bg5 a6 8. Na3 b5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L560",
+    "titleKind": "variation"
+  },
+  "sicilian-taimanov": {
+    "name": "Sicilian Defense: Taimanov Variation, Bastrikov Variation, English Attack",
+    "eco": "B48",
+    "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nc3 Qc7 6. Be3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L621",
+    "titleKind": "variation"
+  },
+  "sicilian-kan": {
+    "name": "Sicilian Defense: Kan Variation, Modern Variation",
+    "eco": "B42",
+    "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6 5. Bd3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L600",
+    "titleKind": "variation"
+  },
+  "sicilian-accelerated-dragon": {
+    "name": "Sicilian Defense: Accelerated Dragon, Modern Variation",
+    "eco": "B34",
+    "pgn": "1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nc3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L567",
+    "titleKind": "variation"
+  },
+  "sicilian-rossolimo": {
+    "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+    "eco": "B31",
+    "pgn": "1. e4 c5 2. Nf3 Nc6 3. Bb5 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L539",
+    "titleKind": "variation"
+  },
+  "sicilian-alapin": {
+    "name": "Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange",
+    "eco": "B22",
+    "pgn": "1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 cxd4 5. cxd4 Nc6 6. Nf3 Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L448",
+    "titleKind": "variation"
+  },
+  "french-advance": {
+    "name": "French Defense: Advance Variation, Lputian Variation",
+    "eco": "C02",
+    "pgn": "1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. a3 Nh6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L59",
+    "titleKind": "variation"
+  },
+  "french-winawer": {
+    "name": "French Defense: Winawer Variation, Advance Variation",
+    "eco": "C18",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L186",
+    "titleKind": "variation"
+  },
+  "french-classical": {
+    "name": "French Defense: Classical Variation",
+    "eco": "C14",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7 6. Bxe7 Qxe7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L153",
+    "titleKind": "variation"
+  },
+  "french-exchange": {
+    "name": "French Defense: Exchange Variation",
+    "eco": "C01",
+    "pgn": "1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L46",
+    "titleKind": "variation"
+  },
+  "french-tarrasch-closed": {
+    "name": "French Defense: Tarrasch Variation, Closed Variation",
+    "eco": "C05",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nd2 Nf6 4. e5 Nfd7 5. Bd3 c5 6. c3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L82",
+    "titleKind": "variation"
+  },
+  "french-tarrasch-open": {
+    "name": "French Defense: Tarrasch Variation, Open System, Main Line",
+    "eco": "C09",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 exd5 5. Ngf3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L95",
+    "titleKind": "variation"
+  },
+  "french-rubinstein": {
+    "name": "French Defense: Rubinstein Variation, Blackburne Defense",
+    "eco": "C10",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L101",
+    "titleKind": "variation"
+  },
+  "french-fort-knox": {
+    "name": "French Defense: Rubinstein Variation, Fort Knox Variation",
+    "eco": "C10",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bd7 5. Nf3 Bc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L104",
+    "titleKind": "variation"
+  },
+  "french-mccutcheon": {
+    "name": "French Defense: McCutcheon Variation, Lasker Variation",
+    "eco": "C12",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Bb4 5. e5 h6 6. Bd2 Bxc3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L133",
+    "titleKind": "variation"
+  },
+  "french-steinitz": {
+    "name": "French Defense: Steinitz Variation",
+    "eco": "C11",
+    "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. f4 c5 6. Nf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L117",
+    "titleKind": "variation"
+  },
+  "caro-kann-classical": {
+    "name": "Caro-Kann Defense: Classical Variation, Spassky Variation",
+    "eco": "B19",
+    "pgn": "1. e4 c6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L373",
+    "titleKind": "variation"
+  },
+  "caro-kann-advance": {
+    "name": "Caro-Kann Defense: Advance Variation, Short Variation",
+    "eco": "B12",
+    "pgn": "1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L303",
+    "titleKind": "variation"
+  },
+  "caro-kann-exchange": {
+    "name": "Caro-Kann Defense: Exchange Variation, Rubinstein Variation",
+    "eco": "B13",
+    "pgn": "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 Nc6 5. c3 Nf6 6. Bf4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L325",
+    "titleKind": "variation"
+  },
+  "caro-kann-panov": {
+    "name": "Caro-Kann Defense: Panov Attack, Main Line",
+    "eco": "B14",
+    "pgn": "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Nf3 Bb4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L341",
+    "titleKind": "variation"
+  },
+  "caro-kann-panov-fianchetto": {
+    "name": "Caro-Kann Defense: Panov Attack, Fianchetto Defense",
+    "eco": "B14",
+    "pgn": "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L339",
+    "titleKind": "variation"
+  },
+  "caro-kann-two-knights": {
+    "name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line",
+    "eco": "B11",
+    "pgn": "1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L294",
+    "titleKind": "variation"
+  },
+  "caro-kann-tartakower": {
+    "name": "Caro-Kann Defense: Tartakower Variation",
+    "eco": "B15",
+    "pgn": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ exf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L352",
+    "titleKind": "variation"
+  },
+  "caro-kann-bronstein-larsen": {
+    "name": "Caro-Kann Defense: Bronstein-Larsen Variation",
+    "eco": "B16",
+    "pgn": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ gxf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L355",
+    "titleKind": "variation"
+  },
+  "caro-kann-karpov": {
+    "name": "Caro-Kann Defense: Karpov Variation, Modern Variation",
+    "eco": "B17",
+    "pgn": "1. e4 c6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Nd7 5. Ng5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L359",
+    "titleKind": "variation"
+  },
+  "caro-kann-botvinnik-carls": {
+    "name": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
+    "eco": "B12",
+    "pgn": "1. e4 c6 2. d4 d5 3. e5 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L300",
+    "titleKind": "variation"
+  },
+  "kings-indian-classical": {
+    "name": "King's Indian Defense: Orthodox Variation, Aronin-Taimanov Defense",
+    "eco": "E97",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L358",
+    "titleKind": "variation"
+  },
+  "kings-indian-saemisch": {
+    "name": "King's Indian Defense: Sämisch Variation, Panno Main Line",
+    "eco": "E84",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 Nc6 7. Nge2 a6 8. Qd2 Rb8",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L330",
+    "titleKind": "variation"
+  },
+  "kings-indian-fianchetto": {
+    "name": "King's Indian Defense: Fianchetto Variation, Panno Variation",
+    "eco": "E63",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. g3 O-O 5. Bg2 d6 6. O-O Nc6 7. Nc3 a6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L269",
+    "titleKind": "variation"
+  },
+  "kings-indian-four-pawns": {
+    "name": "King's Indian Defense: Four Pawns Attack, Dynamic Attack",
+    "eco": "E76",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4 O-O 6. Nf3 c5 7. d5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L308",
+    "titleKind": "variation"
+  },
+  "kings-indian-averbakh": {
+    "name": "King's Indian Defense: Averbakh Variation, Benoni Defense",
+    "eco": "E74",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L303",
+    "titleKind": "variation"
+  },
+  "kings-indian-makogonov": {
+    "name": "King's Indian Defense: Makogonov Variation",
+    "eco": "E71",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L291",
+    "titleKind": "variation"
+  },
+  "kings-indian-petrosian": {
+    "name": "King's Indian Defense: Petrosian Variation, Normal Defense",
+    "eco": "E93",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. d5 Nbd7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L349",
+    "titleKind": "variation"
+  },
+  "kings-indian-gligoric": {
+    "name": "King's Indian Defense: Orthodox Variation, Gligoric-Taimanov System",
+    "eco": "E92",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. Be3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L345",
+    "titleKind": "variation"
+  },
+  "kings-indian-exchange": {
+    "name": "King's Indian Defense: Exchange Variation",
+    "eco": "E92",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. dxe5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L343",
+    "titleKind": "variation"
+  },
+  "kings-indian-smyslov": {
+    "name": "King's Indian Defense: Smyslov Variation",
+    "eco": "E61",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d6 5. Bg5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L261",
+    "titleKind": "variation"
+  },
+  "english-symmetrical-fianchetto": {
+    "name": "English Opening: Symmetrical Variation, Three Knights, Fianchetto Variation",
+    "eco": "A37",
+    "pgn": "1. c4 c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L485",
+    "titleKind": "variation"
+  },
+  "english-four-knights": {
+    "name": "English Opening: King's English Variation, Four Knights Variation",
+    "eco": "A28",
+    "pgn": "1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L432",
+    "titleKind": "lesson"
+  },
+  "english-botvinnik": {
+    "name": "English Opening: King's English Variation, Botvinnik System",
+    "eco": "A26",
+    "pgn": "1. c4 e5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. e4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L428",
+    "titleKind": "variation"
+  },
+  "english-reversed-dragon": {
+    "name": "English Opening: King's English Variation, Two Knights Variation, Reversed Dragon",
+    "eco": "A22",
+    "pgn": "1. c4 e5 2. Nc3 Nf6 3. g3 d5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L410",
+    "titleKind": "variation"
+  },
+  "english-agincourt": {
+    "name": "English Opening: Agincourt Defense",
+    "eco": "A13",
+    "pgn": "1. c4 e6 2. Nf3 d5 3. b3 Nf6 4. Bb2 Be7 5. e3 O-O 6. d4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L338",
+    "titleKind": "lesson"
+  },
+  "english-hedgehog": {
+    "name": "English Opening: Symmetrical Variation, Hedgehog Defense",
+    "eco": "A30",
+    "pgn": "1. c4 e6 2. Nf3 Nf6 3. Nc3 c5 4. g3 b6 5. Bg2 Bb7 6. O-O Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L456",
+    "titleKind": "variation"
+  },
+  "english-anglo-grunfeld": {
+    "name": "English Opening: Anglo-Grünfeld Defense, Korchnoi Variation",
+    "eco": "A16",
+    "pgn": "1. c4 Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. Nf3 g6 5. g3 Bg7 6. Bg2 e5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L378",
+    "titleKind": "variation"
+  },
+  "english-mikenas-carls": {
+    "name": "English Opening: Mikenas-Carls Variation",
+    "eco": "A18",
+    "pgn": "1. c4 e6 2. Nc3 Nf6 3. e4 d5 4. e5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L392",
+    "titleKind": "lesson"
+  },
+  "english-nimzo-english": {
+    "name": "English Opening: Anglo-Indian Defense, Nimzo-English",
+    "eco": "A17",
+    "pgn": "1. c4 Nf6 2. Nc3 e6 3. Nf3 Bb4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L386",
+    "titleKind": "variation"
+  },
+  "english-kings-indian-formation": {
+    "name": "English Opening: Anglo-Indian Defense, King's Indian Formation",
+    "eco": "A15",
+    "pgn": "1. c4 Nf6 2. Nf3 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L365",
+    "titleKind": "variation"
+  },
+  "reti-advance": {
+    "name": "Réti Opening: Advance Variation",
+    "eco": "A09",
+    "pgn": "1. Nf3 d5 2. c4 d4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L273",
+    "titleKind": "variation"
+  },
+  "reti-michel-gambit": {
+    "name": "Réti Opening: Advance Variation, Michel Gambit",
+    "eco": "A09",
+    "pgn": "1. Nf3 d5 2. c4 d4 3. b4 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L274",
+    "titleKind": "variation"
+  },
+  "reti-accepted": {
+    "name": "Réti Opening: Réti Accepted",
+    "eco": "A09",
+    "pgn": "1. Nf3 d5 2. c4 dxc4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L278",
+    "titleKind": "variation"
+  },
+  "reti-keres": {
+    "name": "Réti Opening: Réti Gambit, Keres Variation",
+    "eco": "A09",
+    "pgn": "1. Nf3 d5 2. c4 dxc4 3. e3 Be6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L279",
+    "titleKind": "variation"
+  },
+  "reti-gurevich": {
+    "name": "Réti Opening: Anglo-Slav Variation, Gurevich System",
+    "eco": "A11",
+    "pgn": "1. c4 c6 2. Nf3 d5 3. e3 Nf6 4. Nc3 Nbd7 5. Qc2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L304",
+    "titleKind": "variation"
+  },
+  "reti-capablanca": {
+    "name": "Réti Opening: Anglo-Slav Variation, Capablanca Variation",
+    "eco": "A12",
+    "pgn": "1. c4 Nf6 2. Nf3 c6 3. b3 d5 4. Bb2 Bg4 5. e3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L320",
+    "titleKind": "variation"
+  },
+  "reti-new-york": {
+    "name": "Réti Opening: Anglo-Slav Variation, New York System",
+    "eco": "A12",
+    "pgn": "1. Nf3 Nf6 2. c4 c6 3. b3 d5 4. Bb2 Bf5 5. d3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L328",
+    "titleKind": "variation"
+  },
+  "reti-london-defensive": {
+    "name": "Réti Opening: Anglo-Slav Variation, London Defensive System",
+    "eco": "A12",
+    "pgn": "1. c4 Nf6 2. g3 c6 3. Nf3 d5 4. b3 Bf5 5. Bg2 e6 6. Bb2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L324",
+    "titleKind": "variation"
+  },
+  "reti-torre": {
+    "name": "Réti Opening: Anglo-Slav Variation, Torre System",
+    "eco": "A12",
+    "pgn": "1. c4 Nf6 2. g3 c6 3. Nf3 d5 4. b3 Bg4 5. Bg2 e6 6. Bb2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L331",
+    "titleKind": "variation"
+  },
+  "reti-bogoljubow-e6-c6": {
+    "name": "Réti Opening: Anglo-Slav Variation, Bogoljubow Variation, Stonewall Line",
+    "eco": "A14",
+    "pgn": "1. Nf3 d5 2. c4 e6 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. b3 c6 7. Bb2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L361",
+    "titleKind": "lesson"
+  },
+  "london-traditional-bishop-retreat": {
+    "name": "Queen's Pawn Game: London System, with e6",
+    "eco": "D02",
+    "pgn": "1. d4 d5 2. Nf3 e6 3. Bf4 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L99",
+    "titleKind": "lesson"
+  },
+  "london-accelerated-bishop-exchange": {
+    "name": "Queen's Pawn Game: Accelerated London System",
+    "eco": "D00",
+    "pgn": "1. d4 d5 2. Bf4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L55",
+    "titleKind": "lesson"
+  },
+  "london-steinitz-countergambit": {
+    "name": "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit",
+    "eco": "D00",
+    "pgn": "1. d4 d5 2. Bf4 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L56",
+    "titleKind": "lesson"
+  },
+  "london-steinitz-accepted": {
+    "name": "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit Accepted",
+    "eco": "D00",
+    "pgn": "1. d4 d5 2. Bf4 c5 3. dxc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L57",
+    "titleKind": "variation"
+  },
+  "london-kings-indian-bd3": {
+    "name": "London System, with Bd3",
+    "eco": "A48",
+    "pgn": "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Bd3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L640",
+    "titleKind": "lesson"
+  },
+  "london-kings-indian-be2": {
+    "name": "London System, with Be2",
+    "eco": "A48",
+    "pgn": "1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Be2 O-O",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L642",
+    "titleKind": "lesson"
+  },
+  "london-indian-queenside-fianchetto": {
+    "name": "Indian Defense: London System",
+    "eco": "A46",
+    "pgn": "1. d4 Nf6 2. Nf3 e6 3. Bf4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L619",
+    "titleKind": "lesson"
+  },
+  "london-poisoned-pawn": {
+    "name": "London System: Poisoned Pawn Variation",
+    "eco": "D02",
+    "pgn": "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6 5. Nc3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L86",
+    "titleKind": "variation"
+  },
+  "london-pterodactyl": {
+    "name": "Queen's Pawn Game: London System, Pterodactyl Variation",
+    "eco": "D02",
+    "pgn": "1. d4 g6 2. Nf3 Bg7 3. Bf4 c5 4. c3 cxd4 5. cxd4 Qa5+",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L97",
+    "titleKind": "variation"
+  },
+  "london-rapport-jobava": {
+    "name": "Rapport-Jobava System",
+    "eco": "D01",
+    "pgn": "1. d4 d5 2. Nc3 Nf6 3. Bf4 e6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L75",
+    "titleKind": "variation"
+  },
+  "vienna-falkbeer-quiet": {
+    "name": "Vienna Game: Falkbeer Variation",
+    "eco": "C26",
+    "pgn": "1. e4 e5 2. Nc3 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L338",
+    "titleKind": "variation"
+  },
+  "vienna-max-lange": {
+    "name": "Vienna Game: Max Lange Defense",
+    "eco": "C25",
+    "pgn": "1. e4 e5 2. Nc3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L327",
+    "titleKind": "lesson"
+  },
+  "vienna-paulsen": {
+    "name": "Vienna Game: Paulsen Variation, Pollock Gambit",
+    "eco": "C26",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. g3 Bc5 4. Bg2 Nc6 5. Nge2 d5 6. exd5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L342",
+    "titleKind": "variation"
+  },
+  "vienna-mieses": {
+    "name": "Vienna Game: Mieses Variation",
+    "eco": "C26",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. g3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L340",
+    "titleKind": "variation"
+  },
+  "vienna-anderssen": {
+    "name": "Vienna Game: Anderssen Defense",
+    "eco": "C25",
+    "pgn": "1. e4 e5 2. Nc3 Bc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L321",
+    "titleKind": "variation"
+  },
+  "vienna-hamppe-meitner": {
+    "name": "Vienna Game: Hamppe-Meitner Variation",
+    "eco": "C25",
+    "pgn": "1. e4 e5 2. Nc3 Bc5 3. Na4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L324",
+    "titleKind": "variation"
+  },
+  "vienna-mengarini": {
+    "name": "Vienna Game: Mengarini Variation",
+    "eco": "C26",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. a3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L339",
+    "titleKind": "variation"
+  },
+  "vienna-stanley-f4": {
+    "name": "Vienna Game: Stanley Variation",
+    "eco": "C26",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. Bc4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L343",
+    "titleKind": "lesson"
+  },
+  "vienna-frankenstein-dracula": {
+    "name": "Vienna Game: Frankenstein-Dracula Variation",
+    "eco": "C27",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L349",
+    "titleKind": "variation"
+  },
+  "vienna-gambit-breyer": {
+    "name": "Vienna Game: Vienna Gambit, Breyer Variation",
+    "eco": "C29",
+    "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 Nxe4 5. Nf3 Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L359",
+    "titleKind": "variation"
+  },
+  "kings-gambit-hanstein": {
+    "name": "King's Gambit Accepted: Hanstein Gambit",
+    "eco": "C38",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 Bg7 5. O-O",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L523",
+    "titleKind": "variation"
+  },
+  "kings-gambit-fischer": {
+    "name": "King's Gambit Accepted: Fischer Defense, Spanish Variation",
+    "eco": "C34",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 d6 4. d4 Nf6 5. Bd3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L471",
+    "titleKind": "variation"
+  },
+  "kings-gambit-modern": {
+    "name": "King's Gambit Accepted: Modern Defense",
+    "eco": "C36",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L487",
+    "titleKind": "variation"
+  },
+  "kings-gambit-schallopp": {
+    "name": "King's Gambit Accepted: Schallopp Defense",
+    "eco": "C34",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L477",
+    "titleKind": "variation"
+  },
+  "kings-gambit-cunningham": {
+    "name": "King's Gambit Accepted: Cunningham Defense, McCormick Defense",
+    "eco": "C35",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 Be7 4. Bc4 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L483",
+    "titleKind": "variation"
+  },
+  "kings-gambit-bishop-center": {
+    "name": "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense",
+    "eco": "C33",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Bc4 Nf6 4. Nc3 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L429",
+    "titleKind": "variation"
+  },
+  "kings-gambit-classical-declined": {
+    "name": "King's Gambit Declined: Classical Variation",
+    "eco": "C30",
+    "pgn": "1. e4 e5 2. f4 Bc5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L367",
+    "titleKind": "variation"
+  },
+  "kings-gambit-falkbeer": {
+    "name": "King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit Accepted",
+    "eco": "C32",
+    "pgn": "1. e4 e5 2. f4 d5 3. exd5 e4 4. d3 Nf6 5. dxe4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L415",
+    "titleKind": "variation"
+  },
+  "kings-gambit-nimzowitsch-marshall": {
+    "name": "King's Gambit Declined: Falkbeer Countergambit, Nimzowitsch-Marshall Countergambit",
+    "eco": "C31",
+    "pgn": "1. e4 e5 2. f4 d5 3. exd5 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L408",
+    "titleKind": "variation"
+  },
+  "kings-gambit-quaade": {
+    "name": "King's Gambit Accepted: Quaade Gambit",
+    "eco": "C37",
+    "pgn": "1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Nc3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L509",
+    "titleKind": "variation"
+  },
+  "four-knights-spanish-symmetrical": {
+    "name": "Four Knights Game: Spanish Variation, Symmetrical Variation, Tarrasch Variation",
+    "eco": "C49",
+    "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nc3 Nc6 4. Bb5 Bb4 5. O-O O-O 6. d3 d6 7. Bg5 Be6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L828",
+    "titleKind": "variation"
+  },
+  "four-knights-rubinstein": {
+    "name": "Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Variation",
+    "eco": "C48",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4 5. Nxe5 Bc5 6. O-O O-O",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L811",
+    "titleKind": "variation"
+  },
+  "four-knights-scotch": {
+    "name": "Four Knights Game: Scotch Variation Accepted",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 exd4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L793",
+    "titleKind": "variation"
+  },
+  "four-knights-italian": {
+    "name": "Four Knights Game: Italian Variation",
+    "eco": "C50",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L829",
+    "titleKind": "variation"
+  },
+  "four-knights-glek": {
+    "name": "Four Knights Game: Glek System",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. g3 d5 5. exd5 Nxd5 6. Bg2 Nxc3 7. bxc3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L783",
+    "titleKind": "variation"
+  },
+  "four-knights-belgrade": {
+    "name": "Four Knights Game: Scotch Variation, Belgrade Gambit, Modern Defense",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 exd4 5. Nd5 Nxe4 6. Qe2 f5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L796",
+    "titleKind": "variation"
+  },
+  "four-knights-halloween": {
+    "name": "Four Knights Game: Halloween Gambit",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Nxe5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L786",
+    "titleKind": "variation"
+  },
+  "four-knights-spanish-fianchetto": {
+    "name": "Four Knights Game: Spanish Variation",
+    "eco": "C48",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L801",
+    "titleKind": "lesson"
+  },
+  "four-knights-quiet-bishops": {
+    "name": "Four Knights Game",
+    "eco": "C47",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L781",
+    "titleKind": "lesson"
+  },
+  "four-knights-spanish-bishop-exchange": {
+    "name": "Four Knights Game: Spanish Variation, Janowski Variation",
+    "eco": "C49",
+    "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Bb4 5. O-O O-O 6. d3 Bxc3 7. bxc3 d6 8. Re1",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/c.tsv#L819",
+    "titleKind": "variation"
+  },
+  "scandinavian-classical": {
+    "name": "Scandinavian Defense: Classical Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Bf5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L95",
+    "titleKind": "variation"
+  },
+  "scandinavian-lasker": {
+    "name": "Scandinavian Defense: Lasker Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Bg4 6. h3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L102",
+    "titleKind": "variation"
+  },
+  "scandinavian-bronstein": {
+    "name": "Scandinavian Defense: Bronstein Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 a6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L94",
+    "titleKind": "variation"
+  },
+  "scandinavian-schiller-pytel": {
+    "name": "Scandinavian Defense: Schiller-Pytel Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L124",
+    "titleKind": "variation"
+  },
+  "scandinavian-valencian-main": {
+    "name": "Scandinavian Defense: Valencian Variation, Main Line",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 Nf6 5. Nf3 Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L128",
+    "titleKind": "variation"
+  },
+  "scandinavian-ilundain": {
+    "name": "Scandinavian Defense: Valencian Variation, Ilundain Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 Nf6 5. Nf3 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L127",
+    "titleKind": "variation"
+  },
+  "scandinavian-gipslis": {
+    "name": "Scandinavian Defense: Modern Variation, Gipslis Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. Nf3 Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L110",
+    "titleKind": "variation"
+  },
+  "scandinavian-richter": {
+    "name": "Scandinavian Defense: Richter Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. Nf3 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L122",
+    "titleKind": "variation"
+  },
+  "scandinavian-icelandic-palme": {
+    "name": "Scandinavian Defense: Icelandic-Palme Gambit",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Nf6 3. c4 e6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L98",
+    "titleKind": "variation"
+  },
+  "scandinavian-portuguese-elbow": {
+    "name": "Scandinavian Defense: Portuguese Gambit, Elbow Variation",
+    "eco": "B01",
+    "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. Bb5+ c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L117",
+    "titleKind": "variation"
+  },
+  "pirc-chigorin": {
+    "name": "Pirc Defense: Classical Variation, Quiet System, Chigorin Line",
+    "eco": "B08",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L252",
+    "titleKind": "variation"
+  },
+  "pirc-czech": {
+    "name": "Pirc Defense: Classical Variation, Quiet System, Czech Defense",
+    "eco": "B08",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L253",
+    "titleKind": "variation"
+  },
+  "pirc-parma": {
+    "name": "Pirc Defense: Classical Variation, Quiet System, Parma Defense",
+    "eco": "B08",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L254",
+    "titleKind": "variation"
+  },
+  "pirc-schlechter": {
+    "name": "Pirc Defense: Classical Variation, Schlechter Variation",
+    "eco": "B08",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. h3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L255",
+    "titleKind": "variation"
+  },
+  "pirc-austrian-dragon": {
+    "name": "Pirc Defense: Austrian Attack, Dragon Formation",
+    "eco": "B09",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L258",
+    "titleKind": "variation"
+  },
+  "pirc-austrian-bronstein": {
+    "name": "Pirc Defense: Austrian Attack, Unzicker Attack",
+    "eco": "B09",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. Nf3 O-O 6. e5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L261",
+    "titleKind": "variation"
+  },
+  "pirc-inner-doll": {
+    "name": "Pirc Defense: 150 Attack, Inner Doll Defense",
+    "eco": "B07",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 c6 5. Qd2 Bg4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L242",
+    "titleKind": "variation"
+  },
+  "pirc-byrne": {
+    "name": "Pirc Defense: Byrne Variation",
+    "eco": "B07",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L245",
+    "titleKind": "variation"
+  },
+  "pirc-kholmov": {
+    "name": "Pirc Defense: Kholmov System",
+    "eco": "B07",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bc4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L247",
+    "titleKind": "variation"
+  },
+  "pirc-sveshnikov": {
+    "name": "Pirc Defense: Sveshnikov System",
+    "eco": "B07",
+    "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. g3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L248",
+    "titleKind": "variation"
+  },
+  "alekhine-flohr": {
+    "name": "Alekhine Defense: Modern Variation, Flohr Variation",
+    "eco": "B05",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 Bg4 5. Be2 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L183",
+    "titleKind": "variation"
+  },
+  "alekhine-keres": {
+    "name": "Alekhine Defense: Modern Variation, Keres Variation",
+    "eco": "B04",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. a4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L178",
+    "titleKind": "variation"
+  },
+  "alekhine-larsen": {
+    "name": "Alekhine Defense: Modern Variation, Larsen Variation",
+    "eco": "B04",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 dxe5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L179",
+    "titleKind": "variation"
+  },
+  "alekhine-larsen-haakert": {
+    "name": "Alekhine Defense: Modern Variation, Larsen-Haakert Variation",
+    "eco": "B04",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L180",
+    "titleKind": "variation"
+  },
+  "alekhine-schmid": {
+    "name": "Alekhine Defense: Modern Variation, Schmid Variation",
+    "eco": "B04",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 Nb6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L181",
+    "titleKind": "variation"
+  },
+  "alekhine-karpov": {
+    "name": "Alekhine Defense: Exchange Variation, Karpov Variation",
+    "eco": "B03",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. exd6 cxd6 6. Nc3 g6 7. h3 Bg7 8. Nf3 O-O 9. Be2 Nc6 10. O-O Bf5 11. Bf4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L163",
+    "titleKind": "variation"
+  },
+  "alekhine-voronezh": {
+    "name": "Alekhine Defense: Exchange Variation, Voronezh Variation",
+    "eco": "B03",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. exd6 cxd6 6. Nc3 g6 7. Be3 Bg7 8. Rc1 O-O 9. b3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L164",
+    "titleKind": "variation"
+  },
+  "alekhine-korchnoi": {
+    "name": "Alekhine Defense: Four Pawns Attack, Korchnoi Variation",
+    "eco": "B03",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 dxe5 6. fxe5 Bf5 7. Nc3 e6 8. Nf3 Be7 9. Be2 O-O 10. O-O f6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L169",
+    "titleKind": "variation"
+  },
+  "alekhine-four-pawns-fianchetto": {
+    "name": "Alekhine Defense: Four Pawns Attack, Fianchetto Variation",
+    "eco": "B03",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 g6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L167",
+    "titleKind": "variation"
+  },
+  "alekhine-mikenas": {
+    "name": "Alekhine Defense: Two Pawns Attack, Mikenas Variation",
+    "eco": "B02",
+    "pgn": "1. e4 Nf6 2. e5 Nd5 3. c4 Nb6 4. c5 Nd5 5. Bc4 e6 6. Nc3 d6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/b.tsv#L155",
+    "titleKind": "variation"
+  },
+  "dutch-warsaw": {
+    "name": "Dutch Defense: Leningrad Variation, Warsaw Variation",
+    "eco": "A88",
+    "pgn": "1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. Nc3 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L801",
+    "titleKind": "variation"
+  },
+  "dutch-matulovic": {
+    "name": "Dutch Defense: Leningrad Variation, Matulovic Variation",
+    "eco": "A89",
+    "pgn": "1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. Nc3 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L802",
+    "titleKind": "variation"
+  },
+  "dutch-carlsbad": {
+    "name": "Dutch Defense: Leningrad Variation, Carlsbad Variation",
+    "eco": "A81",
+    "pgn": "1. d4 f5 2. g3 g6 3. Bg2 Bg7 4. Nh3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L775",
+    "titleKind": "variation"
+  },
+  "dutch-basman": {
+    "name": "Dutch Defense: Leningrad, Basman System",
+    "eco": "A81",
+    "pgn": "1. d4 f5 2. g3 c6 3. Bg2 g6 4. Nf3 Bg7 5. O-O Nh6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L776",
+    "titleKind": "variation"
+  },
+  "dutch-ilyin-zhenevsky": {
+    "name": "Dutch Defense: Classical Variation, Ilyin-Zhenevsky Variation",
+    "eco": "A97",
+    "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d6 7. Nc3 Qe8",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L821",
+    "titleKind": "variation"
+  },
+  "dutch-buenos-aires": {
+    "name": "Dutch Defense: Classical Variation, Buenos Aires Variation",
+    "eco": "A96",
+    "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d6 7. Nc3 a5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L819",
+    "titleKind": "variation"
+  },
+  "dutch-alekhine": {
+    "name": "Dutch Defense: Alekhine Variation",
+    "eco": "A92",
+    "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O Ne4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L810",
+    "titleKind": "variation"
+  },
+  "dutch-stonewall-modern": {
+    "name": "Dutch Defense: Stonewall Variation, Modern Variation",
+    "eco": "A90",
+    "pgn": "1. d4 f5 2. c4 e6 3. Nf3 Nf6 4. g3 c6 5. Bg2 d5 6. O-O Bd6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L807",
+    "titleKind": "variation"
+  },
+  "dutch-nimzo-alekhine": {
+    "name": "Dutch Defense: Nimzo-Dutch Variation, Alekhine Variation",
+    "eco": "A90",
+    "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Bb4+ 5. Bd2 Be7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L806",
+    "titleKind": "variation"
+  },
+  "dutch-staunton-chigorin": {
+    "name": "Dutch Defense: Staunton Gambit, Chigorin Variation",
+    "eco": "A83",
+    "pgn": "1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 c6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/a.tsv#L786",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-classical": {
+    "name": "Nimzo-Indian Defense: Classical Variation",
+    "eco": "E32",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L168",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-rubinstein": {
+    "name": "Nimzo-Indian Defense: Rubinstein System",
+    "eco": "E40",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L191",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-saemisch": {
+    "name": "Nimzo-Indian Defense: Sämisch Variation",
+    "eco": "E24",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. a3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L154",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-leningrad": {
+    "name": "Nimzo-Indian Defense: Leningrad Variation, Benoni Defense",
+    "eco": "E31",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Bg5 h6 5. Bh4 c5 6. d5 d6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L167",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-romanishin": {
+    "name": "Nimzo-Indian Defense: Romanishin Variation",
+    "eco": "E20",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. g3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L142",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-three-knights-central": {
+    "name": "Nimzo-Indian Defense: Three Knights Variation",
+    "eco": "E21",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L145",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-three-knights-euwe": {
+    "name": "Nimzo-Indian Defense: Three Knights Variation, Euwe Variation",
+    "eco": "E21",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 c5 5. d5 Ne4",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L146",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-kmoch": {
+    "name": "Nimzo-Indian Defense: Kmoch Variation",
+    "eco": "E20",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. f3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L140",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-huebner": {
+    "name": "Nimzo-Indian Defense: Rubinstein System, Hübner Variation",
+    "eco": "E41",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 c5 5. Bd3 Nc6 6. Nf3 Bxc3+ 7. bxc3 d6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L194",
+    "titleKind": "variation"
+  },
+  "nimzo-indian-st-petersburg-fischer": {
+    "name": "Nimzo-Indian Defense: St. Petersburg Variation, Fischer Variation",
+    "eco": "E45",
+    "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 b6 5. Ne2 Ba6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/e.tsv#L214",
+    "titleKind": "variation"
+  },
+  "grunfeld-modern-exchange": {
+    "name": "Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
+    "eco": "D85",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Nf3 c5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L605",
+    "titleKind": "lesson"
+  },
+  "grunfeld-russian-byrne": {
+    "name": "Grünfeld Defense: Russian Variation, Byrne Variation",
+    "eco": "D97",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Nc6",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L637",
+    "titleKind": "variation"
+  },
+  "grunfeld-fianchetto-capture": {
+    "name": "Grünfeld Defense: Three Knights Variation",
+    "eco": "D90",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L622",
+    "titleKind": "lesson"
+  },
+  "grunfeld-hungarian": {
+    "name": "Grünfeld Defense: Three Knights Variation, Hungarian Variation",
+    "eco": "D93",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Bf4 O-O 6. e3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L625",
+    "titleKind": "variation"
+  },
+  "grunfeld-stockholm": {
+    "name": "Grünfeld Defense: Stockholm Variation",
+    "eco": "D80",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bg5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L594",
+    "titleKind": "variation"
+  },
+  "grunfeld-brinckmann": {
+    "name": "Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit",
+    "eco": "D83",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4 Bg7 5. Rc1 O-O 6. e3 c5 7. dxc5 Qa5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L601",
+    "titleKind": "variation"
+  },
+  "grunfeld-spassky": {
+    "name": "Grünfeld Defense: Exchange Variation, Spassky Variation",
+    "eco": "D87",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. Bc4 c5 8. Ne2 O-O",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L616",
+    "titleKind": "variation"
+  },
+  "grunfeld-paris-setup": {
+    "name": "Grünfeld Defense: Three Knights Variation, Paris Variation",
+    "eco": "D94",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. e3 O-O 6. Bd3",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L631",
+    "titleKind": "variation"
+  },
+  "grunfeld-modern-rb1": {
+    "name": "Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
+    "eco": "D85",
+    "pgn": "1. d4 Nf6 2. Nf3 g6 3. c4 Bg7 4. Nc3 d5 5. cxd5 Nxd5 6. e4 Nxc3 7. bxc3 c5 8. Rb1",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L606",
+    "titleKind": "lesson"
+  },
+  "grunfeld-exchange-f3": {
+    "name": "Grünfeld Defense: Exchange Variation",
+    "eco": "D85",
+    "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5",
+    "url": "https://github.com/lichess-org/chess-openings/blob/3fd6ce992679e4d991a6bb4dade71f2b826c568a/d.tsv#L603",
+    "titleKind": "lesson"
+  }
+}

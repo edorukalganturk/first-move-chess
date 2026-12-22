@@ -1,0 +1,39 @@
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  color: #f8e6be;
+  background: linear-gradient(#65432a, #382318);
+  padding: 3px 7px;
+  border: 1px solid #ba945d;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px #fff3,
+    0 2px 0 #301a10;
+  cursor: pointer;
+}
+
+.language-picker select {
+  min-height: 28px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-picker option {
+  color: #fff1cf;
+  background: #423021;
+}
+
+@container court-nav (max-width: 980px) {
+  .court-navigation .topbar-actions .language-picker {
+    display: none;
+  }
+}

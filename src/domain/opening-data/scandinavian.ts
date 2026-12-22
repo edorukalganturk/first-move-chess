@@ -59,7 +59,7 @@ const queenD8 = s(
   'Return to a secure starting square',
   'Bring the queen home and let the minor pieces develop.',
   'You give up the queen’s central activity, but White will find it harder to gain further tempos against her. The open c8 bishop diagonal remains an important benefit of the early pawn exchange.',
-  'Retreat the queen all the way back along the open d-file.',
+  'Retreat the queen from d5 to d8 through the clear d6 and d7 squares.',
 );
 const whiteD4 = s(
   'd4',
@@ -216,7 +216,7 @@ export const scandinavianVariations: Variation[] = [
         'Nc6',
         'Put another piece against d4',
         'Develop the queenside knight toward the center.',
-        'The knight on c6 attacks d4 and controls e5. Your queen on d6 also watches d4 down the open d-file, so White must keep the central pawn protected.',
+        'The knight on c6 attacks d4 and controls e5. Your queen on d6 also attacks d4 through the empty d5 square. The d-file is semi-open for Black, since White’s d4 pawn remains, so White must keep that pawn protected.',
         'Develop the queenside knight to add pressure to d4.',
       ),
     ],
@@ -318,7 +318,7 @@ export const scandinavianVariations: Variation[] = [
         'Bg7',
         'Develop with pressure on d4',
         'Place the bishop on its prepared diagonal.',
-        'The diagonal g7–f6–e5–d4 reaches White’s central pawn. Your knight on d5 is attacked by the c4 bishop, but the queen on d8 protects it along the open d-file.',
+        'The diagonal g7–f6–e5–d4 reaches White’s central pawn. Your knight on d5 is attacked by the c4 bishop, but the queen on d8 protects it through the empty d7 and d6 squares. White’s d4 pawn still occupies the file, so it is semi-open for Black.',
         'Put the f8 bishop on g7 and use the long diagonal.',
       ),
       s(

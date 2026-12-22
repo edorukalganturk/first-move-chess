@@ -14,6 +14,16 @@ export interface Variation {
   name: string;
   description: string;
   moves: LessonMove[];
+  sharedLineId?: string;
+  titleKind?: 'variation' | 'lesson';
+  reference?: { name: string; eco: string; pgn: string; url: string };
+  transpositions?: {
+    afterPly: number;
+    name: string;
+    explanation: string;
+    referencePgn?: string;
+    relatedLineId?: string;
+  }[];
 }
 
 export interface Opening {

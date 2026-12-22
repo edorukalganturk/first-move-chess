@@ -200,7 +200,7 @@ export const kingsIndianVariations: Variation[] = [
         'g3',
         'White prepares a matching fianchetto',
         'White makes room for the f1 bishop on g2.',
-        'A bishop on g2 supports d5 and helps shelter a castled king. White chooses steady piece pressure rather than occupying e4 immediately.',
+        'White prepares Bg2 and a kingside shelter. The knight on f3 initially blocks that bishop’s diagonal toward d5, so the fianchetto prepares future pressure rather than immediately controlling d5. White keeps the e-pawn flexible.',
         'White advances the g-pawn one square to prepare Bg2.',
       ),
       blackCastle,

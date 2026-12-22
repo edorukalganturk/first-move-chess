@@ -1,0 +1,381 @@
+.wood-courtyard .taj-site .opening-hall {
+  --hall-ink: #fff0cf;
+  --hall-text-shadow: 0 1px 2px #1c110a, 0 0 5px #1c110a, 0 0 10px #1c110ad9;
+  width: 100%;
+  max-width: var(--court-content-width);
+  margin: 0 auto;
+  padding-bottom: 24px;
+  display: grid;
+  gap: 22px;
+  container-type: inline-size;
+}
+
+.study-calendar {
+  --calendar-ink: #352317;
+  --calendar-green: #b7e1a9;
+  --calendar-missed: #ffd0ad;
+  max-width: 342px;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #a88451b3;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fff1d4c9, #fff5e0ce 46%, #e3c68bc2);
+  box-shadow: inset 0 0 0 1px #fff6dfa1, 0 4px 12px #26180f3d;
+  color: var(--calendar-ink);
+}
+
+.opening-hall__study-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.study-calendar__streak {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.study-calendar__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #815b364f;
+}
+
+.study-calendar__meta p {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.study-calendar__meta button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #c7a06aab;
+  border-radius: 50%;
+  background: #302419e8;
+  color: #ffe6b2;
+}
+
+.study-calendar__meta button:hover:not(:disabled) {
+  border-color: #ffe2a7;
+  background: #674526;
+}
+
+.study-calendar__meta button:disabled {
+  opacity: 0.45;
+}
+
+.study-calendar__weekdays,
+.study-calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+
+.study-calendar__weekdays {
+  padding-block: 7px 2px;
+  color: #543c26;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.study-calendar__days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-calendar__days li {
+  display: grid;
+  place-items: center;
+}
+
+.study-calendar__date-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.study-calendar__date {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 32px);
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--calendar-ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-calendar__date[data-muted='true'] {
+  color: #594c3e;
+}
+
+.study-calendar__date[data-status='studied'] {
+  border-color: #95c68a;
+  background: #284c39;
+  color: #f0f8dd;
+  text-shadow: none;
+}
+
+.study-calendar__date[data-status='missed'] {
+  border-color: #d39a75;
+  border-style: dashed;
+  background: #422817e8;
+  color: var(--calendar-missed);
+  text-shadow: none;
+}
+
+.study-calendar__date[aria-current='date'] {
+  border-color: #98652c;
+  background: linear-gradient(145deg, #fff0b9, #dca658);
+  box-shadow: inset 0 0 0 2px #9e672b9c, 0 0 0 2px #ffdc8aab, 0 2px 5px #1c110a99;
+  color: #422912;
+  text-shadow: none;
+}
+
+.study-calendar__date > svg {
+  position: absolute;
+  right: -4px;
+  bottom: -1px;
+  box-sizing: content-box;
+  padding: 1px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #284d38;
+  color: var(--calendar-green);
+}
+
+.study-calendar__date[data-status='missed'] svg {
+  background: #482a1a;
+  color: var(--calendar-missed);
+}
+
+.study-calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.study-calendar__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.study-calendar__key--today {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #98652c;
+  border-radius: 50%;
+  background: #e9b76a;
+}
+
+.study-calendar__legend .lucide-check {
+  color: #21452d;
+}
+
+.study-calendar__legend .lucide-x {
+  color: #692e19;
+}
+
+.opening-hall__sides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.opening-hall__reminder .button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.opening-hall__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.opening-hall__sidebar {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.opening-hall__panel {
+  padding: clamp(16px, 2.3cqi, 25px);
+  min-width: 0;
+  color: var(--hall-ink);
+}
+
+.opening-hall__panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font-size: clamp(1.42rem, 3.2cqi, 1.85rem);
+  line-height: 1.12;
+  color: inherit;
+  text-shadow: var(--hall-text-shadow);
+  scroll-margin-top: 92px;
+}
+
+.opening-hall__study h2 svg {
+  color: #f5cf81;
+}
+
+.opening-hall__repertoire {
+  --repertoire-ink: var(--hall-ink);
+  --repertoire-muted: #f3dcb2;
+  --repertoire-text-shadow: var(--hall-text-shadow);
+  scroll-margin-top: 92px;
+}
+
+.opening-hall__repertoire .repertoire-carousel {
+  margin-block-start: var(--repertoire-drop, 0px);
+}
+
+.opening-hall__resume {
+  margin-top: 14px;
+}
+
+.opening-hall__sides .button {
+  min-height: 40px;
+  padding: 4px 12px;
+}
+
+.wood-courtyard .opening-hall__sides .button[aria-pressed='true'] {
+  color: #fff1cf;
+  background: linear-gradient(#346952, #204433);
+  border-color: #a88147;
+  box-shadow:
+    0 3px 0 #71502c,
+    inset 0 1px #ffffff38;
+}
+
+.opening-hall__sides .chess-piece {
+  width: 24px;
+  height: 24px;
+}
+
+.opening-hall__medals,
+.opening-hall__reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opening-hall__medals {
+  flex-wrap: wrap;
+}
+
+.opening-hall__medals span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #9b774a;
+  border-radius: 999px;
+  background: linear-gradient(#f9e9c4, #d9bd8f);
+  color: #604522;
+  font-size: 0.82rem;
+}
+
+.opening-hall__medals .earned {
+  background: linear-gradient(#346952, #204433);
+  color: #fff1cf;
+  box-shadow:
+    inset 0 0 0 2px #c8a05b85,
+    0 2px #91663b;
+}
+
+.opening-hall__study .text-link,
+.opening-hall__resume {
+  color: var(--hall-ink);
+  text-shadow: var(--hall-text-shadow);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.opening-hall__reminder {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 12px;
+}
+
+.opening-hall__reminder p {
+  flex: 1 1 14rem;
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  text-shadow: var(--hall-text-shadow);
+}
+
+.opening-hall__panel > svg,
+.opening-hall__panel h2 svg,
+.opening-hall__study .text-link svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px #1c110a);
+}
+
+.taj-site .opening-hall__reminder .icon-button {
+  color: var(--hall-ink);
+  filter: drop-shadow(0 1px 2px #1c110a);
+}
+
+.study-reminder-settings {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-block: 16px;
+}
+
+.study-reminder-settings :is(h3, p) {
+  margin: 0;
+}
+
+.study-reminder-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-reminder-settings input[type='time'] {
+  padding: 5px;
+}
+
+.daily-study-list {
+  margin-bottom: 16px;
+}
+
+@container (max-width: 660px) {
+  .opening-hall__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opening-hall__repertoire {
+    padding-block-start: 0;
+  }
+}

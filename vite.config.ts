@@ -19,16 +19,19 @@ export default defineConfig({
             '/brand/icon-192.png',
             '/brand/icon-512.png',
             '/brand/apple-touch-icon.png',
+            '/fonts/explora/Explora-Regular.ttf',
             ...Object.keys(bundle).map((name) => `/${name}`),
           ]),
         ];
+        const workerSource = readFileSync('public/sw.js', 'utf8');
         const version = createHash('sha256')
           .update(assets.join('|'))
           .update(readFileSync('public/icon.svg'))
+          .update(workerSource)
           .digest('hex')
           .slice(0, 12);
-        const worker = readFileSync('public/sw.js', 'utf8')
-          .replace('chessmahal-v1', `chessmahal-${version}`)
+        const worker = workerSource
+          .replace(/chessmahal-v[12]/, `chessmahal-${version}`)
           .replace(/const PRECACHE = \[[\s\S]*?\];/, `const PRECACHE = ${JSON.stringify(assets)};`);
         this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker });
       },

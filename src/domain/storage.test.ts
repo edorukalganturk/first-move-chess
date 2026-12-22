@@ -19,6 +19,16 @@ beforeEach(() => vi.stubGlobal('localStorage', new MemoryStorage()));
 afterEach(() => vi.unstubAllGlobals());
 
 describe('offline storage', () => {
+  it('retains sequential stage completion and rejects unknown stage identifiers', () => {
+    const state = markLearned(createInitialProgress(), variationId, now);
+    state.variations[variationId].completedStages = ['learn', 'understand'];
+    expect(saveProgress(state)).toBe(true);
+    expect(loadProgress().variations[variationId].completedStages).toEqual(['learn', 'understand']);
+    const invalid = JSON.parse(JSON.stringify(state));
+    invalid.variations[variationId].completedStages = ['unknown-stage'];
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(invalid));
+    expect(loadProgress()).toEqual(createInitialProgress());
+  });
   it('starts with honest zero progress and round trips a learned variation', () => {
     const initial = loadProgress();
     expect(getStats(initial, now)).toMatchObject({

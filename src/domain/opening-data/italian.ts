@@ -102,14 +102,14 @@ const centralCapture = step(
   'exd4',
   'Black opens central lines',
   'Black exchanges the e-pawn for your advancing d-pawn.',
-  'Removing the d4 pawn challenges your space advantage and opens the e-file. This is a central exchange, so calculate the recapture before deciding which side benefits.',
+  'Removing the d4 pawn challenges your space advantage and makes the e-file semi-open for Black; White’s e4 pawn remains. This is a central exchange, so calculate the recapture before deciding which side benefits.',
   'Black’s e-pawn captures the pawn that just advanced beside it.',
 );
 const castleWhite = step(
   'O-O',
   'Put your king behind cover',
   'Castle kingside to protect your king and bring the rook toward the center.',
-  'With f1 and g1 cleared, castling removes your king from the opening e-file. The rook on f1 can support active play while your pawn center keeps Black occupied.',
+  'With f1 and g1 cleared, castling removes your king from the center before further exchanges can expose it. The rook on f1 can support active play while your pawn center keeps Black occupied.',
   'Your kingside pieces have cleared the way. Move the king two squares toward the rook.',
 );
 const pressureF7 = step(
@@ -306,7 +306,7 @@ export const italianVariations: Variation[] = [
         'bxc6',
         'Black opens a file for activity',
         'The b-pawn recaptures on c6 and attacks your bishop.',
-        'Black restores a pawn on c6 and opens the b-file. The bishop on b5 is attacked again, showing why White’s material gain comes with a demand for accurate development.',
+        'Black restores a pawn on c6 and makes the b-file semi-open for Black; White’s b2 pawn remains. The bishop on b5 is attacked again, showing why White’s material gain comes with a demand for accurate development.',
         'Black recaptures toward the center with the b-pawn.',
       ),
     ],

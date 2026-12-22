@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      function validProgress() {
+        return request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+          ['schemaVersion', 'revision', 'progressJson', 'writers', 'updatedAt'])
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.revision is int
+        && request.resource.data.revision > 0
+        && request.resource.data.progressJson is string
+        && request.resource.data.progressJson.size() <= 750000
+        && request.resource.data.writers is map
+        && request.resource.data.updatedAt == request.time;
+      }
+      allow create: if validProgress() && request.resource.data.revision == 1;
+      allow update: if validProgress();
+    }
+  }
+}
