@@ -1,5 +1,11 @@
 import { useLanguage } from './Language';
 const copy: Record<string, readonly string[]> = {
+"Sign in for expeditions and your collection": ["Seferler ve koleksiyonun için giriş yap", "Für Expeditionen und Sammlung anmelden", "Inicia sesión para expediciones y tu colección", "Connecte-toi pour les expéditions et ta collection"],
+"Free lessons work offline. Sign in with Google to use Focus, Mahal Seals, expeditions and leagues.": ["Ücretsiz dersler çevrimdışı çalışır. Odak, Mahal Mührü, seferler ve ligler için Google ile giriş yap.", "Kostenlose Lektionen funktionieren offline. Melde dich mit Google an, um Fokus, Mahal-Siegel, Expeditionen und Ligen zu nutzen.", "Las lecciones gratuitas funcionan sin conexión. Inicia sesión con Google para usar concentración, Sellos Mahal, expediciones y ligas.", "Les leçons gratuites fonctionnent hors ligne. Connecte-toi avec Google pour la concentration, les sceaux Mahal, les expéditions et les ligues."],
+"Connect to the internet to sign in. Your lessons work offline.": ["Giriş yapmak için internete bağlan. Derslerin çevrimdışı çalışır.", "Verbinde dich zum Anmelden mit dem Internet. Deine Lektionen funktionieren offline.", "Conéctate a internet para iniciar sesión. Tus lecciones funcionan sin conexión.", "Connecte-toi à Internet pour te connecter. Tes leçons fonctionnent hors ligne."],
+"Google sign-in needs the Android app registration in Firebase.": ["Google girişi için Android uygulamasının Firebase kaydı tamamlanmalı.", "Für die Google-Anmeldung muss die Android-App in Firebase registriert sein.", "Para acceder con Google debes registrar la aplicación Android en Firebase.", "La connexion Google nécessite l’enregistrement Android dans Firebase."],
+"Update Android System WebView to use Google sign-in.": ["Google girişi için Android System WebView uygulamasını güncelle.", "Aktualisiere Android System WebView für die Google-Anmeldung.", "Actualiza Android System WebView para acceder con Google.", "Mets Android System WebView à jour pour utiliser la connexion Google."],
+
   'Verified ChessMahal account': [
     'Doğrulanmış ChessMahal hesabı',
     'Verifiziertes ChessMahal-Konto',

@@ -1,4 +1,6 @@
 import { getApps, initializeApp } from 'firebase/app';
+import { postGameApi } from './game-api';
+import { isAndroidApp } from './native-platform';
 import { connectAuthEmulator, getAuth, onIdTokenChanged, reload, type User } from 'firebase/auth';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
@@ -74,7 +76,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
           if (active && accountAuth.currentUser?.uid === current?.uid)
             setVerified(token?.claims.email_verified === true);
         } catch {
-          if (active) setVerified(false);
+          if (active) setVerified(isAndroidApp && !navigator.onLine && current?.emailVerified === true);
         } finally {
           if (active) setReady(true);
         }
@@ -97,11 +99,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     void user
       .getIdToken()
       .then((token) =>
-        fetch('/api/account/welcome', {
-          method: 'POST',
-          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ language: document.documentElement.lang || 'en' }),
-        }),
+        postGameApi('/api/account/welcome', token, {language:document.documentElement.lang || 'en'}),
       )
       .catch(() => {});
   }, [user?.uid, verified]);

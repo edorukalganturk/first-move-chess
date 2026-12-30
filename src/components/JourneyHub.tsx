@@ -25,6 +25,9 @@ import { ChessPiece } from './ChessPiece';
 import { JourneyRequirements } from './JourneyRequirements';
 import type { ProgressState } from '../domain/progress';
 import './journey.css';
+import { isAndroidApp } from '../ui/native-platform';
+import { useAccount } from '../ui/Account';
+import AccountPanel from './AccountPanel';
 
 export type JourneyTab = 'sefer' | 'treasure' | 'league';
 const leagueNames = ['Bronze', 'Silver', 'Gold', 'Emerald', 'Crown'];
@@ -81,6 +84,15 @@ export function JourneyHub({
     if (journey?.state) setNickname(journey.state.nickname);
   }, [journey?.state?.nickname]);
   const state = journey?.state;
+  const { user } = useAccount();
+  if (isAndroidApp && !user) return <div className="journey-hub">
+    <section className="parchment">
+      <h2>{j('Sign in for expeditions and your collection')}</h2>
+      <p>{j('Free lessons work offline. Sign in with Google to use Focus, Mahal Seals, expeditions and leagues.')}</p>
+      <AccountPanel/>
+      <button className="button" onClick={() => onLearn()}>{j('Learn a free variation')}</button>
+    </section>
+  </div>;
   if (!state)
     return (
       <div className="journey-hub">

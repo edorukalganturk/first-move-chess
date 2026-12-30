@@ -37,6 +37,7 @@ import { ChessBoard } from './components/ChessBoard';
 import { OpeningHall } from './components/OpeningHall';
 import { JourneyHub, JourneyWallet, type JourneyTab } from './components/JourneyHub';
 import { useJourney } from './ui/Journey';
+import { isAndroidApp } from './ui/native-platform';
 import { canAccessVariation } from './domain/journey';
 import { WelcomeGate, type WelcomeGatePhase } from './components/WelcomeGate';
 import AccountPanel from './components/AccountPanel';
@@ -386,7 +387,7 @@ export default function App({
     setPage('puzzles');
   };
   const startSession = (variationId: string, mode: Mode, initialPly?: number) => {
-    if (hasOpeningHall && account.user && !canAccessVariation(journey?.state, variationId)) {
+    if (hasOpeningHall && !canAccessVariation(journey?.state, variationId)) {
       setJourneyTab('treasure');
       setPage('puzzles');
       setSession(null);
@@ -441,7 +442,7 @@ export default function App({
     setWelcomePhase('closed');
   };
   const finishEntering = () => {
-    if (!account.user || !account.verified || !account.ready || !progressReady) return;
+    if ((!account.user && !isAndroidApp) || (account.user && !account.verified) || !account.ready || !progressReady) return;
     if (hasOpeningHall) {
       setSession(null);
       setPage('hall');
@@ -470,7 +471,7 @@ export default function App({
       progressReady={progressReady}
       progressError={syncStatus === 'error'}
       onStart={() => {
-        if (!account.user || !account.verified || !account.ready || !progressReady) return;
+        if ((!account.user && !isAndroidApp) || (account.user && !account.verified) || !account.ready || !progressReady) return;
         if (animateWelcome()) {
           playLidSound('opening');
           setWelcomePhase('opening');

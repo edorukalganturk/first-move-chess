@@ -5,6 +5,7 @@ import { Brand } from './Brand';
 import { LanguagePicker, useLanguage } from '../ui/Language';
 import { useAccount } from '../ui/Account';
 import AccountPanel from './AccountPanel';
+import { isAndroidApp } from '../ui/native-platform';
 
 export type WelcomeGatePhase = 'closed' | 'opening' | 'closing';
 
@@ -65,10 +66,15 @@ export function WelcomeGate({
                 : 'Loading your progress…',
             )}
           </p>
-        ) : user && verified && ready ? (
-          <button className="welcome-gate__start" type="button" disabled={phase !== 'closed'}>
-            {t('Open the gate')} <ArrowRight size={18} aria-hidden="true" />
-          </button>
+        ) : ((user && verified) || (isAndroidApp && !user)) && ready ? (
+          <>
+            <button className="welcome-gate__start" type="button" disabled={phase !== 'closed'}>
+              {t('Open the gate')} <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            {isAndroidApp && !user && <div className="welcome-gate__account" onClick={event => event.stopPropagation()}>
+              <p>{t('Lessons are ready offline. Sign in to sync your progress across devices.')}</p><AccountPanel/>
+            </div>}
+          </>
         ) : (
           <div className="welcome-gate__account" onClick={(event) => event.stopPropagation()}>
             <AccountPanel />

@@ -1,4 +1,6 @@
+import './ui/android-compat';
 import React from 'react';
+import { isAndroidApp } from './ui/native-platform';
 import ReactDOM from 'react-dom/client';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
@@ -30,7 +32,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </PieceSetProvider>
   </React.StrictMode>,
 );
-if (import.meta.env.PROD) {
+if (isAndroidApp) {
+  document.documentElement.dataset.offlineState = 'bundled';
+} else if (import.meta.env.PROD) {
   document.documentElement.dataset.offlineState =
     'serviceWorker' in navigator ? 'loading' : 'unsupported';
   if ('serviceWorker' in navigator) {

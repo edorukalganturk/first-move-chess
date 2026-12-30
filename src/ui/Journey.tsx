@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useAccount } from './Account';
+import { postGameApi } from './game-api';
 import { usePieceSet } from './PieceSetContext';
 import { migrateVariationAccess, type JourneyState } from '../domain/journey';
 import type { Square } from 'chess.js';
@@ -45,11 +46,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     const requestId = crypto.randomUUID();
     try {
       const token = await account.getIdToken();
-      const response = await fetch('/api/journey', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: name, requestId, ...body }),
-      });
+      const response = await postGameApi('/api/journey', token, {action:name, requestId,...body});
       const data = await response.json();
       if (scope !== generation.current) return false;
       if (!response.ok) throw new Error(data.error || 'SERVICE_UNAVAILABLE');

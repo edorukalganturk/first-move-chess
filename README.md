@@ -75,6 +75,12 @@ Welcome email templates exist in five languages, with per-account send records a
 
 See [welcome email setup](docs/welcome-email-setup.md). No provider keys, signing keys, player exports or local environment files are included in this repository.
 
+## Android phone test
+
+The bundled Android edition includes the current palace interface, 200 variations and five languages. Free lessons open offline; Google sign-in, cloud sync and the authoritative Focus / Seal / expedition / league API require internet. APK updates use the existing signing key and retain local progress.
+
+Build and audit instructions are in [android/README.md](android/README.md). Native Google sign-in still requires [Android registration in the existing Firebase project](docs/android-firebase-setup-tr.md). Download the signed test APK from [GitHub Releases](https://github.com/edorukalganturk/first-move-chess/releases/tag/android-v1.2.0).
+
 ## Source map
 
 | Area | Location |

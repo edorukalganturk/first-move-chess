@@ -1,5 +1,5 @@
 import { FirebaseError } from 'firebase/app';
-import { GoogleAuthProvider, signInWithPopup, signOut, sendEmailVerification } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut, sendEmailVerification } from 'firebase/auth';
 import { BadgeCheck } from 'lucide-react';
 import { useJourneyCopy } from '../ui/journey-copy';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import googleIcon from '../assets/google-signin-icon.png';
 import { useLanguage } from '../ui/Language';
 import { accountAuth as auth, useAccount } from '../ui/Account';
 import type { SyncStatus } from '../ui/account-progress-sync';
+import { clearNativeSignIn, isAndroidApp, NativeAccountError, requestNativeGoogleSignIn } from '../ui/native-platform';
 import './account-panel.css';
 
 export default function AccountPanel({ syncStatus }: { syncStatus?: SyncStatus }) {
@@ -24,14 +25,23 @@ export default function AccountPanel({ syncStatus }: { syncStatus?: SyncStatus }
     try {
       if (user) {
         await signOut(auth);
+        if (isAndroidApp) void clearNativeSignIn().catch(() => {});
+      } else if (isAndroidApp) {
+        if (!navigator.onLine) throw new NativeAccountError('native/offline');
+        const token = await requestNativeGoogleSignIn();
+        await signInWithCredential(auth, GoogleAuthProvider.credential(token));
       } else {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         await signInWithPopup(auth, provider);
       }
     } catch (failure) {
-      const code = failure instanceof FirebaseError ? failure.code : '';
-      if (code === 'auth/popup-blocked') setError('Allow pop-ups to sign in with Google.');
+      const code = failure instanceof FirebaseError || failure instanceof NativeAccountError ? failure.code : '';
+      if (code === 'native/offline') setError('Connect to the internet to sign in. Your lessons work offline.');
+      else if (code === 'native/configuration') setError('Google sign-in needs the Android app registration in Firebase.');
+      else if (code === 'native/update-webview') setError('Update Android System WebView to use Google sign-in.');
+      else if (code === 'native/cancelled') {}
+      else if (code === 'auth/popup-blocked') setError('Allow pop-ups to sign in with Google.');
       else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
         setError(
           user ? 'Could not sign out. Please try again.' : 'Could not sign in. Please try again.',

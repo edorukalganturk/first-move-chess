@@ -86,6 +86,10 @@ export class AccountProgressSync {
       this.record = await updateAccountRecord(this.user.uid, (record) => record, legacy);
       if (this.stopped) return;
       this.localReady = true;
+      if (!navigator.onLine) {
+        this.ready = true;
+        this.status = 'offline';
+      }
       this.publish();
       this.channel = new BroadcastChannel('chessmahal-progress');
       this.channel.onmessage = (event) => {
@@ -214,6 +218,11 @@ export class AccountProgressSync {
 
   private async flush() {
     if (this.stopped || this.flushing || accountAuth?.currentUser?.uid !== this.user.uid) return;
+    if (!navigator.onLine) {
+      this.status = 'offline';
+      this.publish();
+      return;
+    }
     this.flushing = true;
     try {
       if (!this.unsubscribe) this.listen();
