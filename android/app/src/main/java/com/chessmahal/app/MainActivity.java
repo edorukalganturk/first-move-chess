@@ -32,6 +32,7 @@ import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialProviderConfigurationException;
+import androidx.credentials.exceptions.NoCredentialException;
 import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebViewAssetLoader;
@@ -90,8 +91,15 @@ public class MainActivity extends ComponentActivity {
         setContentView(frame);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
-                if (webView != null && webView.canGoBack()) webView.goBack();
-                else finish();
+                if (webView == null) { finish(); return; }
+                // The game steps back one screen itself (dialog, lesson, tab); it answers false on its home screen.
+                webView.evaluateJavascript(
+                        "(function(){try{return window.chessMahalBack?window.chessMahalBack()===true:false;}catch(e){return false;}})()",
+                        handled -> {
+                            if ("true".equals(handled) || isFinishing() || isDestroyed()) return;
+                            if (webView != null && webView.canGoBack()) webView.goBack();
+                            else finish();
+                        });
             }
         });
         try { webView = new WebView(this); }
@@ -112,6 +120,9 @@ public class MainActivity extends ComponentActivity {
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        // The phone-wide font size would otherwise scale every label and break the fixed phone layout;
+        // the game's own Interface size setting scales text, board and buttons together instead.
+        settings.setTextZoom(100);
         webView.setBackgroundColor(Color.rgb(20, 34, 29));
         WebViewAssetLoader.AssetsPathHandler assets = new WebViewAssetLoader.AssetsPathHandler(this);
         WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
@@ -251,6 +262,7 @@ public class MainActivity extends ComponentActivity {
                     @Override public void onError(GetCredentialException error) {
                         signInCancellation = null;
                         respond(reply, id, null, error instanceof GetCredentialCancellationException ? "native/cancelled"
+                                : error instanceof NoCredentialException ? "native/no-account"
                                 : error instanceof GetCredentialProviderConfigurationException ? "native/configuration" : "native/unavailable");
                     }
                 });

@@ -1,15 +1,20 @@
 import { useLayoutEffect, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useLanguage } from './Language';
+import { isAndroidApp } from './native-platform';
 
 const storageKey = 'chessmahal.interface-scale.v2';
-const defaultScale = 105;
+// The phone layout is sized for 100%; the website keeps its slightly larger 105% default.
+const defaultScale = isAndroidApp ? 100 : 105;
+// 1.2.0 saved the old 105% default on first launch; move those phones to 100% once.
+const androidDefaultKey = 'chessmahal.interface-scale.android-default.v1';
 const minimum = 75;
 const maximum = 125;
 
 function loadScale() {
   try {
-    const saved = localStorage.getItem(storageKey);
+    let saved = localStorage.getItem(storageKey);
+    if (isAndroidApp && saved === '105' && !localStorage.getItem(androidDefaultKey)) saved = null;
     const previous = Number(localStorage.getItem('chessmahal.interface-scale.v1') ?? 100);
     const value = Number(saved ?? (previous === 100 ? defaultScale : previous));
     return Number.isFinite(value) && value >= minimum && value <= maximum
@@ -29,6 +34,7 @@ export function useInterfaceScale() {
     window.dispatchEvent(new Event('resize'));
     try {
       localStorage.setItem(storageKey, String(scale));
+      if (isAndroidApp) localStorage.setItem(androidDefaultKey, '1');
     } catch {
       // Scaling still works when browser storage is unavailable.
     }
@@ -75,7 +81,7 @@ export function InterfaceScale({
         disabled={scale === defaultScale}
         onClick={() => onChange(defaultScale)}
       >
-        <RotateCcw size={15} /> {t('Reset to 105%')}
+        <RotateCcw size={15} /> {t(isAndroidApp ? 'Reset to 100%' : 'Reset to 105%')}
       </button>
     </section>
   );

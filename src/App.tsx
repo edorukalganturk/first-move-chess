@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Square } from 'chess.js';
 import {
+  ArrowDownUp,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -10,6 +11,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Clock3,
   Flame,
   GraduationCap,
@@ -21,7 +23,6 @@ import {
   Sun,
   Monitor,
   Puzzle,
-  RotateCcw,
   Search,
   Settings2,
   Sparkles,
@@ -29,6 +30,7 @@ import {
   TrendingUp,
   Trophy,
   UserRound,
+  Undo2,
   BadgeCheck,
   WifiOff,
   X,
@@ -38,6 +40,7 @@ import { OpeningHall } from './components/OpeningHall';
 import { JourneyHub, JourneyWallet, type JourneyTab } from './components/JourneyHub';
 import { useJourney } from './ui/Journey';
 import { isAndroidApp } from './ui/native-platform';
+import { closeOpenOverlay, installBackHandler, runBackLayer, useBackLayer } from './ui/android-back';
 import { canAccessVariation } from './domain/journey';
 import { WelcomeGate, type WelcomeGatePhase } from './components/WelcomeGate';
 import AccountPanel from './components/AccountPanel';
@@ -265,6 +268,8 @@ export default function App({
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [detail, setDetail] = useState<Opening | null>(null);
   const [detailGroup, setDetailGroup] = useState('');
+  // Android back from a lesson reopens the variation ring of the lesson just left.
+  const [hallReturn, setHallReturn] = useState<string>();
   const [settingsPanel, setSettingsPanel] = useState<'practice' | 'pieces' | 'account' | null>(
     null,
   );
@@ -280,6 +285,23 @@ export default function App({
       return true;
     }
   });
+  // Android: the bottom tab bar can be folded away with its arrow; the choice is remembered.
+  const [tabBarHidden, setTabBarHidden] = useState(() => {
+    try {
+      return isAndroidApp && localStorage.getItem('chessmahal.android-tabbar.v1') === 'hidden';
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    if (!isAndroidApp) return;
+    document.documentElement.classList.toggle('tabbar-hidden', tabBarHidden);
+    try {
+      localStorage.setItem('chessmahal.android-tabbar.v1', tabBarHidden ? 'hidden' : 'shown');
+    } catch {
+      // The bar still folds; it just opens again on the next launch.
+    }
+  }, [tabBarHidden]);
   const stats = getStats(progress);
   const study = progress.study ?? emptyStudy;
   const focusId = studyVariation(study.activeId)?.variation.id;
@@ -450,21 +472,29 @@ export default function App({
     }
     setWelcomePhase('lesson');
   };
-  const goHome = showWelcome
-    ? () => {
-        setToast('');
-        setLibraryOpen(false);
-        setDetail(null);
-        setSettingsPanel(null);
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        if (!animateWelcome()) {
-          finishReturnHome();
-          return;
+  const goHome = !showWelcome
+    ? undefined
+    : isAndroidApp
+      ? () => {
+          // Android: the logo goes straight to the opening hall; the gate only greets app launch.
+          const alreadyHome = !session && page === 'hall';
+          setToast('');
+          changePage('learn');
+          if (alreadyHome) runBackLayer('hall');
         }
-        playLidSound('closing');
-        setWelcomePhase('closing');
-      }
-    : undefined;
+      : () => {
+          setToast('');
+          setLibraryOpen(false);
+          setDetail(null);
+          setSettingsPanel(null);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (!animateWelcome()) {
+            finishReturnHome();
+            return;
+          }
+          playLidSound('closing');
+          setWelcomePhase('closing');
+        };
   const welcomeGate = welcomeActive && (
     <WelcomeGate
       phase={welcomePhase}
@@ -505,11 +535,48 @@ export default function App({
     setDetail(null);
     setLibraryOpen(false);
     setSettingsPanel(null);
+    setHallReturn(undefined);
     setPage(next === 'learn' ? 'hall' : next);
     setFilter('All openings');
     setOpeningQuery('');
     window.scrollTo(0, 0);
   };
+  // Android back button: close what is open, then step out one screen; false closes the app.
+  const handleBack = useRef<() => boolean>(() => false);
+  handleBack.current = () => {
+    if (welcomeActive) return false;
+    if (settingsPanel) {
+      setSettingsPanel(null);
+      return true;
+    }
+    if (detail) {
+      setDetail(null);
+      return true;
+    }
+    if (libraryOpen) {
+      setLibraryOpen(false);
+      return true;
+    }
+    if (closeOpenOverlay() || runBackLayer('lesson')) return true;
+    if (session) {
+      if (session.mode === 'mixed' || session.mode === 'daily') {
+        changePage(session.mode === 'daily' ? 'review' : 'puzzles');
+      } else if (session.standalonePuzzle !== undefined) {
+        changePage('puzzles');
+      } else if (hasOpeningHall) {
+        const variationId = session.variationId;
+        changePage('hall');
+        setHallReturn(variationId);
+      } else return false;
+      return true;
+    }
+    if (hasOpeningHall && page !== 'hall') {
+      changePage('learn');
+      return true;
+    }
+    return runBackLayer('hall');
+  };
+  useEffect(() => installBackHandler(() => handleBack.current()), []);
   const startOpeningPuzzle = (openingFilter: string) => {
     const entries = learnedPuzzleEntries(openingFilter, progress).flatMap(({ o, v }) => {
       const positions = getPracticePositions(v, o.side === 'White' ? 'w' : 'b');
@@ -597,7 +664,20 @@ export default function App({
         {showHeaderBrand && <Brand compact onHome={goHome} />}
         <div className="court-menu">
           {!woodCourtyard && <div className="court-header-hint-slot" />}
-          <nav aria-label={t('Main navigation')}>{nav}</nav>
+          <nav aria-label={t('Main navigation')} inert={tabBarHidden}>
+            {nav}
+          </nav>
+          {isAndroidApp && (
+            <button
+              type="button"
+              className="tabbar-toggle"
+              aria-expanded={!tabBarHidden}
+              aria-label={t(tabBarHidden ? 'Show menu' : 'Hide menu')}
+              onClick={() => setTabBarHidden((hidden) => !hidden)}
+            >
+              {tabBarHidden ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </button>
+          )}
         </div>
         <div className="topbar-actions">
           {hasOpeningHall && <LanguagePicker />}
@@ -728,6 +808,7 @@ export default function App({
                   onDismissReminder={(key) => updateReminder({ dismissed: key })}
                   progress={progress}
                   onVariation={chooseStudy}
+                  returnTo={hallReturn}
                 />
               )}
               {page === 'puzzles' && (
@@ -1304,6 +1385,13 @@ function Training({
   const [inspectionPly, setInspectionPly] = useState<number | null>(null);
   const ply = inspectionPly ?? activePly;
   const [whyOpen, setWhyOpen] = useState(session.mode === 'understand');
+  // Android: the lesson text can be raised over the board to read it comfortably.
+  const [lessonRaised, setLessonRaised] = useState(false);
+  useEffect(() => setLessonRaised(false), [ply]);
+  useBackLayer('lesson', lessonRaised, () => {
+    setLessonRaised(false);
+    return true;
+  });
   const [feedback, setFeedback] = useState<{
     kind: 'correct' | 'incorrect' | 'hint';
     title: string;
@@ -1563,6 +1651,23 @@ function Training({
     }
     setWhyOpen(session.mode === 'understand');
   };
+  // Learn: take back my last move (and the reply it drew), back to my previous turn.
+  const learnerParity = learnerColor === 'w' ? 0 : 1;
+  let undoPly: number | null = null;
+  for (let p = activePly - 1; p >= startingPly; p--) {
+    if (p % 2 === learnerParity) {
+      undoPly = p;
+      break;
+    }
+  }
+  const undoMove = () => {
+    if (undoPly === null) return;
+    setInspectionPly(null);
+    setPly(undoPly);
+    setWhyOpen(false);
+    setHinted(false);
+    setFeedback(null);
+  };
   const learned = getVariationProgress(progress, variation.id);
   const stageControls = (
     <TrainingStages
@@ -1736,7 +1841,7 @@ function Training({
     );
   return (
     <div
-      className={`training-page${woodCourtyard ? ' aligned-court' : ''}${standalonePuzzle ? ' opening-puzzles-court' : ''}`}
+      className={`training-page${woodCourtyard ? ' aligned-court' : ''}${standalonePuzzle ? ' opening-puzzles-court' : ''}${lessonRaised ? ' lesson-raised' : ''}`}
     >
       <div className="training-heading">
         <div>
@@ -1806,8 +1911,11 @@ function Training({
           <CourtMilestones stats={getStats(progress)} />
           <TajPieceShelf onClick={onChoosePieces} />
           <HintLantern
-            onClick={showHint}
-            lit={hinted}
+            onClick={
+              // Android: a second tap on the lantern folds the hint card away again.
+              isAndroidApp && feedback?.kind === 'hint' ? () => setFeedback(null) : showHint
+            }
+            lit={isAndroidApp ? feedback?.kind === 'hint' : hinted}
             disabled={
               learnInputLocked || (!isLearn && solved) || (isLearn && ply >= variation.moves.length)
             }
@@ -1853,12 +1961,25 @@ function Training({
               <strong>{t('You')}</strong>
               <span>{t(learnerSide === 'White' ? 'White pieces' : 'Black pieces')}</span>
             </div>
+            {autoLearn && (
+              <button
+                type="button"
+                className="icon-button board-undo"
+                onClick={undoMove}
+                disabled={undoPly === null}
+                aria-label={t('Take back my move')}
+                title={t('Take back my move')}
+              >
+                <Undo2 size={17} />
+              </button>
+            )}
             <button
               className="icon-button"
               onClick={() => setFlipped((f) => !f)}
               aria-label={t('Flip chessboard')}
+              title={t('Flip chessboard')}
             >
-              <RotateCcw size={17} />
+              <ArrowDownUp size={17} />
             </button>
             {woodCourtyard && <div className="court-board-hint-slot" />}
           </div>
@@ -1900,11 +2021,33 @@ function Training({
                 <strong>{t(feedback.title)}</strong>
                 <p>{feedbackBody}</p>
               </div>
+              {isAndroidApp && (
+                // On phones the card floats over the board, so it must be dismissable.
+                <button
+                  type="button"
+                  className="board-feedback__close"
+                  aria-label={t('Close')}
+                  onClick={() => setFeedback(null)}
+                >
+                  <X size={18} />
+                </button>
+              )}
             </div>
           )}
           {!woodCourtyard && !compactCourt && stageControls}
         </div>
         <div className="court-scholar">
+          {isAndroidApp && (
+            <button
+              type="button"
+              className="lesson-raise-toggle"
+              aria-expanded={lessonRaised}
+              onClick={() => setLessonRaised((raised) => !raised)}
+            >
+              {lessonRaised ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+              {t(lessonRaised ? 'Back to the board' : 'Read the full lesson')}
+            </button>
+          )}
           <div className="court-goal-dock">
             <DailyGoal progress={progress} stats={getStats(progress)} onSettings={onSettings} />
           </div>

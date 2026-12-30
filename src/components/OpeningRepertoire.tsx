@@ -13,6 +13,8 @@ import './opening-repertoire.css';
 import { useJourney } from '../ui/Journey';
 import { canAccessVariation, RULES } from '../domain/journey';
 import { useJourneyCopy } from '../ui/journey-copy';
+import { useBackLayer } from '../ui/android-back';
+import { isAndroidApp } from '../ui/native-platform';
 
 const motifs = ['n', 'r', 'b', 'p', 'k'] as const;
 
@@ -24,24 +26,35 @@ export function OpeningRepertoire({
   recent,
   progress,
   onVariation,
+  returnTo,
 }: {
   recent?: Opening;
   progress: ProgressState;
   onVariation: (id: string) => void;
+  /** Open on this variation's ring instead of the opening cards. */
+  returnTo?: string;
 }) {
   const { language, t } = useLanguage();
   const journey = useJourney(),
     j = useJourneyCopy();
-  const [side, setSide] = useState<Opening['side']>(recent?.side ?? 'White');
+  const returnOpening = returnTo
+    ? openings.find(
+        (opening) => opening.available && opening.variations.some(({ id }) => id === returnTo),
+      )
+    : undefined;
+  const start = returnOpening ?? recent;
+  const [side, setSide] = useState<Opening['side']>(start?.side ?? 'White');
   const catalog = openings.filter((opening) => opening.available && opening.side === side);
   const [openingIndex, setOpeningIndex] = useState(() =>
     Math.max(
       0,
-      catalog.findIndex(({ id }) => id === recent?.id),
+      catalog.findIndex(({ id }) => id === start?.id),
     ),
   );
-  const [variationIndex, setVariationIndex] = useState(0);
-  const [showVariations, setShowVariations] = useState(false);
+  const [variationIndex, setVariationIndex] = useState(() =>
+    Math.max(0, returnOpening?.variations.findIndex(({ id }) => id === returnTo) ?? 0),
+  );
+  const [showVariations, setShowVariations] = useState(Boolean(returnOpening));
   const opening = catalog[openingIndex];
   const variation = opening.variations[variationIndex];
   const unlocked = canAccessVariation(journey?.state, variation.id);
@@ -50,6 +63,12 @@ export function OpeningRepertoire({
   const restoreFocus = useRef(false);
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null);
   const swiped = useRef(false);
+
+  useBackLayer('hall', showVariations, () => {
+    restoreFocus.current = true;
+    setShowVariations(false);
+    return true;
+  });
 
   useEffect(() => {
     if (showVariations) heading.current?.focus({ preventScroll: true });
@@ -162,6 +181,16 @@ export function OpeningRepertoire({
               </button>
             );
           })}
+          {isAndroidApp && unlocked && (
+            // Android: tapping the preview board in the middle of the ring opens the lesson.
+            // Locked variations are left out so a stray tap never spends seals.
+            <button
+              type="button"
+              className="repertoire-wheel__open"
+              aria-label={t('Open lesson')}
+              onClick={() => onVariation(variation.id)}
+            />
+          )}
         </div>
         <div className="repertoire-deck" inert={showVariations}>
           {catalog.map((entry, index) => {

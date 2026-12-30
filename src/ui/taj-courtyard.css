@@ -38,14 +38,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../assets/courtyard/taj-garden-ivory-jasmine.png');
+  background: url('../assets/courtyard/taj-garden-ivory-jasmine.webp');
   background-position: inherit;
   background-size: inherit;
   background-repeat: no-repeat;
   mask: url('../assets/courtyard/jasmine-corner-mask.svg') var(--taj-scene-position) / var(--taj-scene-size) no-repeat;
 }
 :root[data-theme='dark'] .taj-backdrop::after {
-  background-image: url('../assets/courtyard/taj-garden-night-ivory-jasmine.png');
+  background-image: url('../assets/courtyard/taj-garden-night-ivory-jasmine.webp');
 }
 .taj-site:before {
   content: '';
@@ -623,6 +623,9 @@
 .taj-site .board-player > .icon-button {
   margin-left: 12px;
   color: #efdaaa;
+}
+.taj-site .board-player > .board-undo + .icon-button {
+  margin-left: 2px;
 }
 .taj-site .board-help {
   color: #e0cdab;

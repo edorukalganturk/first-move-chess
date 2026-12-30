@@ -18,6 +18,10 @@ import './ui/palace.css';
 import './ui/taj-courtyard.css';
 import './ui/court-shell.css';
 import './ui/welcome.css';
+import './ui/android-app.css';
+
+// Phone-only layout rules in android-app.css apply only inside the packaged Android app.
+if (isAndroidApp) document.documentElement.classList.add('android-app');
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

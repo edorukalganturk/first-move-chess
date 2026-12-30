@@ -6,8 +6,8 @@ import { useLanguage } from '../ui/Language';
 import { ChessPiece } from './ChessPiece';
 import { openings } from '../domain/openings';
 import type { Opening } from '../domain/types';
-import garden from '../assets/courtyard/taj-garden.png';
-import gardenNight from '../assets/courtyard/taj-garden-night.png';
+import garden from '../assets/courtyard/taj-garden.webp';
+import gardenNight from '../assets/courtyard/taj-garden-night.webp';
 
 export function TajBackdrop({ sceneKey, theme }: { sceneKey: string; theme: 'light' | 'dark' }) {
   const background = theme === 'dark' ? gardenNight : garden;

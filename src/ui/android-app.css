@@ -1,0 +1,725 @@
+/*
+ * Phone layout for the packaged Android app only.
+ * main.tsx adds .android-app to <html> when VITE_ANDROID_APP is set, so the website is unaffected.
+ * These rules sit on top of the shared court styles; !important is used only where those
+ * deeply nested selectors would otherwise win.
+ *
+ * The root element is zoomed by the interface-size setting (--ui-scale), so viewport units are
+ * divided by it to get layout pixels, as court-shell.css already does.
+ */
+
+.android-app {
+  --a-vw: calc(100vw / var(--ui-scale, 1));
+  --a-vh: calc(100vh / var(--ui-scale, 1));
+  --a-gutter: 8px;
+  --a-head: 52px;
+  /* Height of the tab bar itself, and the space the page keeps free for it (smaller when folded). */
+  --a-tabbar: calc(58px + env(safe-area-inset-bottom, 0px));
+  --a-tab: var(--a-tabbar);
+  --a-stages: 40px;
+  --a-title: 26px;
+  --a-player: 44px;
+  --a-panel-min: 132px;
+  /* Everything stacked around the board in a lesson, excluding the board itself. */
+  --a-reserved: calc(
+    var(--a-head) + var(--a-stages) + var(--a-title) + var(--a-player) + var(--a-panel-min) +
+      var(--a-tab) + 34px
+  );
+  --a-board: min(calc(var(--a-vw) - 2 * var(--a-gutter)), calc(var(--a-vh) - var(--a-reserved)));
+  --a-label: 12px;
+  --a-small: 13px;
+}
+.android-app.tabbar-hidden {
+  --a-tab: calc(34px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Compact header: brand and actions on one row ---------- */
+
+.android-app .taj-site .court-navigation {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: var(--a-head) !important;
+  min-height: 0 !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+}
+
+.android-app .taj-site .court-navigation > .brand {
+  flex: none;
+  margin: 0 !important;
+}
+
+.android-app .taj-site .court-navigation > .topbar-actions {
+  position: static !important;
+  margin: 0 0 0 auto !important;
+  gap: 6px !important;
+}
+
+/* Keep the icon size, but give every header action a 44 × 44 px touch area. */
+.android-app .taj-site .topbar-actions > button {
+  position: relative;
+}
+.android-app .taj-site .topbar-actions > button::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Main navigation becomes a bottom tab bar ---------- */
+
+.android-app .taj-site .court-navigation > .court-menu {
+  position: fixed !important;
+  z-index: 4;
+  inset: auto 0 0 0 !important;
+  width: auto !important;
+  height: var(--a-tabbar) !important;
+  margin: 0 !important;
+  padding: 0 44px env(safe-area-inset-bottom, 0px) 6px !important;
+  background: linear-gradient(#2a1a10f2, #1b100af7) !important;
+  border-top: 1px solid #c9a66b66;
+  box-shadow: 0 -6px 18px #0006;
+  transition: transform 220ms ease;
+}
+.android-app.tabbar-hidden .taj-site .court-navigation > .court-menu {
+  transform: translateY(100%);
+}
+
+/* Fold arrow: at the right end of the bar; when folded it stays as a small tab above the screen edge. */
+.android-app .taj-site .court-menu > .tabbar-toggle {
+  position: absolute;
+  top: 7px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #e9dcc3;
+  transition:
+    top 220ms ease,
+    height 220ms ease,
+    background 220ms ease;
+}
+.android-app.tabbar-hidden .taj-site .court-menu > .tabbar-toggle {
+  top: -32px;
+  width: 52px;
+  height: 28px;
+  border-color: #c9a66b88;
+  border-radius: 14px;
+  background: #24170fe6;
+  box-shadow: 0 2px 8px #0008;
+}
+/* Keep a 44 px touch area while the folded tab is drawn smaller. */
+.android-app .taj-site .court-menu > .tabbar-toggle::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+.android-app.tabbar-hidden .taj-site .court-menu {
+  box-shadow: none;
+}
+
+/* While the welcome gate is up, the header and tab bar stay hidden (welcome.css does the same). */
+.android-app .taj-site[data-welcome-phase]:not([data-welcome-phase='lesson']) > .court-navigation,
+.android-app [data-welcome-phase]:not([data-welcome-phase='lesson']) .court-menu {
+  display: none !important;
+}
+
+.android-app .taj-site .court-menu > nav {
+  display: flex !important;
+  width: 100%;
+  height: 58px;
+  gap: 2px !important;
+  align-items: stretch;
+}
+
+.android-app .taj-site .court-menu .nav-item {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 6px 2px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #e9dcc3 !important;
+  font-size: var(--a-label) !important;
+  line-height: 1.1 !important;
+}
+.android-app .taj-site .court-menu .nav-item::before,
+.android-app .taj-site .court-menu .nav-item::after {
+  display: none !important;
+}
+.android-app .taj-site .court-menu .nav-item svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+.android-app .taj-site .court-menu .nav-item span:not(.nav-count) {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.android-app .taj-site .court-menu .nav-item.active {
+  background: #234b3d !important;
+  color: #fff !important;
+}
+
+/* The wallet strip under the header only adds a gap while it is empty; lessons hide it to keep the board in view. */
+.android-app .taj-site > .journey-global-wallet {
+  margin: 0 !important;
+}
+.android-app .taj-site.in-session > .journey-global-wallet {
+  display: none !important;
+}
+
+/* Content must not end up underneath the tab bar. */
+.android-app .taj-site .main-shell {
+  padding-bottom: var(--a-tab) !important;
+}
+
+/* ---------- Lesson screen: board first, lesson panel fills the rest ---------- */
+
+.android-app .taj-site.in-session .main-shell,
+.android-app .taj-site.in-session .main-content {
+  max-width: none !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-inline: 0 !important;
+  min-height: 0 !important;
+}
+.android-app .taj-site.in-session .main-content {
+  padding-bottom: 0 !important;
+}
+
+.android-app .taj-site.in-session .training-page {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  height: calc(var(--a-vh) - var(--a-head) - var(--a-tab)) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 var(--a-gutter) !important;
+  overflow: hidden;
+}
+
+.android-app .taj-site.in-session .training-page > .training-stages {
+  flex: none !important;
+  order: 1;
+}
+.android-app .taj-site.in-session .training-page > .training-heading {
+  flex: none !important;
+  order: 2;
+}
+.android-app .taj-site.in-session .training-page > .progress-track {
+  flex: none !important;
+  order: 3;
+}
+.android-app .taj-site.in-session .training-page > .training-grid {
+  order: 4;
+}
+
+/* Stage strip: five compact pills in one row. */
+.android-app .taj-site .training-page > .training-stages {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  gap: 4px !important;
+  height: var(--a-stages) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.android-app .taj-site .training-page > .training-stages > button {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  border-radius: 20px !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+}
+.android-app .taj-site .training-page > .training-stages > button > :first-child:not(.court-stage-name) {
+  display: none !important;
+}
+.android-app .taj-site .training-page > .training-stages .court-stage-name {
+  position: static !important;
+  overflow: hidden;
+  font-size: 11.5px !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: none !important;
+}
+.android-app .taj-site .training-page > .training-stages > button {
+  position: relative !important;
+}
+.android-app .taj-site .training-page > .training-stages .court-stage-state {
+  position: absolute !important;
+  inset: -5px -3px auto auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  border-radius: 50%;
+  background: #3b2a1e;
+  color: #f5e6c8;
+  font-size: 10px !important;
+  transform: none !important;
+}
+.android-app .taj-site .training-page > .training-stages .court-stage-state svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+.android-app .taj-site .training-page > .training-stages .court-stage-state i {
+  font-style: normal;
+}
+
+/* Title on one line; the breadcrumb repeats it, so it is dropped here. */
+.android-app .taj-site .training-page > .training-heading {
+  height: var(--a-title) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.android-app .taj-site .training-page > .training-heading > div {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.android-app .taj-site .training-page > .training-heading .training-breadcrumb {
+  display: none !important;
+}
+.android-app .taj-site .training-page > .training-heading h1 {
+  margin: 0 !important;
+  font-size: 19px !important;
+  line-height: 26px !important;
+}
+.android-app .taj-site .training-page > .training-heading p {
+  overflow: hidden;
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 26px !important;
+  text-overflow: ellipsis;
+}
+
+.android-app .taj-site.in-session .training-page > .progress-track {
+  flex: none;
+  margin: 0 !important;
+}
+
+.android-app .taj-site.in-session .training-grid {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Milestones and the piece shelf live on other screens; the hint lantern is portalled out. */
+.android-app .taj-site.in-session .training-grid > .court-atlas-column {
+  display: none !important;
+}
+
+.android-app .taj-site.in-session .training-board-panel {
+  flex: none !important;
+  align-self: stretch !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.android-app .taj-site.in-session .training-board-panel > .board-player:first-child {
+  display: none !important;
+}
+.android-app .taj-site.in-session .training-board-panel > .board-wrap {
+  width: var(--a-board) !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+.android-app .taj-site.in-session .training-board-panel > .board-player {
+  height: var(--a-player) !important;
+  min-height: 0 !important;
+  margin: 4px 0 0 !important;
+}
+.android-app .taj-site .board-player span:not(.player-piece) {
+  font-size: var(--a-label) !important;
+}
+
+/* Turn status stays available to screen readers; the board and buttons already show it. */
+.android-app .taj-site.in-session .training-board-panel > .board-help {
+  position: absolute !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+/* The lesson panel takes the remaining height and scrolls on its own. */
+.android-app .taj-site.in-session .court-scholar {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.android-app .taj-site.in-session .court-scholar > .court-goal-dock {
+  display: none !important;
+}
+.android-app .taj-site.in-session .court-scholar > .lesson-panel {
+  flex: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+
+/* "Read the full lesson" bar: always visible at the top of the lesson panel. */
+.android-app .taj-site .lesson-raise-toggle {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  margin: 0 0 6px;
+  padding: 8px 12px;
+  border: 1px solid #c9a66b88;
+  border-radius: 12px;
+  background: #24170f;
+  color: #f5e6c8;
+  font: 600 14px/1.2 'DM Sans', sans-serif;
+}
+.android-app .taj-site.in-session .training-page.lesson-raised .lesson-raise-toggle {
+  z-index: 5;
+}
+/* Lesson buttons: still a large touch target, but less tall than the desktop parchment version. */
+.android-app .taj-site.in-session .learn-layout .lesson-controls > .button {
+  min-height: 48px !important;
+  height: 48px !important;
+}
+
+/* Collapsed (board in view): only the lesson buttons, the move title and the raise bar. */
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .court-scholar > .lesson-panel {
+  order: 1;
+  padding: 10px 12px !important;
+}
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .court-scholar > .lesson-raise-toggle {
+  order: 2;
+  margin: 6px 0 0;
+}
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout .lesson-content > :not(h2),
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout > .lesson-footer:not(.lesson-top-controls) {
+  display: none !important;
+}
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout .lesson-top-controls {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout .lesson-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout .lesson-content h2 {
+  overflow: hidden;
+  margin: 8px 0 0 !important;
+  font-size: 17px !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Raised: the lesson panel covers the board, keeping the stage strip and title in view. */
+.android-app .taj-site.in-session .training-page {
+  position: relative;
+}
+.android-app .taj-site.in-session .training-page.lesson-raised .court-scholar {
+  position: absolute !important;
+  z-index: 3;
+  inset: calc(var(--a-stages) + var(--a-title) + 18px) 0 0 !important;
+  padding: 0 var(--a-gutter) 8px !important;
+  background: linear-gradient(#2a1a10f5, #1b100afa);
+}
+
+/* Short phones (about 640 px tall): a smaller lesson panel leaves more room for the board. */
+@media (max-height: 700px) {
+  .android-app {
+    --a-head: 48px;
+    --a-stages: 36px;
+    --a-panel-min: 128px;
+  }
+  /* No room for the move title here; it is one tap away in the raised lesson. */
+  .android-app .taj-site.in-session .training-page:not(.lesson-raised) .learn-layout .lesson-content {
+    display: none !important;
+  }
+  .android-app .taj-site .lesson-raise-toggle {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+/* ---------- Readable sizes ---------- */
+
+.android-app .taj-site .lesson-kicker,
+.android-app .taj-site .lesson-bottom-note,
+.android-app .taj-site .player-tag,
+.android-app .taj-site .court-lantern span {
+  font-size: var(--a-label) !important;
+}
+.android-app .taj-site .lesson-content p,
+.android-app .taj-site .why-explanation p,
+.android-app .taj-site .board-feedback p {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+.android-app .taj-site .move-sequence button,
+.android-app .taj-site .lesson-content [aria-label^='Explore move'] {
+  min-height: 44px !important;
+}
+
+/* Hint lantern: a smaller lantern with its label in a readable pill beside it. */
+.android-app .taj-site .court-board-hint-slot .court-lantern {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  width: auto !important;
+  height: 44px !important;
+}
+.android-app .taj-site .court-board-hint-slot .court-lantern svg {
+  width: 28px !important;
+  height: 40px !important;
+  order: 2;
+}
+.android-app .taj-site .court-board-hint-slot .court-lantern span {
+  position: static !important;
+  order: 1;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #24170fe6;
+  color: #ffe3a0 !important;
+  font: 600 13px/1.2 'DM Sans', sans-serif !important;
+  text-shadow: none !important;
+}
+.android-app .taj-site .court-board-hint-slot .court-lantern:disabled span {
+  opacity: 0.6;
+}
+
+/*
+ * Hint / correct / mistake card: in the page flow it pushed the lesson panel (and "Show my move")
+ * off small screens. It now floats over the opponent's side of the board (always the top edge)
+ * and closes with its × or a second lantern tap.
+ */
+.android-app .taj-site.in-session .training-board-panel {
+  position: relative !important;
+}
+.android-app .taj-site.in-session .training-board-panel > .board-feedback {
+  position: absolute !important;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  max-height: 46%;
+  margin: 0 !important;
+  padding: 10px 44px 10px 12px !important;
+  overflow-y: auto;
+  border-radius: 12px !important;
+  background: #f5ead6f7 !important;
+  box-shadow: 0 6px 18px #000a;
+}
+.android-app .taj-site.in-session .board-feedback strong {
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+.android-app .taj-site.in-session .board-feedback p {
+  margin-top: 2px !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.android-app .taj-site .board-feedback__close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #3b2a1e;
+}
+
+/* Flip-board button: the icon was nearly invisible on the light tile. */
+.android-app .taj-site .board-player > .icon-button,
+.android-app .taj-site .board-player > .icon-button svg {
+  color: #f5e6c8 !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+}
+/* Take-back button: dimmed while there is no move of mine to take back. */
+.android-app .taj-site .board-player > .icon-button:disabled {
+  opacity: 0.35 !important;
+}
+/*
+ * "You" row: name and side stacked, the take-back and flip buttons pushed right, and the hint
+ * lantern back in the flow, so the buttons can never slide under its label.
+ */
+.android-app .taj-site.in-session .training-board-panel > .board-player {
+  justify-content: flex-start !important;
+  gap: 4px !important;
+}
+.android-app .taj-site.in-session .board-player > .icon-button {
+  min-width: 38px !important;
+}
+.android-app .taj-site.in-session .board-player > .move-notes + .player-piece {
+  margin-left: 48px !important;
+}
+.android-app .taj-site.in-session .board-player > div:not([class]) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+.android-app .taj-site.in-session .board-player > div:not([class]) > span {
+  max-width: 100%;
+  letter-spacing: 0.3px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.android-app .taj-site.in-session .board-player > div:not([class]) + .icon-button {
+  margin-left: auto !important;
+}
+.android-app .taj-site.in-session .board-player > .board-undo + .icon-button {
+  margin-left: 0 !important;
+}
+.android-app .taj-site.in-session .board-player > .court-board-hint-slot {
+  position: static !important;
+  translate: none !important;
+  flex: none;
+}
+
+/* "Learn complete" card: fits a small phone without scrolling. */
+.android-app .taj-site .completion {
+  margin: 8px var(--a-gutter) 12px !important;
+  padding: 16px 14px !important;
+  border-width: 5px !important;
+}
+.android-app .taj-site .completion .court-seal {
+  width: 68px !important;
+  height: 68px !important;
+  margin: 0 auto 6px !important;
+}
+.android-app .taj-site .completion > .eyebrow {
+  margin: 0 0 4px !important;
+}
+.android-app .taj-site .completion h1 {
+  margin: 0 0 6px !important;
+  font-size: 24px !important;
+  line-height: 1.15 !important;
+}
+.android-app .taj-site .completion > p {
+  margin: 0 0 10px !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.android-app .taj-site .completion .completion-stats {
+  margin: 0 0 12px !important;
+  padding: 8px !important;
+}
+.android-app .taj-site .completion > .button {
+  margin: 0 auto 8px !important;
+}
+
+/* ---------- Opening hall ---------- */
+
+/* The stage reserves a square for the expanded variation ring; the opening cards need far less. */
+.android-app .repertoire-carousel[data-view='openings'] .repertoire-stage::before {
+  aspect-ratio: 1.7 !important;
+}
+
+/* Tap target over the preview board in the centre of the variation ring (opens the lesson). */
+.android-app .repertoire-wheel__open {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+.android-app .repertoire-wheel__open:active {
+  box-shadow: 0 0 0 3px #f3ce75;
+}
+
+/* Each <small> line was flowing into the next ("each.Beginner"). */
+.android-app .repertoire-selection__copy small {
+  display: block !important;
+}
+
+/* Side cards: keep long opening names inside the octagon so they wrap instead of being cut off. */
+.android-app .repertoire-card strong {
+  display: block;
+  max-width: 76%;
+  margin-inline: auto;
+  white-space: normal !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .android-app .taj-site .court-navigation > .court-menu,
+  .android-app .taj-site .court-menu > .tabbar-toggle {
+    transition: none;
+  }
+}
