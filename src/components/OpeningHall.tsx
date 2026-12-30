@@ -31,6 +31,7 @@ export function OpeningHall({
   onDismissReminder,
   progress,
   onVariation,
+  returnTo,
 }: {
   studyId?: string;
   completed: boolean;
@@ -45,6 +46,8 @@ export function OpeningHall({
   onDismissReminder: (key: string) => void;
   progress: ProgressState;
   onVariation: (id: string) => void;
+  /** Variation whose ring should open first (Android back from a lesson). */
+  returnTo?: string;
 }) {
   const { language, t } = useLanguage();
   const recent = openings.find((opening) => opening.variations.some(({ id }) => id === studyId));
@@ -167,6 +170,7 @@ export function OpeningHall({
             recent={recent}
             progress={progress}
             onVariation={onVariation}
+            returnTo={returnTo}
           />
           {variation && !completed && (
             <button

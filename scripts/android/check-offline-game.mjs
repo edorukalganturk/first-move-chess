@@ -11,7 +11,7 @@ fs.mkdirSync(output, { recursive: true });
 const manifest = JSON.parse(fs.readFileSync(path.join(assets, 'offline-manifest.json'), 'utf8'));
 const assetManifestSha256 = createHash('sha256').update(fs.readFileSync(path.join(assets, 'offline-manifest.json'))).digest('hex');
 const packaged = new Set([...manifest.files.map(file => file.path), 'offline-manifest.json']);
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp',
   '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json' };
 const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
 const checks = [], errors = [], missingAssets = [], remote = [];

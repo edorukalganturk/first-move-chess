@@ -38,6 +38,7 @@ export default function AccountPanel({ syncStatus }: { syncStatus?: SyncStatus }
     } catch (failure) {
       const code = failure instanceof FirebaseError || failure instanceof NativeAccountError ? failure.code : '';
       if (code === 'native/offline') setError('Connect to the internet to sign in. Your lessons work offline.');
+      else if (code === 'native/no-account') setError('Add a Google account to this phone in Settings → Accounts, then try again.');
       else if (code === 'native/configuration') setError('Google sign-in needs the Android app registration in Firebase.');
       else if (code === 'native/update-webview') setError('Update Android System WebView to use Google sign-in.');
       else if (code === 'native/cancelled') {}

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import logo from '../assets/chessmahal-logo-v5.png';
+import logo from '../assets/chessmahal-logo-v5.webp';
 
 import { useLanguage } from '../ui/Language';
 

@@ -332,6 +332,12 @@ export const interfaceCopy: Record<string, readonly [string, string, string, str
     'Suis les coups',
   ],
   'Flip chessboard': ['Tahtayı çevir', 'Brett drehen', 'Girar el tablero', 'Retourner l’échiquier'],
+  'Take back my move': [
+    'Hamlemi geri al',
+    'Meinen Zug zurücknehmen',
+    'Deshacer mi jugada',
+    'Annuler mon coup',
+  ],
   'Drag a piece, or tap → tap': [
     'Taşı sürükle veya taşa ve kareye dokun',
     'Figur ziehen oder Figur und Feld antippen',
@@ -416,6 +422,20 @@ export const interfaceCopy: Record<string, readonly [string, string, string, str
     'Zugerklärung',
     'Explicación de la jugada',
     'Explication du coup',
+  ],
+  'Hide menu': ['Menüyü gizle', 'Menü ausblenden', 'Ocultar menú', 'Masquer le menu'],
+  'Show menu': ['Menüyü göster', 'Menü einblenden', 'Mostrar menú', 'Afficher le menu'],
+  'Read the full lesson': [
+    'Dersin tamamını oku',
+    'Ganze Lektion lesen',
+    'Leer la lección completa',
+    'Lire toute la leçon',
+  ],
+  'Back to the board': [
+    'Tahtaya dön',
+    'Zurück zum Brett',
+    'Volver al tablero',
+    'Retour à l’échiquier',
   ],
   'Close explanation': [
     'Açıklamayı kapat',
@@ -541,6 +561,7 @@ export const interfaceCopy: Record<string, readonly [string, string, string, str
     'Las lecciones y explicaciones funcionan sin conexión. El enlace a la fuente requiere internet.',
     'Les leçons et explications fonctionnent hors ligne. Le lien vers la source nécessite Internet.',
   ],
+  Close: ['Kapat', 'Schließen', 'Cerrar', 'Fermer'],
   'Close dialog': ['Pencereyi kapat', 'Dialog schließen', 'Cerrar ventana', 'Fermer la fenêtre'],
   Done: ['Bitti', 'Fertig', 'Listo', 'Terminé'],
   'More from FIDE': [
@@ -1906,6 +1927,12 @@ export const interfaceCopy: Record<string, readonly [string, string, string, str
     'Größer · 125 %',
     'Más grande · 125 %',
     'Plus grand · 125 %',
+  ],
+  'Reset to 100%': [
+    '%100’e dön',
+    'Auf 100 % zurücksetzen',
+    'Restablecer al 100 %',
+    'Rétablir à 100 %',
   ],
   'Reset to 105%': [
     '%105’e dön',

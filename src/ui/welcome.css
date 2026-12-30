@@ -27,7 +27,7 @@
 }
 
 .welcome-gate {
-  --gate-wood: url('../assets/courtyard/palace-gate-wood.png');
+  --gate-wood: url('../assets/courtyard/palace-gate-wood.webp');
   --gate-duration: 1240ms;
   --gate-logo-width: min(42cqi, 44dvh, 400px);
   --gate-logo-height: calc(var(--gate-logo-width) * 813 / 1160);

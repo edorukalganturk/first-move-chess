@@ -1611,6 +1611,13 @@ button:hover:not(:disabled) {
 .board-player > .icon-button {
   margin-left: auto;
 }
+.board-player > .board-undo + .icon-button {
+  margin-left: 2px;
+}
+.board-player > .icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .training-board-panel > .board-wrap {
   border: 7px solid var(--theme-border, #e9eddf);
   box-shadow: 0 8px 25px #243c300c;
